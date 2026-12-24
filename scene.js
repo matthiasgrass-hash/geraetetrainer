@@ -76,7 +76,7 @@ function scene(e,p){
  const j={hip:q.hip},u=dir(180-q.t),nT=[-u[1],u[0]];j.sh=add(j.hip,u,78);
  if(q.hl)q.hd=add(add(j.sh,u,-q.hl[0]),nT,q.hl[1]);
  if(q.hd)[j.el,j.ha]=ik(j.sh,q.hd,44,42,S.a.es||1);else{j.el=add(j.sh,dir(q.ua),44);j.ha=add(j.el,dir(q.fa),42)}
- if(q.ft)[j.kn,j.an]=ik(j.hip,q.ft,64,62,-1);else{j.kn=add(j.hip,dir(q.th),64);j.an=add(j.kn,dir(q.sh),62)}
+ if(q.kn){j.kn=q.kn;j.an=q.an}else if(q.ft)[j.kn,j.an]=ik(j.hip,q.ft,64,62,-1);else{j.kn=add(j.hip,dir(q.th),64);j.an=add(j.kn,dir(q.sh),62)}
  const N=(a,b)=>{const d=unit(a,b);return[d[1],-d[0]]},fd=q.fd??(q.sh!=null?q.sh+90:90);j.dS=unit(j.kn,j.an);j.nS=[j.dS[1],-j.dS[0]];
  const leg=(h,k,a,near)=>{const c=near?sk:sk2,l=near?lg:lg2,n1=N(h,k),n2=N(k,a);
   return w?part(k,a,n2,cut(H.shin,.8,1.02),c)+part(k,a,n2,cut(H.shin,-.05,.88),l,.4,near)+dot(k,7.4,l)+part(h,k,n1,H.thigh,l,.4,near)
@@ -100,7 +100,7 @@ function scene(e,p){
  // vorderes Bein
  const nH=N(j.hip,j.kn),dH=unit(j.hip,j.kn),G=(k,a,b,n,P,x,y,s,d)=>hot(k)?belly(a,b,n,P,x,y,s,d):'';
  o+=shoe(j.an,fd)+leg(j.hip,j.kn,j.an,1);
- if(hot('po')){const c=add(add(j.hip,nT,-5),dH,4);o+=glow(curve([[-12,-3],[-6,-11],[5,-10],[10,0],[5,10],[-7,9]].map(([x,y])=>[c[0]+nT[0]*x+dH[0]*y,c[1]+nT[1]*x+dH[1]*y])))}
+ if(hot('po')){const c=add(add(j.hip,nT,-5),dH,4),nX=S.po?nH:nT;o+=glow(curve([[-12,-3],[-6,-11],[5,-10],[10,0],[5,10],[-7,9]].map(([x,y])=>[c[0]+nX[0]*x+dH[0]*y,c[1]+nX[1]*x+dH[1]*y])))}
  o+=G('quads',j.hip,j.kn,nH,H.thigh,.16,.9,1,13)+G('beinbeuger',j.hip,j.kn,nH,H.thigh,.2,.92,-1,12)+G('waden',j.kn,j.an,j.nS,H.shin,.04,.62,-1,12);
  // vorderer Arm
  const nU=N(j.sh,j.el),stand=e.id=='beinheben';
@@ -115,7 +115,7 @@ function front(S,q,p,w,H,hot,floor,hk){
  const tors=w?'M172 103C165 110 156 110 152 118C152 134 158 150 163 164C158 178 155 190 155 206H205C205 190 202 178 197 164C202 150 208 134 208 118C204 110 195 110 188 103Q180 109 172 103Z':'M169 103C160 111 150 109 146 119C145 140 155 160 159 178L157 206H203L201 178C205 160 215 140 214 119C210 109 200 111 191 103Q180 110 169 103Z';
  const hair='var(--hair)',ht=`translate(180 74) scale(${w?.92:1})`;
  // z = stehende Figur (verkleinert), dy = Körper senkt sich
- let o=floor+S.bg(p)+(S.z?`<g transform="translate(${180-180*S.z} ${f1(283-338*S.z+(S.dy||0)*p*S.z)}) scale(${S.z})">`:'');
+ let o=floor+S.bg(p)+(S.tf?`<g transform="${S.tf}">`:S.z?`<g transform="translate(${180-180*S.z} ${f1(283-338*S.z+(S.dy||0)*p*S.z)}) scale(${S.z})">`:'');
  if(w&&!S.back)o+=shape('M166 62C160 80 164 96 168 102L192 102C196 96 200 80 194 62Z',hair);
  o+=L(180,90,180,106,H.neck*2.1,sk)+L(180,95,180,99,H.neck*2,SHADE)+shape(tors,'var(--shirt)')+shape(w?'M197 164C202 150 208 134 208 118C204 110 198 110 194 107C196 130 190 150 188 164L192 206H205C205 190 202 178 197 164Z':'M201 178C205 160 215 140 214 119C211 111 204 110 199 107C202 135 194 155 191 176L194 206H203Z',SHADE)+shape('M156 190H204L206 217H154Z',lg);
  o+=`<g transform="${ht}">`+(S.back?shape('M0-21C11-21 16-13 15.500-3C15 8 9 17 0 17C-9 17-15 8-15.500-3C-16-13-11-21 0-21Z',hair)+(w?shape('M-4-6C-8 6-6 22 0 34C6 22 8 6 4-6Z',hair)+`<path d="M-5-5H5" stroke="var(--shirt2)" stroke-width="4" stroke-linecap="round"/>`:'')
@@ -132,5 +132,5 @@ function front(S,q,p,w,H,hot,floor,hk){
   return glow(curve([[0,3],[.3,11],[.75,10.500],[1.050,5],[.8,3],[.3,2]].map(([t,x])=>pt(h,k,n,t,x*m*r))))})}
  o+=two(s=>{const a=P('sh',s),b=P('el',s),c=P('ha',s),A=sym(H.arm);
   return part(b,c,N(b,c,s),sym(H.fore),sk)+dot(b,w?4.900:6,sk)+part(a,b,N(a,b,s),A,sk)+(hot('schultern')?glow(curve([[-.16,4],[.03,8.500],[.25,8],[.48,1],[.48,-1],[.25,-8],[.03,-8.500],[-.16,-4]].map(([t,x])=>pt(a,b,N(a,b,s),t,x*(w?.8:1))))):'')});
- return o+S.m(j)+two(s=>hand(P('ha',s),unit(P('el',s),P('ha',s)),sk,hk))+(S.z?'</g>':'');
+ return o+S.m(j)+two(s=>hand(P('ha',s),unit(P('el',s),P('ha',s)),sk,hk))+(S.z||S.tf?'</g>':'');
 }

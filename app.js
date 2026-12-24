@@ -60,7 +60,7 @@ function showMuscle(smooth){
 }
 const search=()=>{const q=$('q').value.trim().toLowerCase(),r=EX.filter(e=>!!e.home==atHome&&[e.n,e.alt,...e.m.map(mn),...e.s.map(mn)].join(' ').toLowerCase().includes(q));$('alist').innerHTML=r.map(e=>row(e)).join('')||'<p class="empty">'+(atHome?'Dazu gibt es keine Übung':'Dazu gibt es kein Gerät')+'. Such nach einem Muskel wie „Rücken“ oder lösch die Eingabe.</p>'};
 $('q').oninput=search;
-function setPlace(h){atHome=h;$('works').hidden=!h;$('ql').textContent=h?'Übung oder Muskel suchen':'Gerät oder Muskel suchen';$('q').placeholder=h?'z. B. Liegestütz':'z. B. Latzug';document.querySelectorAll('#v-all .seg a').forEach((a,i)=>{const on=(i==1)==h;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});search()}
+function setPlace(h){atHome=h;works();$('ql').textContent=h?'Übung oder Muskel suchen':'Gerät oder Muskel suchen';$('q').placeholder=h?'z. B. Liegestütz':'z. B. Latzug';document.querySelectorAll('#v-all .seg a').forEach((a,i)=>{const on=(i==1)==h;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});search()}
 // ---------- Animation ----------
 const ease=x=>x*x*(3-2*x);
 function frame(){
@@ -130,20 +130,20 @@ function rest(t){bar('<span>Pause</span><b></b><button data-p>+30 s</button><but
 // ---------- Navigation ----------
 let first=true;
 function route(){
- const h=location.hash.slice(1)||'start',e=by[h],W=WORK.find(w=>w.id==h),v=e?'ex':W?'work':h=='geraete'||h=='zuhause'?'all':h=='training'?'log':h=='ernaehrung'?'food':'body';
+ const h=location.hash.slice(1)||'start',e=by[h],W=[...WORK,...STUDIO].find(w=>w.id==h),v=e?'ex':W?'work':h=='geraete'||h=='zuhause'?'all':h=='training'?'log':h=='ernaehrung'||h=='haut'?'food':'body';
  for(const k of['body','all','food','log','ex','work'])$('v-'+k).hidden=k!=v;
  if(!e){if(!W)back=h;cur=null}
  if(run&&!(W&&run.W==W)){if(W||run.over)quit();else hold(true)}
- document.querySelectorAll('nav a').forEach((a,i)=>{const on=(v=='work'?1:v=='ex'?(back=='geraete'||back=='zuhause'||back.startsWith('w-')?1:back=='training'?3:0):['body','all','food','log'].indexOf(v))==i;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- if(e){showEx(e);scrollTo(0,0)}else if(v=='body'){const pick=MUS[h];if(pick)mus=h;showMuscle();if(pick&&!first)$('hits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<800?'center':'nearest'});else scrollTo(0,0)}else{if(v=='all')setPlace(h=='zuhause');else if(v=='work')showWork(W);else logs();scrollTo(0,0)}
+ document.querySelectorAll('nav a').forEach((a,i)=>{const on=(v=='work'?1:v=='ex'?(back=='geraete'||back=='zuhause'||/^[ws]-/.test(back)?1:back=='training'?3:0):['body','all','food','log'].indexOf(v))==i;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(e){showEx(e);scrollTo(0,0)}else if(v=='body'){const pick=MUS[h];if(pick)mus=h;showMuscle();if(pick&&!first)$('hits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<800?'center':'nearest'});else scrollTo(0,0)}else{if(v=='all')setPlace(h=='zuhause');else if(v=='work')showWork(W);else if(v=='food')skin(h=='haut');else logs();scrollTo(0,0)}
  first=false}
 // ---------- Ernährung ----------
-let days,tipp,today,rez,week,ropen=false,food={z:'fit',kg:70,p:2,f:[]}; // f = gespeicherte Rezepte (Nummer in RECIPES)
+let days,tipp,today,rez,week,ropen=false,food={z:isWoman()?'fit':'muskel',kg:70,p:2,f:[],s:'normal'}; // f = gespeicherte Rezepte (Nummer in RECIPES)
 // Tag in Ortszeit; Tag 0 war ein Donnerstag. Liefert true, wenn ein neuer Tag begonnen hat
 function date(){const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);if(d==days)return false;days=d;tipp=today=d%FOOD.tipps.length;const w=Math.floor((d+3)/7)%RECIPES.length;if(w!=week)rez=week=w;return true}
 date();
 const okRec=f=>Array.isArray(f)?[...new Set(f)].filter(i=>RECIPES[i]&&Number.isInteger(i)):[];
-function takeFood(f){if(FOOD.ziele[f?.z])food.z=f.z;if(f?.kg>=30&&f.kg<=250)food.kg=f.kg;if([1,2,4].includes(f?.p))food.p=f.p;food.f=okRec([...food.f,...okRec(f?.f)])}
+function takeFood(f){if(FOOD.ziele[f?.z])food.z=f.z;if(f?.kg>=30&&f.kg<=250)food.kg=f.kg;if([1,2,4].includes(f?.p))food.p=f.p;if(SKIN.typ[f?.s])food.s=f.s;food.f=okRec([...food.f,...okRec(f?.f)])}
 try{takeFood(JSON.parse(localStorage.getItem('gt-food')))}catch{}
 const steps=L=>L.map(([a,b,g])=>`<dt>${a}</dt><dd>${b}${g?` <b>Etwa ${g} g Eiweiß</b>`:''}</dd>`).join('');
 function showTip(){const[a,b]=FOOD.tipps[tipp];$('tnr').textContent=tipp==today?'Tipp des Tages':'Noch ein Tipp';$('tn').textContent=a;$('tt').textContent=b}
@@ -179,23 +179,35 @@ $('tnext').onclick=()=>{tipp=(tipp+1)%FOOD.tipps.length;showTip()};
 $('zeit').innerHTML=steps(FOOD.zeit);$('essen').innerHTML=steps(FOOD.essen);$('irr').innerHTML=steps(FOOD.irrtum);
 $('prot').innerHTML=[...FOOD.eiweiss].sort((a,b)=>b[2]-a[2]).map(([n,p,g,v])=>`<div${v?' class="veg"':''}><span>${n}<small>${p}</small></span><i style="--w:${g/35}"></i><b>${g} g</b></div>`).join('');
 showTip();need();
+// ---------- Haut ----------
+function skinTyp(){const s=SKIN.typ[food.s];$('skn').textContent=(s.n=='Sensibel'?'Sensibl':s.n)+'e Haut';$('sku').innerHTML=s.t.map(x=>`<li>${ok}${x}</li>`).join('');document.querySelectorAll('#skt button').forEach(b=>{const on=b.dataset.s2==food.s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function skin(h){$('fo').hidden=h;$('sk').hidden=!h;$('fh').textContent=h?'Schöne Haut':'Ernährung';document.querySelectorAll('#fseg a').forEach((a,i)=>{const on=(i==1)==h;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
+$('skt').innerHTML=Object.entries(SKIN.typ).map(([k,s])=>`<button data-s2="${k}">${s.n}</button>`).join('');
+$('skt').onclick=e=>{const k=e.target.dataset.s2;if(k){food.s=k;keepFood();skinTyp()}};
+for(const[i,L]of[['skd',SKIN.tag],['sks',SKIN.sport],['skm',SKIN.mehr],['ski',SKIN.irrtum]])$(i).innerHTML=steps(L);
+$('ske').innerHTML=SKIN.essen.map(x=>`<li>${ok}${x}</li>`).join('');$('ska').innerHTML=SKIN.arzt.map(x=>`<li><svg viewBox="0 0 20 20"><path d="M10 3v8M10 16.500v.1"/></svg>${x}</li>`).join('');skinTyp();
 // ---------- Workout zuhause ----------
 let run=null,WK=null,tickW=0,stufe='mittel',wake=null,snd=null;
 try{const s=localStorage.getItem('gt-stufe');if(STUFEN[s])stufe=s}catch{}
-const exOf=w=>w.L.map(id=>by[stufe=='leicht'&&w.leicht[id]||id]),mins=w=>{const s=STUFEN[stufe];return Math.round((w.L.length*s.r*(s.w+s.p)-s.p+10)/60)};
-const works=()=>$('wlist').innerHTML=WORK.map(w=>`<a href="#${w.id}"><svg viewBox="0 -14 360 306" aria-hidden="true">${scene(by[w.L[1]],1)}</svg><span><b>${w.n}</b>${w.i}<br>${w.L.length} Übungen, etwa ${mins(w)} Minuten</span></a>`).join('');
+const exOf=w=>w.L.map(id=>by[stufe=='leicht'&&w.leicht?.[id]||id]),mins=w=>{const s=STUFEN[stufe];return Math.round((w.L.length*s.r*(s.w+s.p)-s.p+10)/60)};
+const works=()=>{const me=isWoman()?'f':'m',rank=w=>!w.g?1:w.g==me?0:2;$('wlh').textContent=atHome?'Fertige Workouts':'Schwerpunkte';$('wls').textContent=atHome?'Mit Timer, ohne Geräte. Einfach mitmachen.':'Fertige Zusammenstellungen für deinen Plan.';$('wle').textContent=atHome?'Einzelne Übungen':'Alle Geräte';
+ $('wlist').innerHTML=(atHome?WORK:STUDIO).slice().sort((a,b)=>rank(a)-rank(b)).map(w=>`<a href="#${w.id}"><svg viewBox="0 -14 360 306" aria-hidden="true">${scene(by[w.L[1]],1)}</svg><span><b>${w.n}</b>${w.i}<br>${w.L.length} ${w.studio?'Geräte':`Übungen, etwa ${mins(w)} Minuten`}</span></a>`).join('')};
 $('wst').innerHTML=Object.entries(STUFEN).map(([k,s])=>`<button data-st="${k}">${s.n}</button>`).join('');
 $('wst').onclick=e=>{const k=e.target.dataset.st;if(k){stufe=k;try{localStorage.setItem('gt-stufe',k)}catch{}showWork(WK);works()}};
+const lack=w=>w.L.filter(id=>!rows.some(r=>r.id=='fav-'+id));
 function showWork(w){WK=w;const s=STUFEN[stufe],on=run&&run.W==w;
  $('wpre').hidden=!!on;$('wrun').hidden=!on||run.over;$('wdone').hidden=!on||!run.over;if(on)return;
  $('wn').textContent=w.n;$('wi').textContent=w.i;$('wd').textContent=`${s.r} Runden mit je ${s.w} Sekunden Übung und ${s.p} Sekunden Pause, etwa ${mins(w)} Minuten.`;
- $('wex').innerHTML=exOf(w).map(e=>row(e)).join('');
+ $('wlev').hidden=$('wsafe').hidden=!!w.studio;$('wcard').hidden=!w.studio;$('wexh').textContent=w.studio?'Geräte':'Übungen';$('wgo').disabled=false;$('wgo').textContent='Workout starten';
+ if(w.studio){$('wct').textContent='So baust du Muskeln auf';$('wtips').innerHTML=w.tip.map(x=>`<li>${ok}${x}</li>`).join('');const all=!lack(w).length;$('wgo').disabled=all;$('wgo').textContent=all?'Alle Geräte sind in deinem Plan':'In meinen Plan übernehmen'}
+ $('wex').innerHTML=exOf(w).map(e=>row(e,w.studio?e.r+' Wiederholungen':undefined)).join('');
  document.querySelectorAll('#wst button').forEach(b=>{const on=b.dataset.st==stufe;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-$('wbk').onclick=()=>location.hash='zuhause';
+$('wbk').onclick=()=>location.hash=WK.studio?'geraete':'zuhause';
 function beep(f,d=.14){try{const o=snd.createOscillator(),g=snd.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,snd.currentTime);g.gain.exponentialRampToValueAtTime(.001,snd.currentTime+d);o.connect(g).connect(snd.destination);o.start();o.stop(snd.currentTime+d)}catch{}}
 const awake=async on=>{try{if(on&&!wake){wake=await navigator.wakeLock.request('screen');wake.onrelease=()=>wake=null;if(!run||run.held||run.over)awake(false)}else if(!on&&wake)await wake.release()}catch{}};
 // Ablauf: bereit -> (Übung -> Pause) ... ; left = Millisekunden bis zum nächsten Abschnitt
-$('wgo').onclick=()=>{const s=STUFEN[stufe],E=exOf(WK),P=[{e:E[0],t:10,k:'bereit',i:0,r:1}];
+$('wgo').onclick=()=>{if(WK.studio){try{save(rows.concat(lack(WK).map((id,i)=>({id:'fav-'+id,ex:id,fav:true,at:Date.now()+i}))));showWork(WK);bar('<span>Du findest sie unter Training, Mein Plan.</span><button data-x>Schließen</button>')}catch{fail()}return}
+ const s=STUFEN[stufe],E=exOf(WK),P=[{e:E[0],t:10,k:'bereit',i:0,r:1}];
  for(let r=1;r<=s.r;r++)E.forEach((e,i)=>{P.push({e,t:s.w,k:'los',i,r});if(r<s.r||i<E.length-1)P.push({e:E[(i+1)%E.length],t:s.p,k:'pause',i:(i+1)%E.length,r:i<E.length-1?r:r+1})});
  bar('');run={W:WK,E,P,s,at:0,left:10000,last:0,clock:0,held:false,done:{},start:Date.now(),sec:-1};
  try{snd=snd||new(window.AudioContext||webkitAudioContext)();snd.resume()}catch{}
@@ -228,7 +240,7 @@ $('wend').onclick=finish;$('wok').onclick=()=>{quit();location.hash='zuhause'};
 works();
 // ---------- Trainingskalender ----------
 // Eintrag: d = Datum, k = Art, t = Uhrzeit, w = jede Woche, u = Serie endet, x = ausgelassene Tage, ok = von Hand abgehakt
-const KIND={...Object.fromEntries(WORK.map(w=>[w.id,w.n+' zuhause'])),plan:'Mein Plan im Studio',...Object.fromEntries(Object.keys(MUS).map(k=>['m-'+k,mn(k)+' im Studio'])),'x-ausdauer':'Ausdauer','x-dehnen':'Dehnen','x-frei':'Freies Training'};
+const KIND={...Object.fromEntries(WORK.map(w=>[w.id,w.n+' zuhause'])),...Object.fromEntries(STUDIO.map(w=>[w.id,w.n+' im Studio'])),plan:'Mein Plan im Studio',...Object.fromEntries(Object.keys(MUS).map(k=>['m-'+k,mn(k)+' im Studio'])),'x-ausdauer':'Ausdauer','x-dehnen':'Dehnen','x-frei':'Freies Training'};
 const pad2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`,noon=s=>new Date(s+'T12:00');
 const isDay=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(noon(s)),days2=a=>Array.isArray(a)?a.filter(isDay):[];
 const okPlans=a=>Array.isArray(a)?a.filter(p=>p&&typeof p.id=='string'&&isDay(p.d)&&KIND[p.k]).map(p=>({id:p.id,d:p.d,k:p.k,t:/^\d\d:\d\d$/.test(p.t)?p.t:'',w:!!p.w,u:isDay(p.u)?p.u:'',x:days2(p.x),ok:days2(p.ok)})):[];
@@ -238,7 +250,7 @@ function keepPlans(L){try{localStorage.setItem('gt-cal',JSON.stringify(L));plans
 const change=(id,f)=>keepPlans(plans.map(p=>p.id==id?{...p,...f(p)}:p));
 const planned=s=>plans.filter(p=>p.w?s>=p.d&&(!p.u||s<=p.u)&&!p.x.includes(s)&&noon(s).getDay()==noon(p.d).getDay():p.d==s).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
 // was an diesem Tag eingetragen wurde, hakt passende Trainings von selbst ab
-function auto(p,R){const fav=rows.filter(r=>r.fav).map(r=>r.ex);return R.some(r=>p.k.startsWith('w-')?r.W==p.k:p.k=='plan'?fav.includes(r.ex):p.k.startsWith('m-')&&!by[r.ex]?.home&&by[r.ex]?.m.includes(p.k.slice(2)))}
+function auto(p,R){const fav=rows.filter(r=>r.fav).map(r=>r.ex);return R.some(r=>p.k.startsWith('w-')?r.W==p.k:p.k=='plan'?fav.includes(r.ex):p.k.startsWith('s-')?STUDIO.find(w=>w.id==p.k).L.includes(r.ex):p.k.startsWith('m-')&&!by[r.ex]?.home&&by[r.ex]?.m.includes(p.k.slice(2)))}
 const isDone=(p,s,R)=>p.ok.includes(s)||auto(p,R);
 function cal(){
  const M={};for(const r of rows)if(!r.fav&&r.ex&&r.at)(M[ymd(new Date(r.at))]??=[]).push(r);
@@ -248,12 +260,12 @@ function cal(){
   return`<button data-d="${s}" class="${[s==cd&&'on',s==now&&'now'].filter(Boolean).join(' ')}" aria-pressed="${s==cd}" aria-label="${noon(s).toLocaleDateString('de-DE',{day:'numeric',month:'long'})}${s==now?', heute':''}${open?`, ${open} geplant`:''}${ok?', trainiert':''}">${i+1}<span>${ok?'<b class="ok"></b>':''}${open?`<b class="${s<now?'miss':'pl'}"></b>`:''}</span></button>`}).join('');
  const R=M[cd]||[],P=planned(cd),c=R.reduce((a,r)=>a+(+r.x||1),0);
  $('cd').textContent=(cd==now?'Heute, ':'')+noon(cd).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
- $('cl').innerHTML=P.map(p=>{const done=isDone(p,cd,R),self=auto(p,R),to=p.k.startsWith('w-')?p.k:p.k.startsWith('m-')?p.k.slice(2):'';
+ $('cl').innerHTML=P.map(p=>{const done=isDone(p,cd,R),self=auto(p,R),to=/^[ws]-/.test(p.k)?p.k:p.k.startsWith('m-')?p.k.slice(2):'';
   return`<div class="cit${done?' done':''}"><button data-ok="${esc(p.id)}" role="checkbox" aria-checked="${done}" aria-label="${KIND[p.k]} erledigt" ${self||cd>now?'disabled':''}>${ok}</button><div><b>${KIND[p.k]}</b><small>${[p.t&&p.t+' Uhr',p.w&&'jede Woche',done?'erledigt':cd<now&&'nicht gemacht'].filter(Boolean).join(', ')||'geplant'}</small></div>${to&&!done&&cd>=now?`<a href="#${to}">Öffnen</a>`:p.k=='plan'&&!done&&cd>=now?'<button data-plan>Öffnen</button>':''}<button data-cdel="${esc(p.id)}" aria-label="${KIND[p.k]} löschen"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>`}).join('')
   +(c?`<p class="sub">${c} ${c==1?'Satz':'Sätze'} im Tagebuch</p>`:'')+(!P.length&&!c?`<p class="sub">${cd<now?'Kein Training eingetragen.':'Noch nichts geplant.'}</p>`:'');
  $('cadd').hidden=cd<now||!$('cf').hidden;if(cd<now)$('cf').hidden=true;
  const T=planned(now).filter(p=>!isDone(p,now,M[now]||[]));$('heute').hidden=!T.length;if(T.length)$('heute').innerHTML=`<b>Heute geplant</b>${T.map(p=>KIND[p.k]+(p.t?' um '+p.t:'')).join(', ')}`}
-$('ck').innerHTML=[['Zuhause',k=>k.startsWith('w-')],['Studio',k=>k=='plan'||k.startsWith('m-')],['Anderes',k=>k.startsWith('x-')]].map(([n,f])=>`<optgroup label="${n}">${Object.keys(KIND).filter(f).map(k=>`<option value="${k}">${KIND[k].replace(/ (zuhause|im Studio)$/,'')}</option>`).join('')}</optgroup>`).join('');
+$('ck').innerHTML=[['Zuhause',k=>k.startsWith('w-')],['Studio',k=>k=='plan'||/^[ms]-/.test(k)],['Anderes',k=>k.startsWith('x-')]].map(([n,f])=>`<optgroup label="${n}">${Object.keys(KIND).filter(f).map(k=>`<option value="${k}">${KIND[k].replace(/ (zuhause|im Studio)$/,'')}</option>`).join('')}</optgroup>`).join('');
 const turn=d=>{const[y,m]=cm.split('-').map(Number);cm=ymd(new Date(y,m-1+d,1)).slice(0,7);cal()};
 $('cp').onclick=()=>turn(-1);$('cn').onclick=()=>turn(1);
 $('cg').onclick=e=>{const b=e.target.closest('[data-d]');if(b){cd=b.dataset.d;cal();$('cg').querySelector(`[data-d="${cd}"]`).focus({preventScroll:true})}};
@@ -302,7 +314,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));if(fd){takeFood(fd);$('bkg').value=de(food.kg);keepFood();recipe()}const c=okPlans(cx).filter(p=>!plans.some(q=>q.id==p.id));if(c.length)keepPlans(plans.concat(c));bar(`<span>${n.length+c.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=21,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=22,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
