@@ -26,14 +26,16 @@ const maps=()=>{draw('front',FR,FL);draw('back',BK,BL)};maps();
 $('chips').innerHTML=Object.keys(MUS).map(k=>`<button data-m="${k}">${mn(k)}</button>`).join('');
 $('chips').onclick=e=>{const m=e.target.dataset.m;if(m)location.hash=m};
 // ---------- Zustand ----------
-let cur=null,mus='brust',p=0,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,clock=0,last=0,raf=0,rows=[],draft={},back='start',tick=0;
+let cur=null,mus='brust',p=0,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,clock=0,last=0,raf=0,fig=null,rows=[],draft={},back='start',tick=0,tapped=false;
 const row=(e,x)=>`<a class="row" href="#${e.id}"><svg viewBox="0 -14 340 306" aria-hidden="true">${scene(e,.5)}</svg><span><b style="color:var(--ink)">${e.n}</b>${x??e.m.map(mn).join(', ')}</span></a>`;
 function showMuscle(){
+ fig?.select(mus,!tapped);tapped=false;
  $('mname').textContent='Geräte für: '+mn(mus);$('minfo').textContent=MUS[mus][1];
  const a=EX.filter(e=>e.m.includes(mus)),b=EX.filter(e=>e.s.includes(mus));
  $('mlist').innerHTML=a.map(e=>row(e,'Hauptmuskel<br>'+e.r)).join('')+b.map(e=>row(e,'Trainiert '+mn(mus)+' mit')).join('');
  document.querySelectorAll('[data-m]').forEach(n=>n.classList.toggle('on',n.dataset.m==mus));
  document.querySelectorAll('#chips button').forEach(n=>n.setAttribute('aria-pressed',n.dataset.m==mus));
+ const c=$('chips'),on=c.querySelector('.on');if(c.clientWidth)c.scrollLeft=on.offsetLeft-c.offsetLeft-(c.clientWidth-on.offsetWidth)/2;
 }
 const search=()=>{const q=$('q').value.trim().toLowerCase(),r=EX.filter(e=>[e.n,e.alt,...e.m.map(mn),...e.s.map(mn)].join(' ').toLowerCase().includes(q));$('alist').innerHTML=r.map(e=>row(e)).join('')||'<p class="empty">Dazu gibt es kein Gerät. Such nach einem Muskel wie „Rücken“ oder lösch die Eingabe.</p>'};
 $('q').oninput=search;
@@ -117,8 +119,12 @@ function look(v){
  $('look').setAttribute('aria-label',v=='light'?'Dunkles Design einschalten':'Helles Design einschalten');
  document.querySelectorAll('[data-look-set]').forEach(b=>{const on=b.dataset.lookSet==v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
+// 3D-Figur; ohne WebGL bleibt die gezeichnete Karte
+figure3d($('body3d'),{onPick:m=>{tapped=true;if(location.hash=='#'+m)showMuscle();else location.hash=m},onTurn:f=>{const t=f?'Vorn':'Hinten';if($('side').textContent!=t)$('side').textContent=t}})
+ .catch(()=>null).then(f=>{fig=f;$('fig').hidden=!f;$('flat').hidden=!!f;if(f){f.setWoman(isWoman());f.select(mus,true)}});
+$('turn').onclick=()=>fig?.flip();
 // Figur wechselt mit: alles Sichtbare neu zeichnen, ohne zu scrollen
-const setLook=v=>{look(v);maps();showMuscle();search();logs();if(cur)frame();try{localStorage.setItem('gt-look',v)}catch{}};
+const setLook=v=>{look(v);maps();fig?.setWoman(isWoman());tapped=true;showMuscle();search();logs();if(cur)frame();try{localStorage.setItem('gt-look',v)}catch{}};
 $('look').onclick=()=>setLook(root.dataset.look?'dark':'light');
 document.querySelectorAll('[data-look-set]').forEach(b=>b.onclick=()=>setLook(b.dataset.lookSet));
 look(root.dataset.look||'dark');
@@ -134,7 +140,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=4,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=5,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}

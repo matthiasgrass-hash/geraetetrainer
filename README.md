@@ -2,7 +2,7 @@
 
 Web-App fürs Fitnessstudio: Muskel antippen, passendes Gerät finden und die richtige Ausführung als Animation sehen.
 
-- 14 Muskelbereiche auf einer Körperkarte (vorn und hinten)
+- 14 Muskelbereiche auf einer drehbaren 3D-Figur
 - Zwei Designs: dunkel mit Mann, hell mit Frau als Figur
 - 28 Übungen an Maschinen und Kabelzug mit Einstellung, Schritten, Atmung und häufigen Fehlern
 - Eigener Plan, Satz-Tagebuch und Pausentimer
@@ -18,6 +18,7 @@ iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: i
 - `style.css` Aussehen (dunkel: Glas-Optik auf Nachtblau, hell: Flieder und Magenta)
 - `data.js` Muskeln und Übungstexte
 - `scene.js` Zeichnung und Bewegung der Geräte
+- `figure3d.js`, `body3d.bin` drehbare 3D-Figur (Modell aus MakeHuman-Daten, CC0; siehe `tools/`)
 - `app.js` Bedienung und Speicher
 - `sw.js` Offline-Betrieb (bei jeder Änderung `CACHE` und `VERSION` in `app.js` hochzählen, erst dann bekommen installierte Apps das Update)
 
