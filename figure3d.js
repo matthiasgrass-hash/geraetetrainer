@@ -53,8 +53,8 @@ async function figure3d(cv,{onPick,onTurn,onStar=()=>{}}){
   if(mv.star){lag+=(Math.min(200,now-before)-lag)*.05;if(lag>30&&sharp>1){sharp=Math.max(1,sharp-.5);lag=16}}else lag=16;before=now;
   const D=Math.min(mv.star?sharp:2,devicePixelRatio||1),W=Math.round(cv.clientWidth*D),H=Math.round(cv.clientHeight*D);if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
   gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  // Verwandlung: Aura lodert auf, einmal helles Leuchten, dann steht das Tier da
-  const glow=live&&zs&&t24>-2?Math.min(1,(t24+2)/2.4):0,fl=Math.exp(-(((t24-SWAP)/.42)**2));if(glow)zs.aura(now/1000%600,W/H,glow*glow,sex?0:1,fl);
+  // Verwandlung: Ab STAR lodert die Aura auf (vorher nie), einmal helles Leuchten, dann steht das Tier da
+  const glow=mv.star?1:live&&zs&&t24>0?Math.min(1,t24/SWAP):0,fl=Math.exp(-(((t24-SWAP)/.42)**2));if(glow)zs.aura(now/1000%600,W/H,glow,sex?0:1,fl);
   if(mv.star){zs.figure(M,mv.cur.spin*2*Math.PI,[(.86-.12*mv.cur.zoom)*H/W,.86-.12*mv.cur.zoom,-.07-.12*mv.cur.zoom],!sex,fl);ask();return}gl.useProgram(u.pr);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.ix);
   const Yw=yaw+mv.cur.spin*2*Math.PI;gl.uniform2f(u.rot,Math.cos(Yw),Math.sin(Yw));gl.uniform3fv(u.fit,fit());gl.uniform4fv(u.B,M);colour=colour||['--fig','--figwear','--hit','--figrim'].map(css);
   // Im verrückten Tanz wandern die Farben langsam durch den Regenbogen (kein Blitzen)
