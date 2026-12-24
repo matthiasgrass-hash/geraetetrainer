@@ -1,10 +1,10 @@
 /* Offline-Betrieb: Alle Dateien werden beim ersten Start gespeichert und danach von dort geladen.
    Bei jeder Änderung an der App die Nummer in CACHE und VERSION in app.js erhöhen,
    sonst sehen installierte Geräte sie nicht. */
-const CACHE = 'geraetetrainer-v8';
+const CACHE = 'geraetetrainer-v9';
 const SHELL = ['./', 'index.html', 'style.css', 'data.js', 'scene.js', 'figure3d.js', 'body3d.bin',
   'app.js', 'manifest.webmanifest',
-  'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.png',
+  'icons/apple-touch-icon.png', 'icons/figur-192.png', 'icons/figur-512.png', 'icons/favicon.png',
   'fonts/inter-latin-wght-normal.woff2'];
 
 self.addEventListener('install', e => {
