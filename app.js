@@ -1,0 +1,109 @@
+{
+const $=i=>document.getElementById(i),by=Object.fromEntries(EX.map(e=>[e.id,e])),mn=k=>MUS[k][0];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),de=n=>Number(n).toLocaleString('de-DE');
+// ---------- Körperkarte (rechte Hälfte, wird gespiegelt) ----------
+const SIL='M100 50L109 50C109 62 113 66 128 71C146 74 154 84 154 102C156 120 160 132 162 148C168 168 171 186 172 206C176 216 175 228 169 232C163 230 161 218 161 208C154 188 149 170 147 152C143 138 141 128 139 118C137 140 132 150 130 166C130 180 138 192 141 212C143 240 138 262 133 290C137 312 134 340 127 380L127 390C136 400 134 406 124 406L112 404C111 396 113 390 113 380C108 350 107 322 110 292C107 262 104 240 101 218L100 218Z';
+const SHO='M130 74C146 75 153 86 152 102C151 108 147 110 143 106C143 94 139 84 130 78Z',ARM='M143 110C149 113 152 109 154 112C158 124 159 134 159 146C155 151 151 150 149 146C146 134 142 122 143 110Z',FA='M149 152C154 156 159 154 162 151C167 168 169 184 169 202C166 205 164 205 162 203C157 186 151 170 149 152Z';
+const FR=[['schultern',SHO],['bizeps',ARM],['',FA],['brust','M102 82C112 76 126 77 134 84C140 92 139 104 132 110C122 117 108 115 102 109Z'],['bauch','M102 117L115 119L116 134L102 134ZM102 137L116.500 137L116 153L102 153ZM102 156L116 156L114 173L102 173ZM102 176L113.500 176C111 187 107 197 102 203Z'],['bauch','M119 118C126 116 131 113 136 112C137 130 131 146 128 162C128 172 124 180 117 184C120 160 121 140 119 118Z'],['huefte','M130 172C138 186 141 204 140 222C134 210 129 196 126 182Z'],['adduktoren','M103 212C108 206 114 200 119 194C111 216 108 236 109 256C105 242 103 228 103 212Z'],['quads','M122 192C133 208 140 222 139 242C139 258 135 272 130 284C124 290 116 288 113 280C110 262 110 230 122 192Z'],['waden','M113 298C118 294 126 294 131 298C134 318 130 346 124 374C120 376 117 376 115 374C111 350 110 322 113 298Z']];
+const BK=[['schultern',SHO],['trizeps',ARM],['',FA],['ruecken','M101 54L107 54C108 66 116 70 129 75C124 88 110 98 101 122Z'],['lat','M126 88C134 94 138 102 138 114C137 130 131 146 126 158C116 152 107 140 103 126C108 110 118 102 126 88Z'],['strecker','M101 132C107 146 115 156 125 162C125 168 124 171 122 175C113 174 106 178 101 185Z'],['po','M102 190C108 181 119 177 126 180C126 196 132 210 138 222C130 232 110 232 102 222Z'],['huefte','M130 172C138 186 141 204 140 220C133 208 128 194 128 180Z'],['beinbeuger','M103 231C112 237 130 236 139 227C141 250 137 268 131 286C125 290 117 289 112 284C108 266 104 250 103 231Z'],['waden','M112 296C118 292 127 292 131 296C137 314 134 336 126 350C121 354 116 352 113 346C108 330 108 312 112 296Z']];
+const draw=(id,M)=>{const h=`<path class="base" d="${SIL}"/>`+M.map(([k,d])=>`<path class="mus ${k||'n'}" ${k?`data-m="${k}"`:''} d="${d}">${k?`<title>${mn(k)}</title>`:''}</path>`).join('');$(id).innerHTML=`<ellipse class="mus n" cx="100" cy="32" rx="16" ry="21"/><g>${h}</g><g transform="matrix(-1 0 0 1 200 0)">${h}</g>`;$(id).onclick=e=>{const m=e.target.dataset.m;if(m)location.hash=m}};
+draw('front',FR);draw('back',BK);
+$('chips').innerHTML=Object.keys(MUS).map(k=>`<button data-m="${k}">${mn(k)}</button>`).join('');
+$('chips').onclick=e=>{const m=e.target.dataset.m;if(m)location.hash=m};
+// ---------- Zustand ----------
+let cur=null,mus='brust',p=0,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,clock=0,last=0,raf=0,rows=[],draft={},back='start',tick=0;
+const row=(e,x)=>`<a class="row" href="#${e.id}"><svg viewBox="0 -14 340 306" aria-hidden="true">${scene(e,.5)}</svg><span><b style="color:var(--ink)">${e.n}</b>${x??e.m.map(mn).join(', ')}</span></a>`;
+function showMuscle(){
+ $('mname').textContent='Geräte für: '+mn(mus);$('minfo').textContent=MUS[mus][1];
+ const a=EX.filter(e=>e.m.includes(mus)),b=EX.filter(e=>e.s.includes(mus));
+ $('mlist').innerHTML=a.map(e=>row(e,'Hauptmuskel, '+e.r)).join('')+b.map(e=>row(e,'Trainiert '+mn(mus)+' mit')).join('');
+ document.querySelectorAll('[data-m]').forEach(n=>n.classList.toggle('on',n.dataset.m==mus));
+ document.querySelectorAll('#chips button').forEach(n=>n.setAttribute('aria-pressed',n.dataset.m==mus));
+}
+const search=()=>{const q=$('q').value.trim().toLowerCase(),r=EX.filter(e=>[e.n,e.alt,...e.m.map(mn),...e.s.map(mn)].join(' ').toLowerCase().includes(q));$('alist').innerHTML=r.map(e=>row(e)).join('')||'<p class="empty">Dazu gibt es kein Gerät. Such nach einem Muskel wie „Rücken“ oder lösch die Eingabe.</p>'};
+$('q').oninput=search;
+// ---------- Animation ----------
+const ease=x=>x*x*(3-2*x);
+function frame(){
+ $('stage').innerHTML=scene(cur,p);
+}
+function cue(i){$('cue').textContent=i<0?'Regler ziehen: Start bis Endposition':cur.cue[i]}
+let lastCue;
+function loop(t){
+ raf=0;if(!cur||!play)return;clock+=Math.min(60,t-(last||t));last=t;
+ const[a,b]=cur.ecc?[2600,1500]:[1500,2600],h=500,T=a+b+2*h,c=clock%T;let k=0;
+ if(c<a)p=ease(c/a);else if(c<a+h)p=1;else if(c<a+h+b){p=1-ease((c-a-h)/b);k=1}else{p=0;k=1}
+ frame();$('pos').value=p*100;if(k!==lastCue)cue(lastCue=k);raf=requestAnimationFrame(loop)}
+function setPlay(v){play=v;$('pp').innerHTML=v?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 3l14 9-14 9z"/></svg>';$('pp').setAttribute('aria-label',v?'Animation anhalten':'Animation abspielen');last=0;lastCue=null;if(v&&!raf)raf=requestAnimationFrame(loop);if(!v)cue(-1)}
+$('pp').onclick=()=>setPlay(!play);
+$('pos').oninput=e=>{if(play)setPlay(false);p=e.target.value/100;frame()};
+// ---------- Gerät ----------
+const ok='<svg viewBox="0 0 20 20"><path d="M3 10l5 5 9-11"/></svg>',no='<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>';
+function showEx(e){
+ const fresh=cur!==e;cur=e;$('xn').textContent=e.n;$('xalt').textContent=e.alt+(e.view?', '+e.view:'');
+ $('facts').innerHTML=`<dt>Hauptmuskel</dt><dd>${e.m.map(mn).join(', ')}</dd>${e.s.length?`<dt>Arbeitet mit</dt><dd>${e.s.map(mn).join(', ')}</dd>`:''}<dt>Richtwert</dt><dd>${e.r} Wiederholungen</dd><dt>Pause</dt><dd>90 Sekunden zwischen den Sätzen</dd>`;
+ $('set').innerHTML=e.set.map(x=>`<li>${ok}${x}</li>`).join('');$('do').innerHTML=e.do.map(x=>`<li>${x}</li>`).join('');$('bad').innerHTML=e.bad.map(x=>`<li>${no}${x}</li>`).join('');
+ $('err').textContent='';if(fresh){clock=0;p=0}frame();setPlay(play);fill();logs();
+}
+function fill(){if(!cur)return;const l=rows.filter(r=>r.ex==cur.id).sort((a,b)=>b.at-a.at)[0],d=draft[cur.id];$('kg').value=d?.kg??(l?de(l.kg):'20');$('reps').value=d?.reps??(l?l.reps:'10')}
+const num=i=>parseFloat($(i).value.replace(',','.')),keep=()=>draft[cur.id]={kg:$('kg').value,reps:$('reps').value};
+$('kg').oninput=$('reps').oninput=keep;
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.s.split(',');$(i).value=de(Math.max(i=='reps'?1:0,(num(i)||0)+ +d)).replace(/\./g,'');keep()});
+$('bk').onclick=()=>location.hash=back;
+// ---------- Speicher: nur auf diesem Gerät ----------
+const LS='gt-rows';
+// wirft, wenn der Browser nicht speichern kann; dann bleibt der alte Stand
+function save(r){localStorage.setItem(LS,JSON.stringify(r));rows=r;logs()}
+const put=async r=>save(rows.filter(x=>x.id!=r.id).concat(r)),del=async id=>save(rows.filter(x=>x.id!=id));
+let undoT;
+const fail=()=>{bar('<span>Nicht gespeichert. Der Speicher ist voll oder der Browser ist im privaten Modus.</span><button data-x>Schließen</button>')};
+async function remove(id){const r=rows.find(x=>x.id==id);if(!r)return;try{await del(id);bar('<span>Satz gelöscht</span><button data-undo>Rückgängig</button>');$('bar').querySelector('[data-undo]').onclick=()=>{put({...r}).catch(fail);bar('')};undoT=setTimeout(()=>bar(''),6000)}catch{fail()}}
+const setRow=(r,name)=>`<div class="set"><b>${de(r.kg)} kg × ${esc(r.reps)}</b><span>${name?esc(by[r.ex]?.n??r.ex):new Date(r.at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</span><button data-del="${esc(r.id)}" aria-label="Satz löschen">Löschen</button></div>`;
+const day=t=>new Date(t).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+function logs(){
+ const S=rows.filter(r=>r.ex&&r.at&&!r.fav).sort((a,b)=>b.at-a.at),fav=rows.filter(r=>r.fav&&by[r.ex]).sort((a,b)=>a.at-b.at),now=day(Date.now());
+ if(cur){const m=S.filter(r=>r.ex==cur.id),d=[...new Set(m.map(r=>day(r.at)))].slice(0,3),f=fav.some(r=>r.ex==cur.id);
+  $('sets').innerHTML=d.map(x=>`<h3 style="margin:16px 0 2px">${x==now?'Heute':x}</h3>`+m.filter(r=>day(r.at)==x).map(r=>setRow(r)).join('')).join('');
+  $('fav').textContent=f?'Im Plan':'Zum Plan hinzufügen';$('fav').classList.toggle('on',f);$('fav').setAttribute('aria-pressed',f)}
+ $('plan').innerHTML=fav.map(r=>{const n=S.filter(s=>s.ex==r.ex&&day(s.at)==now).length;return row(by[r.ex],n?`Heute ${n} ${n==1?'Satz':'Sätze'}`:'Heute noch offen')}).join('')||'<p class="empty">Öffne ein Gerät und tippe auf „Zum Plan hinzufügen“. Dann findest du es hier im Studio sofort wieder.</p>';
+ const D=[...new Set(S.map(r=>day(r.at)))].slice(0,30);
+ $('hist').innerHTML=D.map(x=>{const m=S.filter(r=>day(r.at)==x);return`<h3 style="margin:20px 0 2px">${x==now?'Heute':x}</h3><p class="sub">${m.length} ${m.length==1?'Satz':'Sätze'}, ${de(Math.round(m.reduce((s,r)=>s+r.kg*r.reps,0)))} kg bewegt</p>`+m.map(r=>setRow(r,1)).join('')}).join('')||'<p class="empty">Noch keine Sätze. Trag beim Gerät Gewicht und Wiederholungen ein.</p>';
+}
+document.addEventListener('click',e=>{const d=e.target.dataset?.del;if(d)remove(d)});
+$('fav').onclick=async()=>{const id='fav-'+cur.id;try{rows.some(r=>r.id==id)?await del(id):await put({id,ex:cur.id,fav:true,at:Date.now()})}catch{fail()}};
+$('save').onclick=async()=>{const kg=num('kg'),reps=Math.round(num('reps'));
+ if(!(kg>=0&&kg<=1000)){$('err').textContent='Trag beim Gewicht eine Zahl von 0 bis 1000 ein.';$('kg').focus();return}
+ if(!(reps>=1&&reps<=200)){$('err').textContent='Trag 1 bis 200 Wiederholungen ein.';$('reps').focus();return}
+ $('err').textContent='';$('save').disabled=true;const at=Date.now();
+ try{await put({id:'s'+at,ex:cur.id,kg,reps,at});rest(at+90000)}catch{fail()}$('save').disabled=false};
+// ---------- Pausentimer / Hinweisleiste ----------
+let end=0;
+function bar(h){clearInterval(tick);clearTimeout(undoT);end=0;$('bar').innerHTML=h;$('bar').hidden=!h;const x=$('bar').querySelector('[data-x]');if(x)x.onclick=()=>bar('')}
+function rest(t){bar('<span>Pause</span><b></b><button data-p>+30 s</button><button data-x>Beenden</button>');end=t;$('bar').querySelector('[data-p]').onclick=()=>{end+=30000;up()};
+ const up=()=>{const s=Math.ceil((end-Date.now())/1000);if(s<=0){bar('<span>Pause vorbei. Nächster Satz!</span><button data-x>Schließen</button>');return}$('bar').querySelector('b').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};up();if(end)tick=setInterval(up,250)}
+// ---------- Navigation ----------
+let first=true;
+function route(){
+ const h=location.hash.slice(1)||'start',e=by[h],v=e?'ex':h=='geraete'?'all':h=='training'?'log':'body';
+ for(const k of['body','all','log','ex'])$('v-'+k).hidden=k!=v;
+ if(!e){back=h;cur=null}
+ document.querySelectorAll('nav a').forEach((a,i)=>{const on=(v=='ex'?(back=='geraete'?1:back=='training'?2:0):['body','all','log'].indexOf(v))==i;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(e){showEx(e);scrollTo(0,0)}else if(v=='body'){const pick=MUS[h];if(pick)mus=h;showMuscle();if(pick&&!first)$('hits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<800?'center':'nearest'});else scrollTo(0,0)}else{if(v=='all')search();else logs();scrollTo(0,0)}
+ first=false}
+addEventListener('hashchange',route);
+try{rows=JSON.parse(localStorage.getItem(LS))||[]}catch{}
+$('store').textContent='Deine Einträge liegen nur auf diesem Gerät.';
+route();
+// ---------- Datensicherung ----------
+$('exp').onclick=async()=>{
+ const d=new Date(),name=`geraetetrainer-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,f=new File([JSON.stringify({app:'geraetetrainer',rows},null,1)],name,{type:'application/json'});
+ if(navigator.maxTouchPoints&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
+ const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000)};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ let r;try{const d=JSON.parse(await f.text());if(d.app!='geraetetrainer')throw 0;r=d.rows.filter(x=>x&&typeof x.id=='string'&&by[x.ex]&&Number.isFinite(x.at)&&(x.fav===true||(Number.isFinite(x.kg)&&Number.isFinite(x.reps))))}catch{bar('<span>Das ist keine Gerätetrainer-Sicherung. Wähl die Datei, die mit „geraetetrainer-“ beginnt.</span><button data-x>Schließen</button>');return}
+ const n=r.filter(x=>!rows.some(y=>y.id==x.id));
+ try{save(rows.concat(n));bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}

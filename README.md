@@ -1,0 +1,22 @@
+# Gerätetrainer
+
+Web-App fürs Fitnessstudio: Muskel antippen, passendes Gerät finden und die richtige Ausführung als Animation sehen.
+
+- 14 Muskelbereiche auf einer Körperkarte (vorn und hinten)
+- 28 Übungen an Maschinen und Kabelzug mit Einstellung, Schritten, Atmung und häufigen Fehlern
+- Eigener Plan, Satz-Tagebuch und Pausentimer
+- Läuft offline, sobald die App einmal geöffnet war
+- Einträge bleiben auf dem Gerät. Sichern und Übertragen unter Training → Datensicherung
+
+## Auf den Homescreen
+
+iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: in Chrome Menü → App installieren.
+
+## Aufbau
+
+- `data.js` Muskeln und Übungstexte
+- `scene.js` Zeichnung und Bewegung der Geräte
+- `app.js` Bedienung und Speicher
+- `sw.js` Offline-Betrieb (bei jeder Änderung `CACHE` hochzählen)
+
+Kein Build-Schritt nötig. Veröffentlicht über GitHub Pages aus dem Branch `main`. Schrift: Barlow (SIL Open Font License).
