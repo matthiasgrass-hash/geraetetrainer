@@ -113,6 +113,7 @@ function logs(){
  $('plan').innerHTML=fav.map(r=>{const n=S.filter(s=>s.ex==r.ex&&day(s.at)==now).reduce((a,s)=>a+(+s.x||1),0);return row(by[r.ex],n?`Heute ${n} ${n==1?'Satz':'Sätze'}`:'Heute noch offen')}).join('')||'<p class="empty">Öffne eine Übung und tippe auf „Zum Plan hinzufügen“. Dann findest du es hier im Studio sofort wieder.</p>';
  const D=[...new Set(S.map(r=>day(r.at)))].slice(0,30);
  $('hist').innerHTML=D.map(x=>{const m=S.filter(r=>day(r.at)==x);const n=m.reduce((s,r)=>s+(+r.x||1),0),kg=m.reduce((s,r)=>s+r.kg*r.reps,0);return`<h3 style="margin:20px 0 2px">${x==now?'Heute':x}</h3><p class="sub">${de(n)} ${n==1?'Satz':'Sätze'}${kg?`, ${de(Math.round(kg))} kg bewegt`:''}</p>`+m.map(r=>setRow(r,1)).join('')}).join('')||'<p class="empty">Noch keine Sätze. Trag bei einer Übung einen Satz ein oder mach ein Workout.</p>';
+ cal();
 }
 document.addEventListener('click',e=>{const d=e.target.dataset?.del;if(d)remove(d)});
 $('fav').onclick=async()=>{const id='fav-'+cur.id;try{rows.some(r=>r.id==id)?await del(id):await put({id,ex:cur.id,fav:true,at:Date.now()})}catch{fail()}};
@@ -173,7 +174,7 @@ $('rnext').onclick=()=>{rez=(rez+1)%RECIPES.length;recipe();if(ropen)document.qu
 $('rp').onclick=e=>{const p=+e.target.dataset.p;if(p){food.p=p;keepFood();recipe()}};
 recipe();
 // App lag über Nacht offen im Hintergrund
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&date()){showTip();recipe()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&date()){showTip();recipe();cd=ymd(new Date());cm=cd.slice(0,7);cal()}});
 $('tnext').onclick=()=>{tipp=(tipp+1)%FOOD.tipps.length;showTip()};
 $('zeit').innerHTML=steps(FOOD.zeit);$('essen').innerHTML=steps(FOOD.essen);$('irr').innerHTML=steps(FOOD.irrtum);
 $('prot').innerHTML=[...FOOD.eiweiss].sort((a,b)=>b[2]-a[2]).map(([n,p,g,v])=>`<div${v?' class="veg"':''}><span>${n}<small>${p}</small></span><i style="--w:${g/35}"></i><b>${g} g</b></div>`).join('');
@@ -219,12 +220,55 @@ $('wskip').onclick=()=>{next();if(!run.over&&run.held)paint()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')hold(true)});
 // Je Übung ein Eintrag im Tagebuch; nur vollständig geschaffte Runden zählen
 function finish(){const at=Date.now(),L=Object.entries(run.done),n=L.reduce((s,[,x])=>s+x,0);run.over=true;awake(false);
- if(n){try{save(rows.concat(L.map(([ex,x],i)=>({id:'w'+at+'-'+i,ex,kg:0,reps:run.s.w,sec:true,x,at:at-i}))))}catch{fail()}beep(784,.2);setTimeout(()=>beep(1047,.5),180)}
+ if(n){try{save(rows.concat(L.map(([ex,x],i)=>({id:'w'+at+'-'+i,ex,kg:0,reps:run.s.w,sec:true,x,W:run.W.id,at:at-i}))))}catch{fail()}beep(784,.2);setTimeout(()=>beep(1047,.5),180)}
  else{quit();return}
  const min=Math.max(1,Math.round((at-run.start)/60000));$('wsum').textContent=`${run.W.n}: ${n} ${n==1?'Satz':'Sätze'} in ${de(min)} ${min==1?'Minute':'Minuten'}.`;showWork(run.W);scrollTo(0,0)}
 function quit(){awake(false);run=null;if(WK)showWork(WK)}
 $('wend').onclick=finish;$('wok').onclick=()=>{quit();location.hash='zuhause'};
 works();
+// ---------- Trainingskalender ----------
+// Eintrag: d = Datum, k = Art, t = Uhrzeit, w = jede Woche, u = Serie endet, x = ausgelassene Tage, ok = von Hand abgehakt
+const KIND={...Object.fromEntries(WORK.map(w=>[w.id,w.n+' zuhause'])),plan:'Mein Plan im Studio',...Object.fromEntries(Object.keys(MUS).map(k=>['m-'+k,mn(k)+' im Studio'])),'x-ausdauer':'Ausdauer','x-dehnen':'Dehnen','x-frei':'Freies Training'};
+const pad2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`,noon=s=>new Date(s+'T12:00');
+const isDay=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(noon(s)),days2=a=>Array.isArray(a)?a.filter(isDay):[];
+const okPlans=a=>Array.isArray(a)?a.filter(p=>p&&typeof p.id=='string'&&isDay(p.d)&&KIND[p.k]).map(p=>({id:p.id,d:p.d,k:p.k,t:/^\d\d:\d\d$/.test(p.t)?p.t:'',w:!!p.w,u:isDay(p.u)?p.u:'',x:days2(p.x),ok:days2(p.ok)})):[];
+let plans=[],cd=ymd(new Date()),cm=cd.slice(0,7);
+try{plans=okPlans(JSON.parse(localStorage.getItem('gt-cal')))}catch{}
+function keepPlans(L){try{localStorage.setItem('gt-cal',JSON.stringify(L));plans=L;cal();return true}catch{fail();return false}}
+const change=(id,f)=>keepPlans(plans.map(p=>p.id==id?{...p,...f(p)}:p));
+const planned=s=>plans.filter(p=>p.w?s>=p.d&&(!p.u||s<=p.u)&&!p.x.includes(s)&&noon(s).getDay()==noon(p.d).getDay():p.d==s).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
+// was an diesem Tag eingetragen wurde, hakt passende Trainings von selbst ab
+function auto(p,R){const fav=rows.filter(r=>r.fav).map(r=>r.ex);return R.some(r=>p.k.startsWith('w-')?r.W==p.k:p.k=='plan'?fav.includes(r.ex):p.k.startsWith('m-')&&!by[r.ex]?.home&&by[r.ex]?.m.includes(p.k.slice(2)))}
+const isDone=(p,s,R)=>p.ok.includes(s)||auto(p,R);
+function cal(){
+ const M={};for(const r of rows)if(!r.fav&&r.ex&&r.at)(M[ymd(new Date(r.at))]??=[]).push(r);
+ const now=ymd(new Date()),[y,m]=cm.split('-').map(Number),n=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+6)%7;
+ $('cm').textContent=new Date(y,m-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'});
+ $('cg').innerHTML='<i></i>'.repeat(off)+Array.from({length:n},(_,i)=>{const s=cm+'-'+pad2(i+1),R=M[s]||[],P=planned(s),open=P.filter(p=>!isDone(p,s,R)).length,ok=R.length||P.length>open;
+  return`<button data-d="${s}" class="${[s==cd&&'on',s==now&&'now'].filter(Boolean).join(' ')}" aria-pressed="${s==cd}" aria-label="${noon(s).toLocaleDateString('de-DE',{day:'numeric',month:'long'})}${s==now?', heute':''}${open?`, ${open} geplant`:''}${ok?', trainiert':''}">${i+1}<span>${ok?'<b class="ok"></b>':''}${open?`<b class="${s<now?'miss':'pl'}"></b>`:''}</span></button>`}).join('');
+ const R=M[cd]||[],P=planned(cd),c=R.reduce((a,r)=>a+(+r.x||1),0);
+ $('cd').textContent=(cd==now?'Heute, ':'')+noon(cd).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+ $('cl').innerHTML=P.map(p=>{const done=isDone(p,cd,R),self=auto(p,R),to=p.k.startsWith('w-')?p.k:p.k.startsWith('m-')?p.k.slice(2):'';
+  return`<div class="cit${done?' done':''}"><button data-ok="${esc(p.id)}" role="checkbox" aria-checked="${done}" aria-label="${KIND[p.k]} erledigt" ${self||cd>now?'disabled':''}>${ok}</button><div><b>${KIND[p.k]}</b><small>${[p.t&&p.t+' Uhr',p.w&&'jede Woche',done?'erledigt':cd<now&&'nicht gemacht'].filter(Boolean).join(', ')||'geplant'}</small></div>${to&&!done&&cd>=now?`<a href="#${to}">Öffnen</a>`:p.k=='plan'&&!done&&cd>=now?'<button data-plan>Öffnen</button>':''}<button data-cdel="${esc(p.id)}" aria-label="${KIND[p.k]} löschen"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>`}).join('')
+  +(c?`<p class="sub">${c} ${c==1?'Satz':'Sätze'} im Tagebuch</p>`:'')+(!P.length&&!c?`<p class="sub">${cd<now?'Kein Training eingetragen.':'Noch nichts geplant.'}</p>`:'');
+ $('cadd').hidden=cd<now||!$('cf').hidden;if(cd<now)$('cf').hidden=true;
+ const T=planned(now).filter(p=>!isDone(p,now,M[now]||[]));$('heute').hidden=!T.length;if(T.length)$('heute').innerHTML=`<b>Heute geplant</b>${T.map(p=>KIND[p.k]+(p.t?' um '+p.t:'')).join(', ')}`}
+$('ck').innerHTML=[['Zuhause',k=>k.startsWith('w-')],['Studio',k=>k=='plan'||k.startsWith('m-')],['Anderes',k=>k.startsWith('x-')]].map(([n,f])=>`<optgroup label="${n}">${Object.keys(KIND).filter(f).map(k=>`<option value="${k}">${KIND[k].replace(/ (zuhause|im Studio)$/,'')}</option>`).join('')}</optgroup>`).join('');
+const turn=d=>{const[y,m]=cm.split('-').map(Number);cm=ymd(new Date(y,m-1+d,1)).slice(0,7);cal()};
+$('cp').onclick=()=>turn(-1);$('cn').onclick=()=>turn(1);
+$('cg').onclick=e=>{const b=e.target.closest('[data-d]');if(b){cd=b.dataset.d;cal();$('cg').querySelector(`[data-d="${cd}"]`).focus({preventScroll:true})}};
+$('cadd').onclick=()=>{$('cf').hidden=false;$('cadd').hidden=true;$('ck').focus({preventScroll:true})};
+const shut=()=>{$('cf').hidden=true;$('ct').value='';$('cr').checked=false;cal()};$('cx').onclick=shut;
+$('cf').onsubmit=e=>{e.preventDefault();if(keepPlans(plans.concat({id:'c'+Date.now()+Math.random().toString(36).slice(2,7),d:cd,k:$('ck').value,t:$('ct').value,w:$('cr').checked,u:'',x:[],ok:[]})))shut()};
+$('cl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=cd;
+ if('plan'in b.dataset)$('planh').scrollIntoView({behavior:soft()?'smooth':'auto',block:'start'});
+ else if(b.dataset.ok)change(b.dataset.ok,p=>({ok:p.ok.includes(s)?p.ok.filter(x=>x!=s):[...p.ok,s]}));
+ else if(b.dataset.cdel){const id=b.dataset.cdel,p=plans.find(p=>p.id==id),old=plans,undo=()=>{bar('<span>Training gelöscht</span><button data-undo>Rückgängig</button>');$('bar').querySelector('[data-undo]').onclick=()=>{keepPlans(old);bar('')};undoT=setTimeout(()=>bar(''),6000)};
+  if(!p.w){if(keepPlans(plans.filter(q=>q!=p)))undo();return}
+  bar('<span>Löschen:</span><button data-one>Nur dieser Tag</button><button data-all>Ab hier alle</button>');
+  $('bar').querySelector('[data-one]').onclick=()=>{if(change(id,p=>({x:[...p.x,s]})))undo()};
+  $('bar').querySelector('[data-all]').onclick=()=>{const u=noon(s);u.setDate(u.getDate()-1);if(s<=p.d?keepPlans(plans.filter(q=>q.id!=id)):change(id,()=>({u:ymd(u)})))undo()}}};
+cal();
 addEventListener('hashchange',route);
 try{rows=JSON.parse(localStorage.getItem(LS))||[]}catch{}
 $('store').textContent='Deine Einträge liegen nur auf diesem Gerät.';
@@ -248,17 +292,17 @@ document.querySelectorAll('[data-look-set]').forEach(b=>b.onclick=()=>setLook(b.
 look(root.dataset.look||'dark');
 // ---------- Datensicherung ----------
 $('exp').onclick=async()=>{
- const d=new Date(),name=`shapeme-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,f=new File([JSON.stringify({app:'geraetetrainer',rows,food},null,1)],name,{type:'application/json'});
+ const d=new Date(),name=`shapeme-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,f=new File([JSON.stringify({app:'geraetetrainer',rows,food,cal:plans},null,1)],name,{type:'application/json'});
  if(navigator.maxTouchPoints&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
  const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000)};
 $('imp').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- let r,fd;try{const d=JSON.parse(await f.text());fd=d.food;if(d.app!='geraetetrainer')throw 0;r=d.rows.filter(x=>x&&typeof x.id=='string'&&by[x.ex]&&Number.isFinite(x.at)&&(x.fav===true||(Number.isFinite(x.kg)&&Number.isFinite(x.reps))))}catch{bar('<span>Das ist keine shapeMe-Sicherung. Wähl die Datei, die mit „shapeme-“ oder „geraetetrainer-“ beginnt.</span><button data-x>Schließen</button>');return}
+ let r,fd,cx;try{const d=JSON.parse(await f.text());fd=d.food;cx=d.cal;if(d.app!='geraetetrainer')throw 0;r=d.rows.filter(x=>x&&typeof x.id=='string'&&by[x.ex]&&Number.isFinite(x.at)&&(x.fav===true||(Number.isFinite(x.kg)&&Number.isFinite(x.reps))))}catch{bar('<span>Das ist keine shapeMe-Sicherung. Wähl die Datei, die mit „shapeme-“ oder „geraetetrainer-“ beginnt.</span><button data-x>Schließen</button>');return}
  const n=r.filter(x=>!rows.some(y=>y.id==x.id));
- try{save(rows.concat(n));if(fd){takeFood(fd);$('bkg').value=de(food.kg);keepFood();recipe()}bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
+ try{save(rows.concat(n));if(fd){takeFood(fd);$('bkg').value=de(food.kg);keepFood();recipe()}const c=okPlans(cx).filter(p=>!plans.some(q=>q.id==p.id));if(c.length)keepPlans(plans.concat(c));bar(`<span>${n.length+c.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=19,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=20,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
