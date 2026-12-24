@@ -1,10 +1,10 @@
 /* Offline-Betrieb: Alle Dateien werden beim ersten Start gespeichert und danach von dort geladen.
    Bei jeder Änderung an der App die Nummer in CACHE erhöhen, sonst sehen installierte Geräte sie nicht. */
 const CACHE = 'geraetetrainer-v1';
-const SHELL = ['./', 'index.html', 'data.js', 'scene.js', 'app.js', 'manifest.webmanifest',
+const SHELL = ['./', 'index.html', 'style.css', 'data.js', 'scene.js', 'app.js', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.png',
-  'fonts/barlow-latin-400-normal.woff2', 'fonts/barlow-latin-500-normal.woff2', 'fonts/barlow-latin-600-normal.woff2',
-  'fonts/barlow-semi-condensed-latin-700-normal.woff2'];
+  'fonts/poppins-latin-400-normal.woff2', 'fonts/poppins-latin-500-normal.woff2',
+  'fonts/poppins-latin-600-normal.woff2', 'fonts/poppins-latin-700-normal.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

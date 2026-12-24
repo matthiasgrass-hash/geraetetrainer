@@ -14,9 +14,10 @@ iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: i
 
 ## Aufbau
 
+- `style.css` Aussehen (Glas-Optik auf Nachtblau)
 - `data.js` Muskeln und Übungstexte
 - `scene.js` Zeichnung und Bewegung der Geräte
 - `app.js` Bedienung und Speicher
 - `sw.js` Offline-Betrieb (bei jeder Änderung `CACHE` hochzählen)
 
-Kein Build-Schritt nötig. Veröffentlicht über GitHub Pages aus dem Branch `main`. Schrift: Barlow (SIL Open Font License).
+Kein Build-Schritt nötig. Veröffentlicht über GitHub Pages aus dem Branch `main`. Schrift: Poppins (SIL Open Font License).

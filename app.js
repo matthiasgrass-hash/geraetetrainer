@@ -16,7 +16,7 @@ const row=(e,x)=>`<a class="row" href="#${e.id}"><svg viewBox="0 -14 340 306" ar
 function showMuscle(){
  $('mname').textContent='Geräte für: '+mn(mus);$('minfo').textContent=MUS[mus][1];
  const a=EX.filter(e=>e.m.includes(mus)),b=EX.filter(e=>e.s.includes(mus));
- $('mlist').innerHTML=a.map(e=>row(e,'Hauptmuskel, '+e.r)).join('')+b.map(e=>row(e,'Trainiert '+mn(mus)+' mit')).join('');
+ $('mlist').innerHTML=a.map(e=>row(e,'Hauptmuskel<br>'+e.r)).join('')+b.map(e=>row(e,'Trainiert '+mn(mus)+' mit')).join('');
  document.querySelectorAll('[data-m]').forEach(n=>n.classList.toggle('on',n.dataset.m==mus));
  document.querySelectorAll('#chips button').forEach(n=>n.setAttribute('aria-pressed',n.dataset.m==mus));
 }
