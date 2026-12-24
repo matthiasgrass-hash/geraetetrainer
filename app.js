@@ -190,17 +190,17 @@ $('ske').innerHTML=SKIN.essen.map(x=>`<li>${ok}${x}</li>`).join('');$('ska').inn
 let run=null,WK=null,tickW=0,stufe='mittel',wake=null,snd=null;
 try{const s=localStorage.getItem('gt-stufe');if(STUFEN[s])stufe=s}catch{}
 const exOf=w=>w.L.map(id=>by[stufe=='leicht'&&w.leicht?.[id]||id]),mins=w=>{const s=STUFEN[stufe];return Math.round((w.L.length*s.r*(s.w+s.p)-s.p+10)/60)};
-const works=()=>{const me=isWoman()?'f':'m',rank=w=>!w.g?1:w.g==me?0:2;$('wlh').textContent=atHome?'Fertige Workouts':'Schwerpunkte';$('wls').textContent=atHome?'Mit Timer, ohne Geräte. Einfach mitmachen.':'Fertige Zusammenstellungen für deinen Plan.';$('wle').textContent=atHome?'Einzelne Übungen':'Alle Geräte';
- $('wlist').innerHTML=(atHome?WORK:STUDIO).slice().sort((a,b)=>rank(a)-rank(b)).map(w=>`<a href="#${w.id}"><svg viewBox="0 -14 360 306" aria-hidden="true">${scene(by[w.L[1]],1)}</svg><span><b>${w.n}</b>${w.i}<br>${w.L.length} ${w.studio?'Geräte':`Übungen, etwa ${mins(w)} Minuten`}</span></a>`).join('')};
+const works=()=>{const me=isWoman()?'f':'m',rank=w=>w.g?0:1;$('wlh').textContent=atHome?'Fertige Workouts':'Schwerpunkte';$('wls').textContent=atHome?'Mit Timer, ohne Geräte. Einfach mitmachen.':'Fertige Zusammenstellungen für deinen Plan.';$('wle').textContent=atHome?'Einzelne Übungen':'Alle Geräte';
+ $('wlist').innerHTML=(atHome?WORK:STUDIO).filter(w=>!w.g||w.g==me).sort((a,b)=>rank(a)-rank(b)).map(w=>`<a href="#${w.id}"><svg viewBox="0 -14 360 306" aria-hidden="true">${scene(by[w.L[1]],1)}</svg><span><b>${w.n}</b>${w.i}<br>${w.L.length} Übungen${w.studio?'':`, etwa ${mins(w)} Minuten`}</span></a>`).join('')};
 $('wst').innerHTML=Object.entries(STUFEN).map(([k,s])=>`<button data-st="${k}">${s.n}</button>`).join('');
 $('wst').onclick=e=>{const k=e.target.dataset.st;if(k){stufe=k;try{localStorage.setItem('gt-stufe',k)}catch{}showWork(WK);works()}};
 const lack=w=>w.L.filter(id=>!rows.some(r=>r.id=='fav-'+id));
 function showWork(w){WK=w;const s=STUFEN[stufe],on=run&&run.W==w;
  $('wpre').hidden=!!on;$('wrun').hidden=!on||run.over;$('wdone').hidden=!on||!run.over;if(on)return;
  $('wn').textContent=w.n;$('wi').textContent=w.i;$('wd').textContent=`${s.r} Runden mit je ${s.w} Sekunden Übung und ${s.p} Sekunden Pause, etwa ${mins(w)} Minuten.`;
- $('wlev').hidden=$('wsafe').hidden=!!w.studio;$('wcard').hidden=!w.studio;$('wexh').textContent=w.studio?'Geräte':'Übungen';$('wgo').disabled=false;$('wgo').textContent='Workout starten';
- if(w.studio){$('wct').textContent='So baust du Muskeln auf';$('wtips').innerHTML=w.tip.map(x=>`<li>${ok}${x}</li>`).join('');const all=!lack(w).length;$('wgo').disabled=all;$('wgo').textContent=all?'Alle Geräte sind in deinem Plan':'In meinen Plan übernehmen'}
- $('wex').innerHTML=exOf(w).map(e=>row(e,w.studio?e.r+' Wiederholungen':undefined)).join('');
+ $('wlev').hidden=$('wsafe').hidden=!!w.studio;$('wcard').hidden=!w.studio;$('wexh').textContent='Übungen';$('wgo').disabled=false;$('wgo').textContent='Workout starten';
+ if(w.studio){$('wct').textContent='So baust du Muskeln auf';$('wtips').innerHTML=w.tip.map(x=>`<li>${ok}${x}</li>`).join('');const all=!lack(w).length;$('wgo').disabled=all;$('wgo').textContent=all?'Alle Übungen sind in deinem Plan':'In meinen Plan übernehmen'}
+ $('wex').innerHTML=exOf(w).map(e=>row(e,w.studio?e.r+(e.hold?' Sekunden':' Wiederholungen'):undefined)).join('');
  document.querySelectorAll('#wst button').forEach(b=>{const on=b.dataset.st==stufe;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 $('wbk').onclick=()=>location.hash=WK.studio?'geraete':'zuhause';
 function beep(f,d=.14){try{const o=snd.createOscillator(),g=snd.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,snd.currentTime);g.gain.exponentialRampToValueAtTime(.001,snd.currentTime+d);o.connect(g).connect(snd.destination);o.start();o.stop(snd.currentTime+d)}catch{}}
@@ -265,7 +265,10 @@ function cal(){
   +(c?`<p class="sub">${c} ${c==1?'Satz':'Sätze'} im Tagebuch</p>`:'')+(!P.length&&!c?`<p class="sub">${cd<now?'Kein Training eingetragen.':'Noch nichts geplant.'}</p>`:'');
  $('cadd').hidden=cd<now||!$('cf').hidden;if(cd<now)$('cf').hidden=true;
  const T=planned(now).filter(p=>!isDone(p,now,M[now]||[]));$('heute').hidden=!T.length;if(T.length)$('heute').innerHTML=`<b>Heute geplant</b>${T.map(p=>KIND[p.k]+(p.t?' um '+p.t:'')).join(', ')}`}
-$('ck').innerHTML=[['Zuhause',k=>k.startsWith('w-')],['Studio',k=>k=='plan'||/^[ms]-/.test(k)],['Anderes',k=>k.startsWith('x-')]].map(([n,f])=>`<optgroup label="${n}">${Object.keys(KIND).filter(f).map(k=>`<option value="${k}">${KIND[k].replace(/ (zuhause|im Studio)$/,'')}</option>`).join('')}</optgroup>`).join('');
+// Auswahl passend zur Figur; schon Geplantes bleibt immer sichtbar
+function kinds(){const me=isWoman()?'f':'m',old=$('ck').value,no=[...WORK,...STUDIO].filter(w=>w.g&&w.g!=me).map(w=>w.id);
+$('ck').innerHTML=[['Zuhause',k=>k.startsWith('w-')],['Studio',k=>k=='plan'||/^[ms]-/.test(k)],['Anderes',k=>k.startsWith('x-')]].map(([n,f])=>`<optgroup label="${n}">${Object.keys(KIND).filter(k=>f(k)&&!no.includes(k)).map(k=>`<option value="${k}">${KIND[k].replace(/ (zuhause|im Studio)$/,'')}</option>`).join('')}</optgroup>`).join('');if(old&&!no.includes(old))$('ck').value=old}
+kinds();
 const turn=d=>{const[y,m]=cm.split('-').map(Number);cm=ymd(new Date(y,m-1+d,1)).slice(0,7);cal()};
 $('cp').onclick=()=>turn(-1);$('cn').onclick=()=>turn(1);
 $('cg').onclick=e=>{const b=e.target.closest('[data-d]');if(b){cd=b.dataset.d;cal();$('cg').querySelector(`[data-d="${cd}"]`).focus({preventScroll:true})}};
@@ -298,7 +301,7 @@ figure3d($('body3d'),{onStar:n=>{const p=document.querySelector('#fig>p');p.data
  .catch(()=>null).then(f=>{fig=f;$('fig').hidden=!f;$('flat').hidden=!!f;if(f){f.setWoman(isWoman());f.select(mus,true)}});
 $('turn').onclick=()=>fig?.flip();
 // Figur wechselt mit: alles Sichtbare neu zeichnen, ohne zu scrollen
-const setLook=v=>{look(v);maps();fig?.setWoman(isWoman());tapped=true;showMuscle();search();logs();works();if(WK&&!run)showWork(WK);if(cur)frame();try{localStorage.setItem('gt-look',v)}catch{}};
+const setLook=v=>{look(v);maps();fig?.setWoman(isWoman());tapped=true;showMuscle();search();logs();works();kinds();if(WK&&!run)showWork(WK);if(cur)frame();try{localStorage.setItem('gt-look',v)}catch{}};
 $('look').onclick=()=>setLook(root.dataset.look?'dark':'light');
 document.querySelectorAll('[data-look-set]').forEach(b=>b.onclick=()=>setLook(b.dataset.lookSet));
 look(root.dataset.look||'dark');
@@ -314,7 +317,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));if(fd){takeFood(fd);$('bkg').value=de(food.kg);keepFood();recipe()}const c=okPlans(cx).filter(p=>!plans.some(q=>q.id==p.id));if(c.length)keepPlans(plans.concat(c));bar(`<span>${n.length+c.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=23,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=24,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}

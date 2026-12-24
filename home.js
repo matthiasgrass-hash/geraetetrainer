@@ -61,6 +61,18 @@ bad:['Hüfte hängt durch.','Ellbogen stehen im rechten Winkel vom Körper ab.',
 set:['Matte oder Handtuch unter die Knie legen.','Hände etwas breiter als die Schultern aufsetzen.'],
 do:['Von den Knien bis zum Kopf eine Linie bilden.','Brust langsam bis knapp über den Boden senken.','Hochdrücken. Schaffst du 15 saubere, probier die normale Liegestütz.'],
 bad:['Po bleibt oben und nur die Arme beugen sich.','Hüfte hängt durch.']},
+{id:'breitliegestuetz',n:'Breite Liegestütz',alt:'Wide Push-up',m:['brust'],s:['schultern','trizeps'],r:'3 × 8–15',ecc:1,cue:['Langsam senken, einatmen','Hochdrücken, ausatmen'],
+set:['Hände etwa eineinhalb Mal so breit wie die Schultern aufsetzen.','Zu schwer? Setz die Knie ab.'],
+do:['Bauch und Po anspannen, der Körper bildet eine Linie.','Senken, bis du die Dehnung in der Brust spürst.','Hochdrücken und oben die Brust bewusst anspannen.'],
+bad:['Ellbogen stehen auf Schulterhöhe ab. Besser etwas Richtung Hüfte.','Hände stehen vor den Schultern.','Hüfte hängt durch.']},
+{id:'tischliegestuetz',n:'Liegestütz am Tisch',alt:'Incline Push-up',m:['brust'],s:['trizeps','schultern'],r:'3 × 10–20',ecc:1,cue:['Langsam senken, einatmen','Hochdrücken, ausatmen'],
+set:['Stabilen Tisch oder Arbeitsplatte nehmen, die nicht wegrutscht.','Hände etwas breiter als die Schultern auf die Kante, Füße weit nach hinten.'],
+do:['Körper gerade halten, Bauch anspannen.','Brust langsam zur Kante senken.','Hochdrücken. Je höher die Kante, desto leichter wird es.'],
+bad:['Hüfte hängt durch.','Der Tisch rutscht oder kippt.']},
+{id:'rucksacktrizeps',n:'Trizepsstrecken mit Rucksack',alt:'Overhead Triceps Extension',m:['trizeps'],s:[],r:'3 × 8–12',cue:['Nach oben strecken, ausatmen','Langsam hinter den Kopf, einatmen'],
+set:['Rucksack leicht füllen, gut schließen und am oberen Griff fassen.','Auf einen stabilen Stuhl setzen, Rücken gerade.'],
+do:['Rucksack mit beiden Händen über den Kopf heben.','Nur die Unterarme beugen und den Rucksack langsam hinter den Kopf senken.','Wieder nach oben strecken, die Oberarme bleiben neben dem Kopf.'],
+bad:['Ellbogen fallen weit nach außen.','Ins Hohlkreuz gehen.','Zu schwer packen und den Rucksack an den Kopf stoßen.']},
 {id:'hochliegestuetz',n:'Liegestütz mit Füßen erhöht',alt:'Decline Push-up',m:['brust'],s:['schultern','trizeps'],r:'3 × 6–12',ecc:1,cue:['Langsam senken, einatmen','Hochdrücken, ausatmen'],
 set:['Stabilen Stuhl ohne Rollen an die Wand stellen, Füße auf die Sitzfläche.','Hände etwas breiter als die Schultern. Je höher die Füße, desto schwerer.'],
 do:['Bauch und Po anspannen, der Körper bildet eine Linie.','Brust langsam bis knapp über den Boden senken.','Kräftig hochdrücken, bis die Arme fast gestreckt sind.'],
@@ -101,6 +113,18 @@ bad:['Hüfte hängt durch.','Po steht weit nach oben.','Luft anhalten.']},
 set:['Auf den Rücken legen, Füße aufstellen.','Fingerspitzen nur leicht an die Schläfen legen.'],
 do:['Unteren Rücken sanft in den Boden drücken.','Schultern wenige Zentimeter vom Boden heben, der Blick geht zur Decke.','Langsam abrollen, ohne den Kopf ganz abzulegen.'],
 bad:['Mit den Händen am Kopf ziehen.','Ganz nach oben setzen, dann arbeitet vor allem die Hüfte.']},
+{id:'fahrrad',n:'Fahrrad-Crunch',alt:'Bicycle Crunch',m:['bauch'],s:['quads'],r:'3 × 16–30',cue:['Ein Knie zur Brust, ausatmen','Seite wechseln, einatmen'],
+set:['Auf den Rücken legen, Fingerspitzen leicht an die Schläfen.','Beine anheben, Knie über die Hüfte.'],
+do:['Schultern anheben und den unteren Rücken in den Boden drücken.','Ein Knie heranziehen und die gegenüberliegende Schulter dorthin drehen. Das andere Bein strecken.','Langsam und gleichmäßig wechseln, wie beim Radfahren.'],
+bad:['Am Kopf ziehen.','Zu schnell treten, dann arbeitet der Bauch weniger.','Rücken hebt vom Boden ab.']},
+{id:'reversecrunch',n:'Umgekehrter Crunch',alt:'Reverse Crunch',m:['bauch'],s:[],r:'3 × 10–15',cue:['Becken einrollen, ausatmen','Langsam ablegen, einatmen'],
+set:['Auf den Rücken legen, Arme neben dem Körper.','Knie im rechten Winkel über die Hüfte heben.'],
+do:['Bauch anspannen und die Knie Richtung Brust ziehen.','Das Becken wenige Zentimeter vom Boden abrollen.','Langsam ablegen, die Beine bleiben angewinkelt.'],
+bad:['Mit den Beinen Schwung holen.','Kräftig mit den Armen drücken.']},
+{id:'seitstuetz',n:'Seitstütz',alt:'Side Plank',m:['bauch'],s:['huefte','schultern'],r:'3 × 15–40 je Seite',hold:1,side:1,cue:['Halten und ruhig weiteratmen','Halten und ruhig weiteratmen'],
+set:['Auf die Seite legen, Ellbogen unter der Schulter, am besten auf einer Matte.','Zu schwer? Beug die Knie und stütz dich darauf ab.'],
+do:['Hüfte heben, bis der Körper von Kopf bis Fuß gerade ist.','Bauch und Po anspannen, der Nacken bleibt lang.','Halten und dabei weiteratmen. Danach die Seite wechseln.'],
+bad:['Hüfte sinkt ab.','Schulter zieht zum Ohr.','Oberkörper dreht sich nach vorn.']},
 {id:'beinhebenliegend',n:'Beinheben im Liegen',alt:'Lying Leg Raise',m:['bauch'],s:[],r:'3 × 8–15',cue:['Beine heben, ausatmen','Langsam senken, einatmen'],
 set:['Auf den Rücken legen, Hände neben oder unter den Po.','Zu schwer? Beug die Knie.'],
 do:['Unteren Rücken in den Boden drücken.','Beine heben, bis sie fast senkrecht sind.','Nur so weit senken, wie der Rücken am Boden bleibt.'],
@@ -115,6 +139,7 @@ do:['Mit den Füßen auseinander springen und die Arme über den Kopf führen.',
 bad:['Mit gestreckten Knien hart landen.','Hohlkreuz beim Armheben.']}];
 for(const e of HOME){e.home=1;EX.push(e)}
 const mat=(a,b)=>L(a,282,b,282,5,'var(--pad)'),wall=x=>fr(x,20,x,280,8),chair=(x1,x2,y,b)=>pad(x1,y,x2,y,10)+fr(x1+4,y+8,x1,279,6)+fr(x2-4,y+8,x2,279,6)+fr(b,y,b,y-82,7);
+const pack=(x,y)=>`<path d="M${f1(x-7)} ${f1(y+10)}Q${f1(x+1)} ${f1(y-8)} ${f1(x+9)} ${f1(y+10)}" fill="none" stroke="var(--cable)" stroke-width="4"/><rect x="${f1(x-15)}" y="${f1(y+7)}" width="34" height="44" rx="10" fill="var(--pad)"/><rect x="${f1(x-9)}" y="${f1(y+27)}" width="22" height="16" rx="5" fill="var(--steel)" opacity=".7"/>`;
 Object.assign(SC,{
 kniebeuge:{a:{hip:[150,149],t:2,hd:[172,150],ft:[150,274]},b:{hip:[112,214],t:38,hd:[240,146]},bg:()=>''},
 ausfallschritt:{fg:35,a:{hip:[165,166],t:2,hl:[62,10],ft:[225,274],fl:[96,264]},b:{hip:[165,208]},bg:()=>''},
@@ -132,10 +157,16 @@ superman:{a:{hip:[165,262],t:90,hd:[325,270],ft:[39,268],fd:-80},b:{t:75,hd:[320
 plank:{a:{hip:[170,244],t:81.5,hd:[290,275],ft:[45,262],fd:12},b:{hip:[170,241]},bg:()=>mat(230,320)},
 crunchboden:{a:{hip:[190,262],t:-90,hl:[-24,16],ft:[258,272]},b:{t:-62},bg:()=>mat(50,275)},
 beinhebenliegend:{es:-1,a:{hip:[185,262],t:-90,hd:[186,272],th:96,sh:96},b:{th:170,sh:172},bg:()=>mat(50,275)},
+fahrrad:{fg:170,a:{hip:[190,262],t:-64,hl:[-24,16],ft:[238,194],fl:[308,232],fd:170},b:{ft:[308,232],fl:[238,194]},bg:()=>mat(50,275)},
+reversecrunch:{a:{es:-1,hip:[185,262],t:-90,ht:-90,hd:[186,272],th:176,sh:96},b:{hip:[180,250],t:-103,th:208,sh:118},bg:()=>mat(50,275)},
+seitstuetz:{f:1,tf:'translate(14 341) rotate(-76) scale(.85)',a:{el:[54,154],ha:[24,194],el2:[70,128],ha2:[78,94],kn:[13,265],an:[13,325]},b:{el:[54,153]},bg:()=>mat(60,330),m:()=>''},
 bergsteiger:{fg:12,a:{hip:[173,217],t:69,hd:[250,274],ft:[55,262],fl:[158,258],fd:12},b:{ft:[158,258],fl:[55,262]},bg:()=>''},
+breitliegestuetz:{a:{hip:[173,217],t:69,hd:[258,274],ft:[55,262],fd:12},b:{hip:[180,254],t:86.5},bg:()=>''},
+tischliegestuetz:{a:{hip:[166,181],t:50,hd:[262,202],ft:[70,262],fd:25},b:{hip:[182,205],t:63},bg:()=>pad(252,213,335,213,12)+fr(264,219,264,280,8)+fr(324,219,324,280,8)},
+rucksacktrizeps:{a:{hip:[128,212],t:0,ua:170,fa:-32,...T0},b:{ua:174,fa:-172},bg:()=>chair(98,156,232,98),mb:j=>pack(j.ha[0]-6,j.ha[1]-4)},
 hochliegestuetz:{a:{hip:[177,197],t:83,hd:[254,273],ft:[52,212],fd:12},b:{hip:[176,235],t:100},bg:()=>chair(22,86,238,22)},
 engeliegestuetz:{a:{hip:[173,217],t:69,hd:[238,274],ft:[55,262],fd:12},b:{hip:[180,254],t:86.5},bg:()=>''},
-rucksackcurl:{a:{hip:[150,149],t:0,ua:4,fa:16,ft:[150,274]},b:{ua:8,fa:138},bg:()=>'',m:j=>{const[x,y]=j.ha;return`<path d="M${f1(x-7)} ${f1(y+10)}Q${f1(x+1)} ${f1(y-8)} ${f1(x+9)} ${f1(y+10)}" fill="none" stroke="var(--cable)" stroke-width="4"/><rect x="${f1(x-15)}" y="${f1(y+7)}" width="34" height="44" rx="10" fill="var(--pad)"/><rect x="${f1(x-9)}" y="${f1(y+27)}" width="22" height="16" rx="5" fill="var(--steel)" opacity=".7"/>`}},
+rucksackcurl:{a:{hip:[150,149],t:0,ua:4,fa:16,ft:[150,274]},b:{ua:8,fa:138},bg:()=>'',m:j=>pack(...j.ha)},
 vierkick:{fg:2,po:1,a:{hip:[150,206],t:78,hd:[228,274],th:0,sh:-88,fl:[88,268]},b:{th:-97,sh:-180},bg:()=>mat(80,250)},
 feuerhydrant:{fg:2,po:1,a:{hip:[150,206],t:78,hd:[228,274],kn:[150,270],an:[88,268],fd:2,fl:[88,268]},b:{kn:[172,214],an:[112,226],fd:2},bg:()=>mat(80,250)},
 muschel:{f:1,tf:'translate(34 419) rotate(-90)',a:{el:[46,152],ha:[24,192],el2:[37,82],ha2:[14,54],kn:[14,238],an:[13,268],kn2:[17,238],an2:[15,268]},b:{kn:[58,226],an:[17,268]},bg:()=>mat(50,320),m:()=>''},
@@ -146,10 +177,12 @@ sumo:{f:1,z:.88,dy:48,a:{el:[44,158],ha:[9,140],kn:[40,262],an:[56,322]},b:{kn:[
 hampelmann:{f:1,z:.88,a:{kn:[15,265],an:[13,325]},b:{kn:[38,262],an:[62,320]},fn:p=>{const a=dir(12+p*140),b=dir(16+p*158),el=[29+a[0]*43,118+a[1]*43];return{el,ha:[el[0]+b[0]*40,el[1]+b[1]*40]}},bg:()=>'',m:()=>''}});
 SC.bruecke.a.es=SC.beincurlboden.a.es=SC.beinhebenliegend.a.es=-1;
 // Fertige Workouts; leicht = Ersatzübungen in der Stufe "Einstieg"
-// g = Schwerpunkt für Frau (f) oder Mann (m), steht bei der passenden Figur oben
+// g = Schwerpunkt: f nur bei der Frau, m nur beim Mann
 const WORK=[
-{id:'w-brust',g:'m',n:'Brust und Arme',i:'Muskelaufbau für Brust, Bizeps und Trizeps. Du brauchst Stuhl, Handtuch und Rucksack.',L:['liegestuetz','rucksackcurl','stuhldips','hochliegestuetz','handtuchcurl','engeliegestuetz'],leicht:{liegestuetz:'knieliegestuetz',hochliegestuetz:'bergsteiger',engeliegestuetz:'plank'}},
+{id:'w-brust',g:'m',n:'Brust Spezial',i:'Sechs Übungen für eine kräftige Brust. Du brauchst Stuhl und Tisch.',L:['liegestuetz','hochliegestuetz','stuhldips','breitliegestuetz','bergsteiger','tischliegestuetz'],leicht:{liegestuetz:'knieliegestuetz',hochliegestuetz:'plank',breitliegestuetz:'superman'}},
+{id:'w-arme',g:'m',n:'Arme Spezial',i:'Bizeps und Trizeps im Wechsel. Du brauchst Rucksack, Handtuch, Stuhl und Tisch.',L:['rucksackcurl','engeliegestuetz','handtuchcurl','rucksacktrizeps','tischrudern','stuhldips'],leicht:{engeliegestuetz:'knieliegestuetz',tischrudern:'superman'}},
 {id:'w-po',g:'f',n:'Po Spezial',i:'Sechs Übungen für einen starken Po. Zwei Wasserflaschen sind das Gewicht.',L:['sumo','vierkick','kreuzheben','feuerhydrant','muschel','einbeinbruecke'],leicht:{einbeinbruecke:'bruecke'}},
+{id:'w-bauchs',g:'f',n:'Bauch Spezial',i:'Sechs Übungen für vorn, unten und seitlich. Du brauchst nur eine Matte.',L:['fahrrad','reversecrunch','seitstuetz','bergsteiger','beinhebenliegend','plank'],leicht:{fahrrad:'crunchboden',beinhebenliegend:'superman'}},
 {id:'w-ganz',n:'Ganzkörper',i:'Einmal alles, ideal für zwischendurch',L:['hampelmann','kniebeuge','liegestuetz','superman','ausfallschritt','plank'],leicht:{liegestuetz:'knieliegestuetz'}},
 {id:'w-ober',n:'Oberkörper',i:'Brust, Rücken und Arme. Du brauchst Stuhl und Tisch.',L:['hampelmann','liegestuetz','tischrudern','pike','stuhldips','superman'],leicht:{liegestuetz:'knieliegestuetz',pike:'handtuchcurl'}},
 {id:'w-beine',n:'Beine und Po',i:'Kräftige Beine, ohne Springen',L:['kniebeuge','bruecke','ausfallschritt','seitbein','sumo','wadenheben'],leicht:{}},
@@ -157,6 +190,8 @@ const WORK=[
 // Zusammenstellungen fürs Studio: ohne Timer, kommen auf Wunsch in den eigenen Plan
 const AUFBAU=['Trainiere diese Muskeln zweimal pro Woche, mit mindestens zwei Tagen Abstand.','Nimm ein Gewicht, bei dem die letzten zwei Wiederholungen schwer sind, die Haltung aber sauber bleibt.','Schaffst du in allen Sätzen die obere Zahl, nimm beim nächsten Mal etwas mehr Gewicht.'];
 const STUDIO=[
-{id:'s-brust',g:'m',studio:1,n:'Brust und Arme',i:'Muskelaufbau für Brust, Bizeps und Trizeps',L:['brustpresse','schraegpresse','butterfly','bizepsmaschine','kabelcurl','trizepskabel'],tip:[...AUFBAU,'Trainiere auch Rücken und Beine, damit dein Körper im Gleichgewicht bleibt.','Iss genug Eiweiß. Deine Menge berechnet dir der Bereich Ernährung.']},
-{id:'s-po',g:'f',studio:1,n:'Po Spezial',i:'Muskelaufbau für Po und Hüfte',L:['hipthrust','beinpresse','kickback','abduktor','beinbeugersitz','rueckenstrecker'],tip:[...AUFBAU,'Spann den Po oben ein bis zwei Sekunden bewusst an.','Trainiere auch den Oberkörper, damit dein Körper im Gleichgewicht bleibt.']}];
+{id:'s-brust',g:'m',studio:1,n:'Brust Spezial',i:'Muskelaufbau für die ganze Brust',L:['brustpresse','schraegpresse','butterfly','dips','breitliegestuetz'],tip:[...AUFBAU,'Trainiere auch den Rücken, sonst ziehen die Schultern nach vorn.','Iss genug Eiweiß. Deine Menge berechnet dir der Bereich Ernährung.']},
+{id:'s-arme',g:'m',studio:1,n:'Arme Spezial',i:'Muskelaufbau für Bizeps und Trizeps',L:['bizepsmaschine','kabelcurl','klimmzug','trizepskabel','dips','engeliegestuetz'],tip:[...AUFBAU,'Der Trizeps macht den größeren Teil vom Oberarm aus. Trainiere ihn mindestens so viel wie den Bizeps.','Nicht direkt am Tag nach dem Brust- oder Rückentraining, da arbeiten die Arme schon mit.']},
+{id:'s-po',g:'f',studio:1,n:'Po Spezial',i:'Muskelaufbau für Po und Hüfte',L:['hipthrust','beinpresse','kickback','abduktor','beinbeugersitz','rueckenstrecker'],tip:[...AUFBAU,'Spann den Po oben ein bis zwei Sekunden bewusst an.','Trainiere auch den Oberkörper, damit dein Körper im Gleichgewicht bleibt.']},
+{id:'s-bauch',g:'f',studio:1,n:'Bauch Spezial',i:'Drei Geräte und drei Übungen auf der Matte',L:['crunch','beinheben','rueckenstrecker','reversecrunch','seitstuetz','plank'],tip:['Zwei- bis dreimal pro Woche reicht. Auch der Bauch braucht Pausen.','Langsam und sauber bringt mehr als viele schnelle Wiederholungen.','Der untere Rücken gehört dazu. Er ist der Gegenspieler zum Bauch.','Bauchtraining macht die Muskeln stark, verbrennt aber nicht gezielt Fett am Bauch. Dafür zählen Ernährung und Bewegung insgesamt.']}];
 const STUFEN={leicht:{n:'Einstieg',w:30,p:30,r:2},mittel:{n:'Mittel',w:40,p:20,r:3},schwer:{n:'Schwer',w:45,p:15,r:4}};

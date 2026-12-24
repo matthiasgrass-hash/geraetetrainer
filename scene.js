@@ -122,6 +122,7 @@ function front(S,q,p,w,H,hot,floor,hk){
   :shape('M0-20C10-20 15-13 14.500-3C14 6 8 18 0 18.500C-8 18-14 6-14.500-3C-15-13-10-20 0-20Z',sk)+two(s=>`<ellipse cx="${s*14.500}" cy="0" rx="2.500" ry="4" fill="${sk}"/><path d="M${s*3.500}-4.500Q${s*6.500}-6.500 ${s*9.500}-4.500" stroke="${hair}" stroke-width="1.500" fill="none" stroke-linecap="round"/><ellipse cx="${s*6.300}" cy="-1" rx="1.700" ry="1.400" fill="#2b1a18"/>`)+`<path d="M1-1L2.200 5Q0 6.500-1.800 5.200" stroke="rgba(90,40,30,.5)" stroke-width="1.200" fill="none" stroke-linecap="round"/><path d="M-4 10Q0 12.500 4 10" stroke="#9c4a45" stroke-width="1.700" fill="none" stroke-linecap="round"/>`+shape('M5-16C12-6 10 8 0 18.500C8 18 14 6 14.500-3C15-10 12-16 5-16Z',SHADE)
   +shape(w?'M-15.500 4C-19-14-10-23 1-23C12-23 19-14 15.500 4C15-5 11-11 3-15C-4-9-13-7-15.500 4Z':'M-15.500-2C-18-16-10-23 1-23C12-23 18-15 15.500-2Q14-8 12-12Q0-9-11-13Q-14-8-15.500-2Z',hair))+'</g>';
  if(hot('brust'))o+=two(s=>glow(curve([[2.500,120],[12,116],[w?21:25,120],[w?21:25,131],[14,138],[3,135]].map(([x,y])=>[180+s*x,y]))));
+ if(hot('bauch'))o+=two(s=>glow(curve([[1.500,146],[11,147],[13,168],[10,192],[1.500,199]].map(([x,y])=>[180+s*x,y]))));
  if(hot('ruecken'))o+=glow('M180 105C188 111 196 113 203 118C196 132 188 148 180 164C172 148 164 132 157 118C164 113 172 111 180 105Z');
  // Beine: Oberschenkel zeigen nach vorn und sind verkürzt
  o+=two(s=>{const k=P('kn',s),a=P('an',s),n=N(k,a,s),h=P('hp',s),c=w?lg:sk;
