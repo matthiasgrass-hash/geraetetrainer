@@ -152,7 +152,7 @@ function recipe(){
  $('rm').innerHTML=[r.a,r.t+' Minuten',r.e+' g Eiweiß',r.kcal+' kcal'].map(x=>`<span>${x}</span>`).join('');
  $('rz').innerHTML=r.z.map(([m,u,n])=>{const x=m*food.p;return`<dt>${m?amount(x)+(u?' '+word(u,x):''):'etwas'}</dt><dd>${word(n,x)}</dd>`}).join('');
  $('rs').innerHTML=r.s.map(x=>`<li>${x}</li>`).join('');
- $('rpic').innerHTML='<circle cx="50" cy="50" r="48" class="rim"/>'+`<circle cx="50" cy="50" r="37" fill="${r.c[0]}"/>`+Array.from({length:21},(_,i)=>{const a=i*2.4,d=7*Math.sqrt(i);return`<ellipse cx="${(50+d*Math.cos(a)).toFixed(1)}" cy="${(50+d*Math.sin(a)).toFixed(1)}" rx="${5+i*7%3}" ry="${3.5+i*5%2}" transform="rotate(${i*47%180} ${(50+d*Math.cos(a)).toFixed(1)} ${(50+d*Math.sin(a)).toFixed(1)})" fill="${r.c[1+(i*2+(i%5>2))%3]}"/>`}).join('');
+ const pic='rezepte/'+(rez+1)+'.webp';if($('rpic').getAttribute('src')!=pic)$('rpic').src=pic;
  $('rbody').hidden=!ropen;$('ropen').textContent=ropen?'Rezept zuklappen':'Rezept ansehen';$('ropen').setAttribute('aria-expanded',ropen);
  document.querySelectorAll('#rp button').forEach(b=>{const on=b.dataset.p==food.p;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 $('ropen').onclick=()=>{ropen=!ropen;recipe();if(!ropen)document.querySelector('.recipe').scrollIntoView({block:'center'})};
@@ -198,7 +198,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=17,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=18,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
