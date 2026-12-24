@@ -1,4 +1,4 @@
-// Verwandlung ab 24 Sekunden: Gorilla Gustav (dunkel) und Panda Paula (hell) mit goldener Aura.
+// Verwandlung ab 24 Sekunden: Gorilla Gustav (dunkel) und Panda Lisa (hell) mit goldener Aura.
 // Beide benutzen dieselben 19 Gelenke wie die Hauptfigur, deshalb bewegt sie der Code aus dance.js.
 const ANIMALS=(()=>{
 const sin=Math.sin,cos=Math.cos,PI=Math.PI,TAU=2*PI,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -29,10 +29,10 @@ function kit(scale){
  return{ell,torus,cyl,tube,lathe,arc,shade(f){shade=f},done(){const P=new Float32Array(p),I=new Uint16Array(ix);return{p:P,n:normals(P,I),c:Uint8Array.from(c),bi:new Uint8Array(bi),bw:new Uint8Array(bw),ix:I}}}}
 const joints=(J,s)=>J.map(([x,y,z])=>[x*s,y*s-1,z*s]),mir=J=>J.map(([x,y,z])=>[-x,y,z]);
 
-// ---- Panda Paula
+// ---- Panda Lisa
 const PS=.535,PA=[[.55,1.85,0],[.74,1.68,.01],[.96,1.48,.03],[1.3,1.14,.08]],PL=[[.3,.88,0],[.33,.52,.04],[.33,.2,.02]];
 const PJ=joints([[0,1.0,0],[0,1.25,0],[0,1.6,0],[0,2.05,0],[0,2.2,0],...PA,...mir(PA),...PL,...mir(PL)],PS);
-function paula(){const K=kit(PS),{ell,torus,cyl,tube,arc}=K,w=hex('#fff8f0'),d=hex('#3a2a4d'),t=hex('#12b5b0'),y=hex('#ffd23f'),pk=hex('#ff5fa2'),pl=hex('#ff9cc8'),li=hex('#8f5bff'),bam=hex('#8ccf4d'),bd=hex('#5f9e2f'),wh=hex('#ffffff'),ink=hex('#17131c');
+function lisa(){const K=kit(PS),{ell,torus,cyl,tube,arc}=K,w=hex('#fff8f0'),d=hex('#3a2a4d'),t=hex('#12b5b0'),y=hex('#ffd23f'),pk=hex('#ff5fa2'),pl=hex('#ff9cc8'),li=hex('#8f5bff'),bam=hex('#8ccf4d'),bd=hex('#5f9e2f'),wh=hex('#ffffff'),ink=hex('#17131c');
  const bod=(x,y)=>{const a=smooth(.95,1.3,y),b=smooth(1.35,1.75,y);return[[0,1-a],[1,a*(1-b)],[2,a*b]]};
  // Schatten unter dem Kopf und dem Tutu
  K.shade(([x,y,z])=>1-.34*smooth(1.6,1.98,y)*smooth(2.05,1.95,y)-.3*smooth(1.0,.8,y)*smooth(.55,.75,y));
@@ -98,7 +98,7 @@ const hex0=hex('#1c2130'),hex1=hex('#39425a');
 const up=x=>Math.max(0,sin(x)),snap=x=>Math.tanh(3*sin(x)),arm=(s,p,q=p,u=0)=>({[s+'a']:p[0]+(q[0]-p[0])*u,[s+'b']:p[1]+(q[1]-p[1])*u,[s+'t']:p[2]+(q[2]-p[2])*u,[s+'e']:p[3]+(q[3]-p[3])*u}),both=(p,q,u)=>({...arm('L',p,q,u),...arm('R',p,q,u)});
 const HIT=[-.12,.68,-.09,.94],OFF=[.13,.8,-.54,-.04],FLEX=[1.41,.11,-1.79,.9],WIDE=[.35,.19,-.43,-.5],HIGH=[1.87,.08,-1.78,.36],PRESS=[.73,.19,-1.45,1.16],HIP=[.17,-.03,.75,1.46],REACH=[1.17,-.13,-1.13,.47],LOW=[-.17,.2,.02,.53],CURL=[-.08,.24,-.72,1.68],SIDE=[.75,-.05,-.21,.04],FRONT=[.32,.98,0,.66];
 const MOVES=[[
- // Paula: Seitkick mit Hantel drücken
+ // Lisa: Seitkick mit Hantel drücken
  b=>{const k=up(b*PI/2),s=Math.floor(b/2)%2?1:-1,h=.5-.5*cos(b*PI);return{px:-.03*s,py:.015*sin(b*TAU)-.01,pt:.07*s*k,cr:-.06*s*k,...(s<0?{Rfx:-.2*k,Rfy:.13*k,Rfz:.05*k,Rk:.5*k,Rp:-.3*k}:{Lfx:.2*k,Lfy:.13*k,Lfz:.05*k,Lk:.5*k,Lp:-.3*k}),...arm('L',PRESS,REACH,h),zoom:1.1,...arm("R",HIP),hr:.08*s,hy:.1*s}},
  // Hampelmann
  b=>{const o=.5-.5*cos(b*PI),j=up(b*TAU)*.07;return{py:j-.01,Lfy:j,Rfy:j,Lfx:.12*o,Rfx:-.12*o,...both(LOW,REACH,o),zoom:1.2,hr:.07*sin(b*PI/2)}},
@@ -156,6 +156,6 @@ function stage(gl,parts){
  return{aura(t,asp,pw,lady,flash){gl.useProgram(A);only(0);const l=gl.getAttribLocation(A,'p');gl.enableVertexAttribArray(l);gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);gl.uniform1f(au.t,t);gl.uniform1f(au.asp,asp);gl.uniform1f(au.pw,pw);gl.uniform1f(au.lady,lady);gl.uniform1f(au.flash,flash);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthMask(true);only(0)},
   figure(M,yaw,fit,lady,flash){gl.useProgram(P);gl.disable(gl.CULL_FACE);gl.uniform2f(pu.rot,cos(yaw),sin(yaw));gl.uniform3fv(pu.fit,fit);gl.uniform4fv(pu.B,M);gl.uniform1f(pu.flash,flash);gl.uniform3fv(pu.rimA,lady?[.32,.2,.05]:[1.3,.72,.1]);gl.uniform3fv(pu.rimB,lady?[.32,.12,.2]:[1.1,.55,.12]);
    for(const g of G){for(const[k,s,t,z]of[['p',3,gl.FLOAT,false],['n',3,gl.FLOAT,false],['c',4,gl.UNSIGNED_BYTE,true],['bi',4,gl.UNSIGNED_BYTE,false],['bw',4,gl.UNSIGNED_BYTE,true]]){const l=gl.getAttribLocation(P,k);gl.bindBuffer(gl.ARRAY_BUFFER,g[k]);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,t,z,0,0)}if(g.ix){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,g.ix);gl.drawElements(gl.TRIANGLES,g.count,gl.UNSIGNED_SHORT,0)}else gl.drawArrays(gl.TRIANGLES,0,g.count)}only(0);gl.enable(gl.CULL_FACE)}}}
-// i: 0 = Paula, 1 = Gustav
+// i: 0 = Lisa, 1 = Gustav
 let raw=null;
-return{names:['Panda Paula','Gorilla Gustav'],MOVES,stage,joints:i=>i?GJ:PJ,async build(i){if(!i)return paula();if(!raw){const r=await fetch('gustav3d.bin');if(!r.ok)throw Error('gustav');raw=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}return gustav(raw)}}})();
+return{names:['Panda Lisa','Gorilla Gustav'],MOVES,stage,joints:i=>i?GJ:PJ,async build(i){if(!i)return lisa();if(!raw){const r=await fetch('gustav3d.bin');if(!r.ok)throw Error('gustav');raw=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}return gustav(raw)}}})();

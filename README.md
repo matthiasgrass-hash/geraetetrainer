@@ -27,4 +27,4 @@ Kein Build-Schritt nötig. Veröffentlicht über GitHub Pages aus dem Branch `ma
 
 ## Bewegung der Figur
 
-`dance.js`: Ohne Berührung bewegt sich die 3D-Figur ab 3 Sekunden, tanzt ab 6 und dreht ab 12 Sekunden durch. Ab 24 Sekunden verwandelt sie sich mit goldener Aura: im dunklen Design in Gorilla Gustav, im hellen in Panda Paula (`animals.js`, eigene Figuren). Antippen holt die normale Figur zurück. Zeiten stehen oben in der Datei. Bei reduzierter Bewegung im Betriebssystem bleibt sie still.
+`dance.js`: Ohne Berührung bewegt sich die 3D-Figur ab 3 Sekunden, tanzt ab 6 und dreht ab 12 Sekunden durch. Ab 24 Sekunden verwandelt sie sich mit goldener Aura: im dunklen Design in Gorilla Gustav, im hellen in Panda Lisa (`animals.js`, eigene Figuren). Antippen holt die normale Figur zurück. Zeiten stehen oben in der Datei. Bei reduzierter Bewegung im Betriebssystem bleibt sie still.
