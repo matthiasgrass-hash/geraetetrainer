@@ -3,6 +3,7 @@
 Web-App fürs Fitnessstudio: Muskel antippen, passendes Gerät finden und die richtige Ausführung als Animation sehen.
 
 - 14 Muskelbereiche auf einer Körperkarte (vorn und hinten)
+- Zwei Designs: dunkel mit Mann, hell mit Frau als Figur
 - 28 Übungen an Maschinen und Kabelzug mit Einstellung, Schritten, Atmung und häufigen Fehlern
 - Eigener Plan, Satz-Tagebuch und Pausentimer
 - Läuft offline, sobald die App einmal geöffnet war

@@ -6,8 +6,23 @@ const SIL='M100 50L109 50C109 62 113 66 128 71C146 74 154 84 154 102C156 120 160
 const SHO='M130 74C146 75 153 86 152 102C151 108 147 110 143 106C143 94 139 84 130 78Z',ARM='M143 110C149 113 152 109 154 112C158 124 159 134 159 146C155 151 151 150 149 146C146 134 142 122 143 110Z',FA='M149 152C154 156 159 154 162 151C167 168 169 184 169 202C166 205 164 205 162 203C157 186 151 170 149 152Z';
 const FR=[['schultern',SHO],['bizeps',ARM],['',FA],['brust','M102 82C112 76 126 77 134 84C140 92 139 104 132 110C122 117 108 115 102 109Z'],['bauch','M102 117L115 119L116 134L102 134ZM102 137L116.500 137L116 153L102 153ZM102 156L116 156L114 173L102 173ZM102 176L113.500 176C111 187 107 197 102 203Z'],['bauch','M119 118C126 116 131 113 136 112C137 130 131 146 128 162C128 172 124 180 117 184C120 160 121 140 119 118Z'],['huefte','M130 172C138 186 141 204 140 222C134 210 129 196 126 182Z'],['adduktoren','M103 212C108 206 114 200 119 194C111 216 108 236 109 256C105 242 103 228 103 212Z'],['quads','M122 192C133 208 140 222 139 242C139 258 135 272 130 284C124 290 116 288 113 280C110 262 110 230 122 192Z'],['waden','M113 298C118 294 126 294 131 298C134 318 130 346 124 374C120 376 117 376 115 374C111 350 110 322 113 298Z']];
 const BK=[['schultern',SHO],['trizeps',ARM],['',FA],['ruecken','M101 54L107 54C108 66 116 70 129 75C124 88 110 98 101 122Z'],['lat','M126 88C134 94 138 102 138 114C137 130 131 146 126 158C116 152 107 140 103 126C108 110 118 102 126 88Z'],['strecker','M101 132C107 146 115 156 125 162C125 168 124 171 122 175C113 174 106 178 101 185Z'],['po','M102 190C108 181 119 177 126 180C126 196 132 210 138 222C130 232 110 232 102 222Z'],['huefte','M130 172C138 186 141 204 140 220C133 208 128 194 128 180Z'],['beinbeuger','M103 231C112 237 130 236 139 227C141 250 137 268 131 286C125 290 117 289 112 284C108 266 104 250 103 231Z'],['waden','M112 296C118 292 127 292 131 296C137 314 134 336 126 350C121 354 116 352 113 346C108 330 108 312 112 296Z']];
-const draw=(id,M)=>{const h=`<path class="base" d="${SIL}"/>`+M.map(([k,d])=>`<path class="mus ${k||'n'}" ${k?`data-m="${k}"`:''} d="${d}">${k?`<title>${mn(k)}</title>`:''}</path>`).join('');$(id).innerHTML=`<ellipse class="mus n" cx="100" cy="32" rx="16" ry="21"/><g>${h}</g><g transform="matrix(-1 0 0 1 200 0)">${h}</g>`;$(id).onclick=e=>{const m=e.target.dataset.m;if(m)location.hash=m}};
-draw('front',FR);draw('back',BK);
+// feine Muskellinien, nur Zeichnung
+const FL=['M104 80C112 76 122 75 129 77','M106 104C114 101 124 95 133 88M104 97C112 95 122 90 130 84','M126 200C130 224 130 250 124 278M118 206C114 232 114 258 118 276','M115 287Q122 292 129 287M116 283Q122 279 129 283','M122 300C120 324 120 348 120 370','M147 116C150 126 152 136 153 146M155 158C159 172 163 188 165 202','M166 210L169 224M163 210L166 224','M121 126L132 120M121 138L132 131M121 150L129 144','M116 396L118 404M120 396L122 405'],
+BL=['M109 62C112 74 116 82 121 92','M106 128C116 128 128 122 137 112M108 136C118 138 126 134 134 128','M121 232C122 250 121 268 121 286','M121 296C122 314 121 334 120 350','M147 116C150 126 152 136 153 146M155 158C159 172 163 188 165 202','M166 210L169 224M163 210L166 224','M104 226C112 231 128 231 136 223','M119 356L120 386'];
+// Frau: gleiche Zeichnung, je nach Höhe schmaler oder breiter
+const WARP=[[50,.8],[70,.86],[105,.87],[140,.82],[165,.88],[200,1.02],[225,1.04],[270,.99],[320,.93],[410,.92]];
+const warp=d=>{let x=null;return d.replace(/-?\d+(\.\d+)?/g,n=>{if(x===null){x=+n;return'\u0001'}const y=+n,i=Math.max(1,WARP.findIndex(w=>w[0]>=y)),[a,b]=[WARP[i-1],WARP[i]],t=Math.min(1,Math.max(0,(y-a[0])/(b[0]-a[0]))),k=a[1]+(b[1]-a[1])*t,v=100+(x-100)*k;x=null;return'\u0002'+v.toFixed(1)+'\u0003'+n}).replace(/\u0001([^\u0002]*)\u0002([^\u0003]*)\u0003/g,'$2$1')};
+const draw=(id,M,LN)=>{const w=isWoman(),f=w?warp:d=>d,back=id=='back',sil=f(SIL);
+ const h=`<path class="base" d="${sil}"/>`+M.map(([k,d])=>`<path class="mus ${k||'n'}" ${k?`data-m="${k}"`:''} d="${f(d)}">${k?`<title>${mn(k)}</title>`:''}</path>`).join('')+LN.map(d=>`<path class="ln" d="${f(d)}"/>`).join('')+`<path class="vol" d="${sil}" fill="url(#vol-${id})"/>`;
+ const face=back?'':'<path class="ln" d="M90 29Q93 27 96 29M104 29Q107 27 110 29M100 31L101.500 38Q100 39.500 98.500 38.500M95.500 44Q100 46.500 104.500 44"/><g class="base" style="pointer-events:none"><ellipse cx="93.300" cy="32.500" rx="1.800" ry="1.300"/><ellipse cx="106.700" cy="32.500" rx="1.800" ry="1.300"/></g>';
+ const hair=back?(w?'M100 9C113 9 118 19 117 31C116 42 109 49 104 50C107 62 105 78 100 88C95 78 93 62 96 50C91 49 84 42 83 31C82 19 87 9 100 9Z':'M100 9C113 9 118 19 117 30C116 40 111 46 107 49Q100 46 93 49C89 46 84 40 83 30C82 19 87 9 100 9Z')
+  :(w?'M83 42C79 22 86 8 101 8C115 8 121 22 117 42C117 30 113 23 104 17C97 24 86 27 83 42Z':'M84 31C81 16 88 8 101 8C113 8 119 16 116 31Q115 25 112 20Q100 23 89 19Q85 25 84 31Z');
+ $(id).innerHTML=`<defs><linearGradient id="vol-${id}" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="172" y2="0"><stop offset="0" stop-color="#1c0c30" stop-opacity=".1"/><stop offset=".22" stop-color="#fff" stop-opacity=".13"/><stop offset=".6" stop-color="#1c0c30" stop-opacity=".12"/><stop offset="1" stop-color="#1c0c30" stop-opacity=".26"/></linearGradient></defs>`
+  +(w&&!back?'<path class="hr" d="M84 24C78 44 82 58 88 66L112 66C118 58 122 44 116 24Z"/>':'')
+  +`<g>${h}</g><g transform="matrix(-1 0 0 1 200 0)">${h}</g><path class="mus n" d="M100 12C111 12 116 21 115.500 31C115 41 108 53 100 53.500C92 53 85 41 84.500 31C84 21 89 12 100 12Z"/>${face}<path class="hr" d="${hair}"/>`;
+ $(id).setAttribute('aria-label',(w?'Frau':'Mann')+(back?' von hinten':' von vorn')+', Muskeln antippbar');
+ $(id).onclick=e=>{const m=e.target.dataset.m;if(m)location.hash=m}};
+const maps=()=>{draw('front',FR,FL);draw('back',BK,BL)};maps();
 $('chips').innerHTML=Object.keys(MUS).map(k=>`<button data-m="${k}">${mn(k)}</button>`).join('');
 $('chips').onclick=e=>{const m=e.target.dataset.m;if(m)location.hash=m};
 // ---------- Zustand ----------
@@ -102,7 +117,8 @@ function look(v){
  $('look').setAttribute('aria-label',v=='light'?'Dunkles Design einschalten':'Helles Design einschalten');
  document.querySelectorAll('[data-look-set]').forEach(b=>{const on=b.dataset.lookSet==v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
-const setLook=v=>{look(v);try{localStorage.setItem('gt-look',v)}catch{}};
+// Figur wechselt mit: alles Sichtbare neu zeichnen, ohne zu scrollen
+const setLook=v=>{look(v);maps();showMuscle();search();logs();if(cur)frame();try{localStorage.setItem('gt-look',v)}catch{}};
 $('look').onclick=()=>setLook(root.dataset.look?'dark':'light');
 document.querySelectorAll('[data-look-set]').forEach(b=>b.onclick=()=>setLook(b.dataset.lookSet));
 look(root.dataset.look||'dark');
@@ -118,7 +134,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=3,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=4,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
