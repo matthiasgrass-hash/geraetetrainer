@@ -123,12 +123,29 @@ function rest(t){bar('<span>Pause</span><b></b><button data-p>+30 s</button><but
 // ---------- Navigation ----------
 let first=true;
 function route(){
- const h=location.hash.slice(1)||'start',e=by[h],v=e?'ex':h=='geraete'?'all':h=='training'?'log':'body';
- for(const k of['body','all','log','ex'])$('v-'+k).hidden=k!=v;
+ const h=location.hash.slice(1)||'start',e=by[h],v=e?'ex':h=='geraete'?'all':h=='training'?'log':h=='ernaehrung'?'food':'body';
+ for(const k of['body','all','food','log','ex'])$('v-'+k).hidden=k!=v;
  if(!e){back=h;cur=null}
- document.querySelectorAll('nav a').forEach((a,i)=>{const on=(v=='ex'?(back=='geraete'?1:back=='training'?2:0):['body','all','log'].indexOf(v))==i;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('nav a').forEach((a,i)=>{const on=(v=='ex'?(back=='geraete'?1:back=='training'?3:0):['body','all','food','log'].indexOf(v))==i;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(e){showEx(e);scrollTo(0,0)}else if(v=='body'){const pick=MUS[h];if(pick)mus=h;showMuscle();if(pick&&!first)$('hits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<800?'center':'nearest'});else scrollTo(0,0)}else{if(v=='all')search();else logs();scrollTo(0,0)}
  first=false}
+// ---------- Ernährung ----------
+let tipp=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5)%FOOD.tipps.length,today=tipp,food={z:'fit',kg:70};
+try{const f=JSON.parse(localStorage.getItem('gt-food'));if(FOOD.ziele[f?.z])food.z=f.z;if(f?.kg>=30&&f.kg<=250)food.kg=f.kg}catch{}
+const steps=L=>L.map(([a,b,g])=>`<dt>${a}</dt><dd>${b}${g?` <b>Etwa ${g} g Eiweiß</b>`:''}</dd>`).join('');
+function showTip(){const[a,b]=FOOD.tipps[tipp];$('tnr').textContent=tipp==today?'Tipp des Tages':'Noch ein Tipp';$('tn').textContent=a;$('tt').textContent=b}
+function need(){const z=FOOD.ziele[food.z],[a,b]=z.g.map(g=>Math.round(g*food.kg));$('need').textContent=`${a} bis ${b} g`;$('meal').textContent=`am Tag, also etwa ${Math.round(a/3)} bis ${Math.round(b/3)} g bei 3 Mahlzeiten`;$('why').textContent=z.why;$('zn').textContent='Ziel: '+z.n;$('ztips').innerHTML=z.t.map(x=>`<li>${ok}${x}</li>`).join('');
+ document.querySelectorAll('#ziel button').forEach(b=>{const on=b.dataset.z==food.z;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+const keepFood=()=>{need();try{localStorage.setItem('gt-food',JSON.stringify(food))}catch{}};
+function weight(v){const good=v>=30&&v<=250;$('kerr').textContent=good?'':'Trag ein Gewicht von 30 bis 250 kg ein.';if(good){food.kg=v;keepFood()}}
+$('ziel').innerHTML=Object.entries(FOOD.ziele).map(([k,z])=>`<button data-z="${k}">${z.n}</button>`).join('');
+$('ziel').onclick=e=>{const z=e.target.dataset.z;if(z){food.z=z;keepFood()}};
+$('bkg').value=de(food.kg);$('bkg').onchange=()=>weight(num('bkg'));$('bkg').oninput=()=>{const v=num('bkg');if(v>=30&&v<=250)weight(v)};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const v=Math.min(250,Math.max(30,(num('bkg')||food.kg)+ +b.dataset.k));$('bkg').value=de(v);weight(v)});
+$('tnext').onclick=()=>{tipp=(tipp+1)%FOOD.tipps.length;showTip()};
+$('zeit').innerHTML=steps(FOOD.zeit);$('essen').innerHTML=steps(FOOD.essen);$('irr').innerHTML=steps(FOOD.irrtum);
+$('prot').innerHTML=[...FOOD.eiweiss].sort((a,b)=>b[2]-a[2]).map(([n,p,g,v])=>`<div${v?' class="veg"':''}><span>${n}<small>${p}</small></span><i style="--w:${g/35}"></i><b>${g} g</b></div>`).join('');
+showTip();need();
 addEventListener('hashchange',route);
 try{rows=JSON.parse(localStorage.getItem(LS))||[]}catch{}
 $('store').textContent='Deine Einträge liegen nur auf diesem Gerät.';
@@ -162,7 +179,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=15,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=16,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}

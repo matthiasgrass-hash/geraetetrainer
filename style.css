@@ -79,6 +79,17 @@ nav .on svg{background:var(--grad)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-top:12px;border-radius:18px;background:var(--glass);border:1px solid var(--edge)}
 .seg button{min-height:46px;border-radius:14px;font-weight:600;font-size:15px}.seg .on{background:var(--grad)}
 
+/* Ernährung */
+.tip{margin:18px 0 26px;padding:20px 18px;border-radius:22px;background:var(--glass);border:1px solid var(--edge);box-shadow:0 10px 24px rgba(8,10,14,.2)}
+.tip small{font-size:14px;font-weight:600;color:var(--link)}.tip h2{margin:4px 0 6px}.tip>div{min-height:128px}.tip button{min-height:44px;padding:0;font-weight:600;color:var(--link)}
+.seg.three{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.seg.three button{padding:6px 4px;line-height:1.25;hyphens:auto}
+#v-food .cols .step{margin-top:5px}.need{align-items:end;margin-bottom:4px}.need p{font-size:14px;line-height:1.4}.need p b{display:block;font-size:23px;line-height:1.25}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.plate{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;margin-top:12px}.plate svg{width:100%}.plate .rim{fill:rgba(255,255,255,.1);stroke:var(--edge);stroke-width:2}
+.cols .plate ul{margin:0}.cols .plate li{padding:7px 0 7px 22px;border:0}.plate li::before{content:"";position:absolute;left:0;top:12px;width:12px;height:12px;border-radius:4px;background:var(--c)}
+.steps{margin:6px 0 0}.steps dt{font-weight:600;margin-top:14px}.steps dd{margin:2px 0 0;font-size:15px;color:var(--mute)}.steps dd b{color:var(--ink);font-weight:600;white-space:nowrap}
+.prot{margin-top:10px}.prot div{display:grid;grid-template-columns:minmax(0,128px) 1fr 42px;gap:10px;align-items:center;padding:7px 0;font-size:15px;line-height:1.25}.prot small{display:block;font-size:13px;color:var(--mute)}.prot i{height:10px;border-radius:5px;width:calc(var(--w)*100%);background:var(--grad)}.prot .veg i{background:#3f9d5a}.prot b{text-align:right;font-weight:600}
+
 /* 3D-Figur */
 .fig{display:grid;justify-items:center;gap:2px;padding:10px 10px 14px}
 .fig canvas{width:100%;height:clamp(330px,52vh,520px);touch-action:pan-y;cursor:grab;display:block;border-radius:20px;position:relative;background:radial-gradient(26% 3.2% at 50% 96.500%,rgba(6,10,24,.5),transparent)}.fig canvas:active{cursor:grabbing}
@@ -94,7 +105,7 @@ nav .on svg{background:var(--grad)}
 --deep:#b58bd3;--steel:#a47fc6;--hit:#e0129c;--skin:#f0bd9e;--skin2:#cd9379;--shirt:#fff;--shirt2:#dccaeb;--leg:#66458a;--leg2:#472d63;--hair:#6a3c28;--shoe:#fff;--pad:#43265c;--cable:#5d3c7a;--fig:#f8f4fb;--figwear:#c6b2d9;--figrim:#fff2ff}
 [data-look=light] body::before{background:radial-gradient(95% 48% at 50% 13%,#e5aef0,rgba(228,200,252,.68) 45%,transparent)}
 [data-look=light] :focus-visible{outline-color:#6b1f8a}
-[data-look=light] :is(.bodies,.row,.cols>*,.search,.chips button,.top button,#hist,.empty,nav,#bar){box-shadow:0 8px 22px rgba(128,72,160,.1)}
+[data-look=light] :is(.tip,.bodies,.row,.cols>*,.search,.chips button,.top button,#hist,.empty,nav,#bar){box-shadow:0 8px 22px rgba(128,72,160,.1)}
 [data-look=light] :is(.chips .on,.top .on:last-child,.go,.ctl button){box-shadow:none}
 [data-look=light] :is(.chips .on,.top .on:last-child,.go:not(.alt),.seg .on,nav .on svg,#turn){color:#fff}
 [data-look=light] .cols ol li::before{color:#fff}
