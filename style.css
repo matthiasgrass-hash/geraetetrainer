@@ -75,9 +75,9 @@ nav .on svg{background:var(--grad)}
 @media(prefers-reduced-transparency:reduce){:root{--glass:#2b2f35}nav,#bar{background:#26282d}}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 #look{flex:none;display:flex;gap:3px;padding:4px;border-radius:19px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
-#look span{width:50px;height:60px;border-radius:15px;display:grid;place-content:center;justify-items:center;gap:2px;color:var(--mute);font-size:12px;font-weight:600;line-height:1.2}#look svg{width:28px;height:35px;fill:currentColor}
+#look span{width:58px;height:74px;border-radius:15px;display:grid;place-content:end center;padding-bottom:4px;justify-items:center;gap:2px;color:var(--mute);font-size:12px;font-weight:600;line-height:1.2}#look img,[data-look-set] img{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}:root:not([data-look=light]) #look .woman img,[data-look=light] #look .man img{opacity:.62}
 :root:not([data-look=light]) #look .man,[data-look=light] #look .woman{background:var(--grad);color:#fff}
-[data-look-set]{display:flex;align-items:center;justify-content:center;gap:8px}[data-look-set] svg{width:24px;height:30px;fill:currentColor}
+[data-look-set]{display:flex;align-items:center;justify-content:center;gap:8px}[data-look-set]{padding-bottom:0!important;padding-top:4px!important}[data-look-set] img{align-self:end}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-top:12px;border-radius:18px;background:var(--glass);border:1px solid var(--edge)}
 .seg button{min-height:46px;border-radius:14px;font-weight:600;font-size:15px}.seg .on{background:var(--grad)}
 
@@ -168,3 +168,4 @@ nav .on svg{background:var(--grad)}
 #v-work .top #wbk{margin-left:0}
 .cit{padding:6px 0}
 .seg.four{grid-template-columns:repeat(4,1fr);margin-bottom:18px}.seg.four button{padding:6px 2px;font-size:14px}#v-food>.in>.seg{margin-top:14px}.go:disabled{opacity:.6}
+@media(max-width:400px){#v-body h1{font-size:26px}#look span{width:55px}}

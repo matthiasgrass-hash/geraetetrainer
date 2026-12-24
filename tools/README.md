@@ -8,3 +8,6 @@
 
 Die Muskelbereiche stehen als Umrisse in `fields()`, die Kleidung in `cloth()`.
 Die App braucht diesen Ordner nicht.
+
+## Symbole für Mann und Frau
+`node tools/symbole.js ORDNER` rendert beide Figuren aus `body3d.bin` in Pose, `python tools/symbole.py ORDNER` schneidet sie zu `icons/mann.webp` und `icons/frau.webp` zu.
