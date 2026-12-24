@@ -23,3 +23,7 @@ iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: i
 - `sw.js` Offline-Betrieb (bei jeder Änderung `CACHE` und `VERSION` in `app.js` hochzählen, erst dann bekommen installierte Apps das Update)
 
 Kein Build-Schritt nötig. Veröffentlicht über GitHub Pages aus dem Branch `main`. Schrift: Inter (SIL Open Font License).
+
+## Bewegung der Figur
+
+`dance.js`: Ohne Berührung bewegt sich die 3D-Figur ab 3 Sekunden, tanzt ab 6 und dreht ab 12 Sekunden durch. Zeiten stehen oben in der Datei. Bei reduzierter Bewegung im Betriebssystem bleibt sie still.

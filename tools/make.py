@@ -73,8 +73,27 @@ def firm(V,C,sex):
             q=np.linalg.lstsq(f(V[r]),V[r,2],rcond=None)[0];w=np.clip((.6-d)/.3,0,1);w=w*w*(3-2*w)*fr;V[:,2]+=w*(f(V)@q-V[:,2])
         V=smooth(V,k*(V[:,1]>2.5),14)
     return V
+# Vereinfachtes Skelett für die Bewegungen: jeder MakeHuman-Knochen zählt zum nächsten Vorfahren aus dieser Liste
+BONES=['root','spine04','spine02','neck01','head']+[f'{b}.{s}' for s in'LR' for b in('upperarm01','upperarm02','lowerarm01','wrist')]+[f'{b}.{s}' for s in'LR' for b in('upperleg01','lowerleg01','foot')]
+def skin():
+    W=np.zeros((len(V0),len(BONES)))
+    for b in B:
+        a=b
+        while a and a not in BONES:a=B[a]['parent']
+        W[:,BONES.index(a or 'root')]+=wt([b])
+    W/=W.sum(1).clip(1e-6)[:,None];W=smooth(W,np.ones(len(W)),6).clip(0)
+    top=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,top,1);w/=w.sum(1).clip(1e-6)[:,None];return W,top,w
+def joints(V,W):
+    # Gelenk = Mitte des Rings, an dem zwei Knochen sich die Haut teilen
+    out=[]
+    for i,b in enumerate(BONES):
+        a=B[b]['parent']
+        while a and a not in BONES:a=B[a]['parent']
+        k=(W[:,i]*W[:,BONES.index(a)] if a else ball(V,joint(V,'spine05','head'),1.2))[used];out.append((V[used]*k[:,None]).sum(0)/k.sum())
+    return np.array(out)
 male=ready('male');FL=fields(male);names=list(FL)
 if __name__=='__main__':
+    W,TOP,TW=skin();JO=[]
     out={};remap=np.zeros(len(V0),int);remap[used]=np.arange(len(used));blob=[]
     pal=np.array([[230,60,50],[250,160,40],[60,140,240],[40,190,120],[200,80,220],[60,200,220],[240,120,160],[150,110,60],[250,220,60],[120,220,80],[90,90,230],[230,90,120],[30,150,150],[170,60,60]],float)
     for sex in('female','male'):
@@ -83,8 +102,9 @@ if __name__=='__main__':
         A=ao(V);col=np.full((len(V),3),215.);col[C>0]=150
         for k,c in zip(names,pal):col[FL[k]>0]=c
         render(V,'m_'+sex+'.png',col*(.35+.65*A[:,None]))
-        U=V[used];U=U-[0,(U[:,1].max()+U[:,1].min())/2,0];k=np.ptp(U[:,1])/2;U=U/k
+        U=V[used];mid=[0,(U[:,1].max()+U[:,1].min())/2,0];U=U-mid;k=np.ptp(U[:,1])/2;U=U/k;J=(joints(V,W)-mid)/k;JO.append(np.round(J*30000).astype('<i2').tobytes());print(sex);[print(' ',b,np.round(j,3)) for b,j in zip(BONES,J)]
         blob+=[np.round(U*30000).astype('<i2').tobytes(),np.round(A[used]*255).clip(0,255).astype('u1').tobytes(),np.round(128+C[used]/k*900).clip(0,255).astype('u1').tobytes()]
     for n in names:blob.append(np.round(128+FL[n][used]/8.4*900).clip(0,255).astype('u1').tobytes())
-    qi=remap[Q].astype('<u2');data=np.array([len(used),len(Q)],'<u4').tobytes()+b''.join([blob[0],blob[3],qi.tobytes(),blob[1],blob[2],blob[4],blob[5]]+blob[6:])
+    blob+=[TOP[used].astype('u1').tobytes(),np.round(TW[used]*255).astype('u1').tobytes()]
+    qi=remap[Q].astype('<u2');data=np.array([len(used),len(Q)],'<u4').tobytes()+b''.join([blob[0],blob[3]]+JO+[qi.tobytes(),blob[1],blob[2],blob[4],blob[5]]+blob[6:])
     z=gzip.compress(data,9,mtime=0);open('body3d.bin','wb').write(z);print(names,len(data),len(z))
