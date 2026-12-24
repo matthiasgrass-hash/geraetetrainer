@@ -2,7 +2,7 @@
 const M3=['brust','schultern','bizeps','trizeps','bauch','lat','ruecken','strecker','po','huefte','quads','beinbeuger','adduktoren','waden'];
 // Blickwinkel, aus dem ein Muskel gut zu sehen ist (0 = vorn, PI = hinten)
 const VIEW3={brust:.3,schultern:.45,bizeps:.35,bauch:.25,quads:.35,adduktoren:.1,huefte:1.15,trizeps:2.75,lat:2.75,ruecken:2.85,strecker:2.85,po:2.7,beinbeuger:2.75,waden:2.7};
-async function figure3d(cv,{onPick,onTurn}){
+async function figure3d(cv,{onPick,onTurn,onStar=()=>{}}){
  const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false});
  if(!gl||!window.DecompressionStream)return null;
  const res=await fetch('body3d.bin');if(!res.ok)return null;
@@ -37,18 +37,25 @@ async function figure3d(cv,{onPick,onTurn}){
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error('link');gl.useProgram(pr);
   u={pr};for(const k of['rot','fit','body','wear','hit','rim','B'])u[k]=gl.getUniformLocation(pr,k);
   buf={p:P.map(d=>mk(d)),n:N.map(d=>mk(d)),ao:ao.map(d=>mk(d)),cl:cloth.map(d=>mk(d)),none:mk(none),bi:mk(bi),bw:mk(bw),f:{}};for(const m of M3)buf.f[m]=mk(field[m]);
-  mk(idx,gl.ELEMENT_ARRAY_BUFFER);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
+  buf.ix=mk(idx,gl.ELEMENT_ARRAY_BUFFER);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
  }
  // Beim Tanzen etwas weiter weg, damit die Arme ins Bild passen; die Füße bleiben am Schatten
- const{bones,FIDGET}=MOVE,mv=MOVE.mover(),M=new Float32Array(228),fit=()=>{const S=.93-.13*mv.cur.zoom-.05*dance;return[S*cv.clientHeight/cv.clientWidth,S,S-.93]};let dance=0,seen=true,colour=null,wake=0,hold=false;
+ const{bones,FIDGET,STAR,SWAP}=MOVE,mv=MOVE.mover(),M=new Float32Array(228),fit=()=>{const S=.93-.13*mv.cur.zoom-.05*dance;return[S*cv.clientHeight/cv.clientWidth,S,S-.93]};let dance=0,shown=null,lag=16,before=0,sharp=2,seen=true,colour=null,wake=0,hold=false;
+ // Gorilla und Panda werden erst geladen, wenn jemand die Figur in Ruhe lässt
+ const zoo=[null,null];async function prep(i){if(zoo[i]||calm())return;zoo[i]={};try{zoo[i].st=ANIMALS.stage(gl,await ANIMALS.build(i))}catch(e){console.warn(e)}ask()}
  const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
  // Jede Berührung lässt die Figur wieder ruhig stehen und startet die Wartezeit neu
- const touch=()=>{mv.touch();clearTimeout(wake);if(!calm())wake=setTimeout(ask,FIDGET*1000+20)};
- function render(){raf=0;if(dead||!cv.clientWidth)return;const now=performance.now(),live=mv.step(now,seen&&!hold&&!calm()),far=live&&(now-mv.since)/1000>FIDGET?1:0;dance+=(far-dance)*.06;if(!live)dance=0;bones(mv.cur,joint[sex],M);
+ const touch=()=>{mv.touch();clearTimeout(wake);if(!calm())wake=setTimeout(()=>{prep(sex);ask()},FIDGET*1000+20)};
+ function render(){raf=0;if(dead||!cv.clientWidth)return;const now=performance.now(),zs=zoo[sex]?.st,live=mv.step(now,seen&&!hold&&!calm(),zs&&ANIMALS.MOVES[sex]),t24=(now-mv.since)/1000-STAR,far=live&&(now-mv.since)/1000>FIDGET?1:0;dance+=(far-dance)*.06;if(!live)dance=0;bones(mv.cur,mv.star?ANIMALS.joints(sex):joint[sex],M);const nm=mv.star?ANIMALS.names[sex]:null;if(nm!=shown)onStar(shown=nm);
   if(goal!==null){const d=goal-yaw;if(Math.abs(d)<.004){yaw=goal;goal=null}else yaw+=d*.13}
   else if(Math.abs(vel)>.0008){yaw+=vel;vel*=.94}else vel=0;
-  const D=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*D),H=Math.round(cv.clientHeight*D);if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
+  // Ruckelt die Verwandlung, wird sie mit weniger Bildpunkten gezeichnet
+  if(mv.star){lag+=(Math.min(200,now-before)-lag)*.05;if(lag>30&&sharp>1){sharp=Math.max(1,sharp-.5);lag=16}}else lag=16;before=now;
+  const D=Math.min(mv.star?sharp:2,devicePixelRatio||1),W=Math.round(cv.clientWidth*D),H=Math.round(cv.clientHeight*D);if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
   gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  // Verwandlung: Aura lodert auf, einmal helles Leuchten, dann steht das Tier da
+  const glow=live&&zs&&t24>-2?Math.min(1,(t24+2)/2.4):0,fl=Math.exp(-(((t24-SWAP)/.42)**2));if(glow)zs.aura(now/1000%600,W/H,glow*glow,sex?0:1,fl);
+  if(mv.star){zs.figure(M,mv.cur.spin*2*Math.PI,[(.86-.12*mv.cur.zoom)*H/W,.86-.12*mv.cur.zoom,-.07-.12*mv.cur.zoom],!sex,fl);ask();return}gl.useProgram(u.pr);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.ix);
   const Yw=yaw+mv.cur.spin*2*Math.PI;gl.uniform2f(u.rot,Math.cos(Yw),Math.sin(Yw));gl.uniform3fv(u.fit,fit());gl.uniform4fv(u.B,M);colour=colour||['--fig','--figwear','--hit','--figrim'].map(css);
   // Im verrückten Tanz wandern die Farben langsam durch den Regenbogen (kein Blitzen)
   const md=mv.mad>.01?mv.mad:0,hue=o=>[0,2,4].map(k=>.5+.42*Math.cos((now/2600+o-k/6)*2*Math.PI)),mixc=(a,o,k)=>a.map((v,i)=>v+(hue(o)[i]-v)*k*md);
@@ -69,15 +76,15 @@ async function figure3d(cv,{onPick,onTurn}){
   if(!r)return null;let m=null,v=108;for(const k of M3){const f=field[k],q=f[r[0]]*r[3]+f[r[1]]*r[4]+f[r[2]]*r[5];if(q>v){v=q;m=k}}return m}
  function pick(e,at){const b=cv.getBoundingClientRect();for(const[dx,dy]of[[0,0],[-9,0],[9,0],[0,-9],[0,9],[-14,-14],[14,14],[14,-14],[-14,14]]){const m=hitAt((e.clientX-b.left+dx)/b.width*2-1,1-(e.clientY-b.top+dy)/b.height*2,at);if(m){onPick(m);return}}}
  let d0=null;
- cv.addEventListener('pointerdown',e=>{if(e.button)return;d0={x:e.clientX,y:e.clientY,l:e.clientX,m:false,at:shot()};hold=true;touch();ask();goal=null;vel=0;try{cv.setPointerCapture(e.pointerId)}catch{}});
+ cv.addEventListener('pointerdown',e=>{if(e.button)return;d0={x:e.clientX,y:e.clientY,l:e.clientX,m:false,at:mv.star?null:shot()};hold=true;touch();ask();goal=null;vel=0;try{cv.setPointerCapture(e.pointerId)}catch{}});
  cv.addEventListener('pointermove',e=>{if(!d0)return;if(!d0.m&&Math.hypot(e.clientX-d0.x,e.clientY-d0.y)>8)d0.m=true;if(d0.m){vel=(e.clientX-d0.l)*.011;yaw+=vel;d0.l=e.clientX;const v=vel;vel=0;ask();d0.v=v;d0.t=e.timeStamp}});
- cv.addEventListener('pointerup',e=>{if(!d0)return;const d=d0;d0=null;hold=false;touch();if(!d.m)pick(e,d.at);else if(!calm()&&e.timeStamp-d.t<60){vel=Math.max(-.12,Math.min(.12,d.v));ask()}});
+ cv.addEventListener('pointerup',e=>{if(!d0)return;const d=d0;d0=null;hold=false;touch();if(!d.m){if(d.at)pick(e,d.at)}else if(!calm()&&e.timeStamp-d.t<60){vel=Math.max(-.12,Math.min(.12,d.v));ask()}});
  cv.addEventListener('pointercancel',()=>{d0=null;hold=false;touch()});
  cv.addEventListener('keydown',e=>{const k={ArrowLeft:-.4,ArrowRight:.4}[e.key];if(k){e.preventDefault();touch();turn((goal??yaw)+k)}});
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true});
- cv.addEventListener('webglcontextrestored',()=>{dead=false;raf=0;init();ask()});
+ cv.addEventListener('webglcontextrestored',()=>{dead=false;raf=0;zoo.fill(null);init();touch();ask()});
  let wide=0;const ro=new ResizeObserver(()=>{if(!wide&&cv.clientWidth)touch();wide=cv.clientWidth;if(raf)cancelAnimationFrame(raf);render()});
  init();ro.observe(cv);new IntersectionObserver(([e])=>{if(e.isIntersecting!=seen){seen=e.isIntersecting;touch();ask()}},{threshold:.3}).observe(cv);
  document.addEventListener('visibilitychange',()=>{touch();ask()});
- return{select(m,look){touch();colour=null;sel=m;if(look)turn(VIEW3[m]);ask()},setWoman(w){colour=null;sex=w?0:1;ask()},flip(){touch();turn(Math.cos(goal??yaw)>=0?Math.PI-.3:.3)},redraw(){colour=null;ask()}};
+ return{select(m,look){touch();colour=null;sel=m;if(look)turn(VIEW3[m]);ask()},setWoman(w){touch();colour=null;sex=w?0:1;ask()},flip(){touch();turn(Math.cos(goal??yaw)>=0?Math.PI-.3:.3)},redraw(){colour=null;ask()}};
 }

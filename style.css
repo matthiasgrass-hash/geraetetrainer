@@ -82,7 +82,8 @@ nav .on svg{background:var(--grad)}
 /* 3D-Figur */
 .fig{display:grid;justify-items:center;gap:2px;padding:10px 10px 14px}
 .fig canvas{width:100%;height:clamp(330px,52vh,520px);touch-action:pan-y;cursor:grab;display:block;border-radius:20px;position:relative;background:radial-gradient(26% 3.2% at 50% 96.500%,rgba(6,10,24,.5),transparent)}.fig canvas:active{cursor:grabbing}
-.fig p{font-size:14px;color:var(--mute);text-align:center;max-width:250px;position:relative}
+.fig.star :is(#side,#turn){visibility:hidden}.fig p b{display:block;font-size:17px;line-height:23px;color:var(--ink)}
+.fig p{font-size:14px;min-height:44px;line-height:21px;color:var(--mute);text-align:center;max-width:250px;position:relative}
 #turn{position:absolute;left:16px;top:16px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--grad);border:1px solid transparent}
 #turn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #side{position:absolute;right:20px;top:27px;font-size:15px;font-weight:600}

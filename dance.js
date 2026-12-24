@@ -1,7 +1,7 @@
-// Bewegung der 3D-Figur: nach 3 Sekunden ohne Berührung eine zufällige kleine Bewegung, ab 6 Sekunden Tanzen, ab 12 Sekunden völlig verrückt.
+// Bewegung der 3D-Figur: nach 3 Sekunden ohne Berührung eine zufällige kleine Bewegung, ab 6 Sekunden Tanzen, ab 12 Sekunden völlig verrückt, ab 24 Sekunden die Verwandlung (animals.js).
 // Eine Haltung ist eine Liste von Abweichungen vom ruhigen Stand (Winkel im Bogenmaß, Längen: Figur = 2 hoch).
 const MOVE=(()=>{
-const FIDGET=3,DANCE=6,CRAZY=12,BPM=118,FAST=158;
+const FIDGET=3,DANCE=6,CRAZY=12,STAR=24,SWAP=.7,BPM=118,FAST=158;
 const POSE=['px','py','pz','pr','pt','pb','cy','cr','cb','hy','hr','hb','La','Lb','Lt','Le','Lw','Ra','Rb','Rt','Re','Rw','Lfx','Lfy','Lfz','Lk','Lp','Rfx','Rfy','Rfz','Rk','Rp','spin','zoom'];
 // p Becken, c Oberkörper, h Kopf (y drehen, r seitlich, b vor), L/R Arme (a heben, b nach vorn, t drehen, e beugen, w Hand), Füße (f Ort, k Knie nach außen, p Spitze)
 const sin=Math.sin,cos=Math.cos,PI=Math.PI,up=x=>Math.max(0,sin(x)),snap=x=>Math.tanh(3*sin(x))/Math.tanh(3);
@@ -84,12 +84,15 @@ function bones(o,J,out){
  return out}
 // Ablauf: step(jetzt, darf) gleitet weich zur gewünschten Haltung; moving sagt, ob weitergezeichnet werden muss
 function mover(){
- const cur={};for(const k of POSE)cur[k]=0;let mad=0,since=performance.now(),last=since,f=null,at=0,bag=[],prev=null;
+ const cur={};for(const k of POSE)cur[k]=0;let mad=0,since=performance.now(),last=since,f=null,star=null,at=0,bag=[],prev=null;
  const any=n=>Math.floor(Math.random()*n)%n;
  const next=L=>{if(!bag.length||!L.includes(bag[0])){bag=[...L];for(let i=bag.length;i>1;){const j=any(i--);[bag[i],bag[j]]=[bag[j],bag[i]]}if(bag[0]==prev)bag.push(bag.shift())}return prev=bag.shift()};
- return{cur,get mad(){return mad},touch(){since=performance.now();f=null},get since(){return since},
-  step(now,ok){const dt=Math.min(.05,Math.max(0,(now-last)/1000)),s=(now-since)/1000;last=now;let g={};
-   if(!ok)f=null;
+ return{cur,get mad(){return mad},get star(){return star},
+  // Berühren beendet auch die Verwandlung sofort
+  touch(){since=performance.now();f=null;if(star){star=null;mad=0;for(const n of POSE)cur[n]=0}},get since(){return since},
+  step(now,ok,ready){const dt=Math.min(.05,Math.max(0,(now-last)/1000)),s=(now-since)/1000;last=now;let g={};
+   if(!ok){f=null;if(star)this.touch()}
+   else if(ready&&s>=STAR+SWAP){if(!star){star={at:now};mad=0;for(const n of POSE)cur[n]=0}const t=(now-star.at)/1000,b=t*BPM/60,m=Math.floor(b/8)%ready.length,a=2*PI*t/9;f={d:1,s:1};g=ready[m](b%8);g.whirl=(a-.6*sin(a))/(2*PI)}
    else if(s>=DANCE){const m=s>=CRAZY,b=m?(s-CRAZY)*FAST/60:(s-DANCE)*BPM/60;if(!f?.d||f.m!=m||b-at>=8){at=Math.floor(b/8)*8;f={d:next(m?MAD:DAN),m}}g=f.d(b-at)}
    else if(s>=FIDGET&&s<DANCE-.35){if(!f)f={i:FID[any(FID.length)]};g=f.i(s-FIDGET)}
    mad+=((f?.m?1:0)-mad)*Math.min(1,dt*3);let m=0;const k=1-Math.exp(-dt*(f?.m?19:f?.d?13:7));
@@ -102,4 +105,4 @@ function mover(){
    return true}}}
 // Im ruhigen Stand sind die Ellbogen schon leicht gebeugt; oben steht die Beugung ab gestrecktem Arm
 for(const L of[FID,DAN,MAD])L.forEach((f,i)=>L[i]=t=>{const g=f(t);for(const k of['Le','Re'])if(k in g)g[k]=Math.max(-.68,g[k]-.5);return g});
-return{bones,mover,FIDGET,POSE,FID,DAN,MAD}})();
+return{bones,mover,FIDGET,STAR,SWAP,POSE,FID,DAN,MAD}})();

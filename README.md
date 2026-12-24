@@ -18,6 +18,7 @@ iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: i
 - `style.css` Aussehen (dunkel: Anthrazit mit blauem Leuchten, hell: gleicher Aufbau in Flieder und Magenta)
 - `data.js` Muskeln und Übungstexte
 - `scene.js` Zeichnung und Bewegung der Geräte
+- `animals.js`, `gustav3d.bin` Verwandlung: Gorilla, Panda und Aura (Gorilla-Körper aus `tools/gustav.py`)
 - `figure3d.js`, `body3d.bin` drehbare 3D-Figur (Modell aus MakeHuman-Daten, CC0; siehe `tools/`)
 - `app.js` Bedienung und Speicher
 - `sw.js` Offline-Betrieb (bei jeder Änderung `CACHE` und `VERSION` in `app.js` hochzählen, erst dann bekommen installierte Apps das Update)
@@ -26,4 +27,4 @@ Kein Build-Schritt nötig. Veröffentlicht über GitHub Pages aus dem Branch `ma
 
 ## Bewegung der Figur
 
-`dance.js`: Ohne Berührung bewegt sich die 3D-Figur ab 3 Sekunden, tanzt ab 6 und dreht ab 12 Sekunden durch. Zeiten stehen oben in der Datei. Bei reduzierter Bewegung im Betriebssystem bleibt sie still.
+`dance.js`: Ohne Berührung bewegt sich die 3D-Figur ab 3 Sekunden, tanzt ab 6 und dreht ab 12 Sekunden durch. Ab 24 Sekunden verwandelt sie sich mit goldener Aura: im dunklen Design in Gorilla Gustav, im hellen in Panda Paula (`animals.js`, eigene Figuren). Antippen holt die normale Figur zurück. Zeiten stehen oben in der Datei. Bei reduzierter Bewegung im Betriebssystem bleibt sie still.

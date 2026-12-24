@@ -142,7 +142,7 @@ function look(v){
  document.querySelectorAll('[data-look-set]').forEach(b=>{const on=b.dataset.lookSet==v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
 // 3D-Figur; ohne WebGL bleibt die gezeichnete Karte
-figure3d($('body3d'),{onPick:m=>{tapped=true;if(location.hash=='#'+m)showMuscle();else location.hash=m},onTurn:f=>{const t=f?'Vorn':'Hinten';if($('side').textContent!=t)$('side').textContent=t}})
+figure3d($('body3d'),{onStar:n=>{const p=document.querySelector('#fig>p');p.dataset.t=p.dataset.t||p.textContent;$('fig').classList.toggle('star',!!n);p.innerHTML=n?`<b>${n}</b>Zum Zurückkehren antippen.`:p.dataset.t},onPick:m=>{tapped=true;if(location.hash=='#'+m)showMuscle();else location.hash=m},onTurn:f=>{const t=f?'Vorn':'Hinten';if($('side').textContent!=t)$('side').textContent=t}})
  .catch(()=>null).then(f=>{fig=f;$('fig').hidden=!f;$('flat').hidden=!!f;if(f){f.setWoman(isWoman());f.select(mus,true)}});
 $('turn').onclick=()=>fig?.flip();
 // Figur wechselt mit: alles Sichtbare neu zeichnen, ohne zu scrollen
@@ -162,7 +162,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=10,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=11,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
