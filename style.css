@@ -80,7 +80,7 @@ nav .on svg{background:var(--grad)}
 .seg button{min-height:46px;border-radius:14px;font-weight:600;font-size:15px}.seg .on{background:var(--grad)}
 
 /* Ernährung */
-.tip{margin:18px 0 26px;padding:20px 18px;border-radius:22px;background:var(--glass);border:1px solid var(--edge);box-shadow:0 10px 24px rgba(8,10,14,.2)}
+.tip{margin:18px 0 16px;padding:20px 18px;border-radius:22px;background:var(--glass);border:1px solid var(--edge);box-shadow:0 10px 24px rgba(8,10,14,.2)}
 .tip small{font-size:14px;font-weight:600;color:var(--link)}.tip h2{margin:4px 0 6px}.tip>div{min-height:128px}.tip button{min-height:44px;padding:0;font-weight:600;color:var(--link)}
 .seg.three{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.seg.three button{padding:6px 4px;line-height:1.25;hyphens:auto}
 #v-food .cols .step{margin-top:5px}.need{align-items:end;margin-bottom:4px}.need p{font-size:14px;line-height:1.4}.need p b{display:block;font-size:23px;line-height:1.25}
@@ -89,6 +89,12 @@ nav .on svg{background:var(--grad)}
 .cols .plate ul{margin:0}.cols .plate li{padding:7px 0 7px 22px;border:0}.plate li::before{content:"";position:absolute;left:0;top:12px;width:12px;height:12px;border-radius:4px;background:var(--c)}
 .steps{margin:6px 0 0}.steps dt{font-weight:600;margin-top:14px}.steps dd{margin:2px 0 0;font-size:15px;color:var(--mute)}.steps dd b{color:var(--ink);font-weight:600;white-space:nowrap}
 .prot{margin-top:10px}.prot div{display:grid;grid-template-columns:minmax(0,128px) 1fr 42px;gap:10px;align-items:center;padding:7px 0;font-size:15px;line-height:1.25}.prot small{display:block;font-size:13px;color:var(--mute)}.prot i{height:10px;border-radius:5px;width:calc(var(--w)*100%);background:var(--grad)}.prot .veg i{background:#3f9d5a}.prot b{text-align:right;font-weight:600}
+/* Rezept der Woche */
+.cols.one{grid-template-columns:minmax(0,1fr);margin-bottom:26px}.recipe{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.rhead{display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:center}.rhead small{font-size:14px;font-weight:600;color:var(--link)}.rhead h2{margin:4px 0 8px;hyphens:auto;overflow-wrap:break-word}.rhead .rim{fill:rgba(255,255,255,.12);stroke:var(--edge);stroke-width:2}
+#rm{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--mute)}
+.recipe h3{margin-top:22px}.recipe .fields{margin:18px 0 0}.rport{display:grid;grid-template-columns:auto minmax(0,220px);justify-content:space-between;align-items:center;gap:16px;margin-top:20px}.rport h3,.rport .seg{margin:0}
+.ing{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:0 14px;margin:8px 0 0;font-size:15px}.ing dt,.ing dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}.ing :nth-last-child(-n+2){border:0}.ing dt{font-weight:600;white-space:nowrap}
 
 /* 3D-Figur */
 .fig{display:grid;justify-items:center;gap:2px;padding:10px 10px 14px}

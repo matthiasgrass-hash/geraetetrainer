@@ -1,8 +1,8 @@
 /* Offline-Betrieb: Alle Dateien werden beim ersten Start gespeichert und danach von dort geladen.
    Bei jeder Änderung an der App die Nummer in CACHE und VERSION in app.js erhöhen,
    sonst sehen installierte Geräte sie nicht. */
-const CACHE = 'geraetetrainer-v16';
-const SHELL = ['./', 'index.html', 'style.css', 'data.js', 'food.js', 'scene.js', 'dance.js', 'animals.js', 'figure3d.js', 'body3d.bin', 'gustav3d.bin',
+const CACHE = 'geraetetrainer-v17';
+const SHELL = ['./', 'index.html', 'style.css', 'data.js', 'food.js', 'recipes.js', 'scene.js', 'dance.js', 'animals.js', 'figure3d.js', 'body3d.bin', 'gustav3d.bin',
   'app.js', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/figur-192.png', 'icons/figur-512.png', 'icons/favicon.png',
   'fonts/inter-latin-wght-normal.woff2'];

@@ -18,6 +18,7 @@ iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: i
 - `style.css` Aussehen (dunkel: Anthrazit mit blauem Leuchten, hell: gleicher Aufbau in Flieder und Magenta)
 - `data.js` Muskeln und Übungstexte
 - `food.js` Ernährungstipps, Mahlzeiten und Richtwerte (mit Quellen)
+- `recipes.js` Rezepte der Woche (wechseln montags)
 - `scene.js` Zeichnung und Bewegung der Geräte
 - `animals.js`, `gustav3d.bin` Verwandlung: Gorilla, Panda und Aura (Gorilla-Körper aus `tools/gustav.py`)
 - `figure3d.js`, `body3d.bin` drehbare 3D-Figur (Modell aus MakeHuman-Daten, CC0; siehe `tools/`)

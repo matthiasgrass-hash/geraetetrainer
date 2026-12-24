@@ -130,8 +130,11 @@ function route(){
  if(e){showEx(e);scrollTo(0,0)}else if(v=='body'){const pick=MUS[h];if(pick)mus=h;showMuscle();if(pick&&!first)$('hits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<800?'center':'nearest'});else scrollTo(0,0)}else{if(v=='all')search();else logs();scrollTo(0,0)}
  first=false}
 // ---------- Ernährung ----------
-let tipp=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5)%FOOD.tipps.length,today=tipp,food={z:'fit',kg:70};
-try{const f=JSON.parse(localStorage.getItem('gt-food'));if(FOOD.ziele[f?.z])food.z=f.z;if(f?.kg>=30&&f.kg<=250)food.kg=f.kg}catch{}
+let days,tipp,today,rez,week,ropen=false,food={z:'fit',kg:70,p:2};
+// Tag in Ortszeit; Tag 0 war ein Donnerstag. Liefert true, wenn ein neuer Tag begonnen hat
+function date(){const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);if(d==days)return false;days=d;tipp=today=d%FOOD.tipps.length;const w=Math.floor((d+3)/7)%RECIPES.length;if(w!=week)rez=week=w;return true}
+date();
+try{const f=JSON.parse(localStorage.getItem('gt-food'));if(FOOD.ziele[f?.z])food.z=f.z;if(f?.kg>=30&&f.kg<=250)food.kg=f.kg;if([1,2,4].includes(f?.p))food.p=f.p}catch{}
 const steps=L=>L.map(([a,b,g])=>`<dt>${a}</dt><dd>${b}${g?` <b>Etwa ${g} g Eiweiß</b>`:''}</dd>`).join('');
 function showTip(){const[a,b]=FOOD.tipps[tipp];$('tnr').textContent=tipp==today?'Tipp des Tages':'Noch ein Tipp';$('tn').textContent=a;$('tt').textContent=b}
 function need(){const z=FOOD.ziele[food.z],[a,b]=z.g.map(g=>Math.round(g*food.kg));$('need').textContent=`${a} bis ${b} g`;$('meal').textContent=`am Tag, also etwa ${Math.round(a/3)} bis ${Math.round(b/3)} g bei 3 Mahlzeiten`;$('why').textContent=z.why;$('zn').textContent='Ziel: '+z.n;$('ztips').innerHTML=z.t.map(x=>`<li>${ok}${x}</li>`).join('');
@@ -142,6 +145,22 @@ $('ziel').innerHTML=Object.entries(FOOD.ziele).map(([k,z])=>`<button data-z="${k
 $('ziel').onclick=e=>{const z=e.target.dataset.z;if(z){food.z=z;keepFood()}};
 $('bkg').value=de(food.kg);$('bkg').onchange=()=>weight(num('bkg'));$('bkg').oninput=()=>{const v=num('bkg');if(v>=30&&v<=250)weight(v)};
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const v=Math.min(250,Math.max(30,(num('bkg')||food.kg)+ +b.dataset.k));$('bkg').value=de(v);weight(v)});
+// Rezept der Woche
+const amount=n=>n%1?(n>1?Math.floor(n):'')+'½':de(n),word=(w,n)=>{const[a,b]=w.split('/');return b&&n>1?b:a};
+function recipe(){
+ const r=RECIPES[rez];$('rnr').textContent=rez==week?'Rezept der Woche':'Noch ein Rezept';$('rn').textContent=r.n;
+ $('rm').innerHTML=[r.a,r.t+' Minuten',r.e+' g Eiweiß',r.kcal+' kcal'].map(x=>`<span>${x}</span>`).join('');
+ $('rz').innerHTML=r.z.map(([m,u,n])=>{const x=m*food.p;return`<dt>${m?amount(x)+(u?' '+word(u,x):''):'etwas'}</dt><dd>${word(n,x)}</dd>`}).join('');
+ $('rs').innerHTML=r.s.map(x=>`<li>${x}</li>`).join('');
+ $('rpic').innerHTML='<circle cx="50" cy="50" r="48" class="rim"/>'+`<circle cx="50" cy="50" r="37" fill="${r.c[0]}"/>`+Array.from({length:21},(_,i)=>{const a=i*2.4,d=7*Math.sqrt(i);return`<ellipse cx="${(50+d*Math.cos(a)).toFixed(1)}" cy="${(50+d*Math.sin(a)).toFixed(1)}" rx="${5+i*7%3}" ry="${3.5+i*5%2}" transform="rotate(${i*47%180} ${(50+d*Math.cos(a)).toFixed(1)} ${(50+d*Math.sin(a)).toFixed(1)})" fill="${r.c[1+(i*2+(i%5>2))%3]}"/>`}).join('');
+ $('rbody').hidden=!ropen;$('ropen').textContent=ropen?'Rezept zuklappen':'Rezept ansehen';$('ropen').setAttribute('aria-expanded',ropen);
+ document.querySelectorAll('#rp button').forEach(b=>{const on=b.dataset.p==food.p;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+$('ropen').onclick=()=>{ropen=!ropen;recipe();if(!ropen)document.querySelector('.recipe').scrollIntoView({block:'center'})};
+$('rnext').onclick=()=>{rez=(rez+1)%RECIPES.length;recipe();if(ropen)document.querySelector('.recipe').scrollIntoView({block:'start'})};
+$('rp').onclick=e=>{const p=+e.target.dataset.p;if(p){food.p=p;keepFood();recipe()}};
+recipe();
+// App lag über Nacht offen im Hintergrund
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&date()){showTip();recipe()}});
 $('tnext').onclick=()=>{tipp=(tipp+1)%FOOD.tipps.length;showTip()};
 $('zeit').innerHTML=steps(FOOD.zeit);$('essen').innerHTML=steps(FOOD.essen);$('irr').innerHTML=steps(FOOD.irrtum);
 $('prot').innerHTML=[...FOOD.eiweiss].sort((a,b)=>b[2]-a[2]).map(([n,p,g,v])=>`<div${v?' class="veg"':''}><span>${n}<small>${p}</small></span><i style="--w:${g/35}"></i><b>${g} g</b></div>`).join('');
@@ -179,7 +198,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=16,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=17,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}

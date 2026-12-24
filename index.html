@@ -22,6 +22,9 @@ try{if(localStorage.getItem('gt-look')=='light'){document.documentElement.datase
 <section id="v-all" hidden><div class="in"><h1>Alle Geräte</h1><label for="q" style="margin-top:16px">Gerät oder Muskel suchen</label><input class="search" id="q" type="search" placeholder="z. B. Latzug" autocomplete="off"><div class="list" id="alist"></div></div></section>
 <section id="v-food" hidden><div class="in"><h1>Ernährung</h1><p class="sub" style="margin-top:8px">Einfache Tipps, die zu deinem Training passen.</p>
 <div class="tip"><small id="tnr"></small><div aria-live="polite"><h2 id="tn"></h2><p id="tt"></p></div><button id="tnext">Nächster Tipp</button></div>
+<div class="cols one"><div class="recipe"><div class="rhead"><div aria-live="polite"><small id="rnr"></small><h2 id="rn"></h2><p id="rm"></p></div><svg id="rpic" viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+<div id="rbody" hidden><div class="rport"><h3 id="rpl">Portionen</h3><div class="seg three" role="group" aria-labelledby="rpl" id="rp"><button data-p="1">1</button><button data-p="2">2</button><button data-p="4">4</button></div></div><h3>Zutaten</h3><dl class="ing" id="rz"></dl><h3>Zubereitung</h3><ol id="rs"></ol><p class="note">Nährwerte pro Portion, aus den Zutaten berechnet und gerundet.</p></div>
+<div class="fields"><button class="go" id="ropen" aria-controls="rbody"></button><button class="go alt" id="rnext">Nächstes Rezept</button></div></div></div>
 <h2 id="zl">Was ist dein Ziel?</h2><div class="seg three" role="group" aria-labelledby="zl" id="ziel"></div>
 <div class="cols">
 <div><h2>Dein Eiweißbedarf</h2><div class="fields need"><div><label for="bkg">Körpergewicht in kg</label><div class="step"><button data-k="-1" aria-label="1 kg weniger">−</button><input id="bkg" inputmode="decimal" autocomplete="off"><button data-k="1" aria-label="1 kg mehr">+</button></div></div><p role="status"><b id="need"></b><span id="meal"></span></p></div><p class="err" id="kerr" role="alert"></p><p class="note" id="why"></p></div>
@@ -43,5 +46,5 @@ try{if(localStorage.getItem('gt-look')=='light'){document.documentElement.datase
 </main>
 <div id="bar" role="status" hidden></div>
 <nav><a href="#start"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="M5 10h14M12 10v5M12 15l-4 7M12 15l4 7"/></svg>Muskeln</a><a href="#geraete"><svg viewBox="0 0 24 24"><path d="M2 12h20M6 6v12M18 6v12M3 9v6M21 9v6"/></svg>Geräte</a><a href="#ernaehrung"><svg viewBox="0 0 24 24"><path d="M12 7.500C10 5.500 4 6 4 12.500 4 17 7 21 9.500 21c1 0 1.500-.5 2.500-.5s1.500.5 2.500.5C17 21 20 17 20 12.500 20 6 14 5.500 12 7.500zM12 7.500C12 5 13 3 15.500 2.500"/></svg>Ernährung</a><a href="#training"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Training</a></nav>
-<script src="data.js"></script><script src="food.js"></script><script src="scene.js"></script><script src="dance.js"></script><script src="animals.js"></script><script src="figure3d.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="food.js"></script><script src="recipes.js"></script><script src="scene.js"></script><script src="dance.js"></script><script src="animals.js"></script><script src="figure3d.js"></script><script src="app.js"></script>
 </body></html>
