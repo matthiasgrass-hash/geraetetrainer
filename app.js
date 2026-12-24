@@ -115,7 +115,7 @@ route();
 const root=document.documentElement;
 function look(v){
  if(v=='light')root.dataset.look='light';else delete root.dataset.look;
- document.querySelector('meta[name=theme-color]').content=v=='light'?'#f9eefb':'#234552';
+ document.querySelector('meta[name=theme-color]').content=v=='light'?'#eecbf6':'#234552';
  $('look').setAttribute('aria-label',v=='light'?'Dunkles Design einschalten':'Helles Design einschalten');
  document.querySelectorAll('[data-look-set]').forEach(b=>{const on=b.dataset.lookSet==v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
@@ -140,7 +140,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=6,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=7,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
