@@ -18,6 +18,6 @@ iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: i
 - `data.js` Muskeln und Übungstexte
 - `scene.js` Zeichnung und Bewegung der Geräte
 - `app.js` Bedienung und Speicher
-- `sw.js` Offline-Betrieb (bei jeder Änderung `CACHE` hochzählen)
+- `sw.js` Offline-Betrieb (bei jeder Änderung `CACHE` und `VERSION` in `app.js` hochzählen, erst dann bekommen installierte Apps das Update)
 
 Kein Build-Schritt nötig. Veröffentlicht über GitHub Pages aus dem Branch `main`. Schrift: Poppins (SIL Open Font License).

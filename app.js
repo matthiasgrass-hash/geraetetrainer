@@ -105,5 +105,29 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  const n=r.filter(x=>!rows.some(y=>y.id==x.id));
  try{save(rows.concat(n));bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// ---------- Updates ----------
+const VERSION=2,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+let ready=false,manual=false,asked=0;
+// Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
+function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
+function found(){ready=true;$('upd').textContent='Neue Version laden';say('Eine neue Version ist bereit.');if(manual)location.reload();else offer()}
+say('');
+if(sw){
+ let had=!!sw.controller;
+ sw.addEventListener('controllerchange',()=>{if(had)found();had=true});
+ const reg=sw.register('sw.js',{updateViaCache:'none'});reg.catch(()=>{});
+ const quiet=()=>{if(document.visibilityState=='visible'&&Date.now()-asked>600000){asked=Date.now();reg.then(r=>r.update()).catch(()=>{})}};
+ asked=Date.now();document.addEventListener('visibilitychange',quiet);
+ addEventListener('hashchange',offer);
+ $('upd').onclick=async()=>{
+  if(ready){location.reload();return}
+  $('upd').disabled=true;manual=true;say('Suche nach Updates …');
+  const stop=t=>{manual=false;$('upd').disabled=false;say(t)};
+  try{const r=await(await reg).update(),n=r.installing||r.waiting;
+   if(ready)return;
+   if(!n)return stop('Du hast die neueste Version.');
+   say('Neue Version wird geladen …');
+   n.addEventListener('statechange',()=>{if(n.state=='redundant'&&!ready)stop('Das Update wurde nicht vollständig geladen. Versuch es noch einmal.')});
+  }catch{stop('Keine Verbindung. Prüf dein Internet und versuch es noch einmal.')}};
+}else $('upd').onclick=()=>location.reload();
 }
