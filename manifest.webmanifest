@@ -1,7 +1,7 @@
 {
-  "name": "Gerätetrainer",
-  "short_name": "Gerätetrainer",
-  "description": "Muskel antippen, passendes Gerät finden und die richtige Ausführung sehen.",
+  "name": "shapeMe",
+  "short_name": "shapeMe",
+  "description": "Übungen für Studio und Zuhause, richtige Ausführung, Workouts und Ernährung.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
