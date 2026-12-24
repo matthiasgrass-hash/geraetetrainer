@@ -74,8 +74,10 @@ nav .on svg{background:var(--grad)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(prefers-reduced-transparency:reduce){:root{--glass:#2b2f35}nav,#bar{background:#26282d}}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-#look{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
-#look svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#look .moon{display:none}
+#look{flex:none;display:flex;gap:3px;padding:4px;border-radius:24px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
+#look span{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--mute)}#look svg{width:25px;height:25px;fill:currentColor}
+:root:not([data-look=light]) #look .man,[data-look=light] #look .woman{background:var(--grad);color:#fff}
+[data-look-set]{display:flex;align-items:center;justify-content:center;gap:8px}[data-look-set] svg{width:22px;height:22px;fill:currentColor}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-top:12px;border-radius:18px;background:var(--glass);border:1px solid var(--edge)}
 .seg button{min-height:46px;border-radius:14px;font-weight:600;font-size:15px}.seg .on{background:var(--grad)}
 
@@ -154,7 +156,7 @@ nav .on svg{background:var(--grad)}
 [data-look=light] #bar{background:rgba(255,255,255,.97)}
 [data-look=light] input[type=range]::-webkit-slider-runnable-track{background:#e4cff0}[data-look=light] input[type=range]::-moz-range-track{background:#e4cff0}
 [data-look=light] input[type=range]::-webkit-slider-thumb{background:var(--grad);box-shadow:0 3px 8px rgba(110,40,130,.3)}[data-look=light] input[type=range]::-moz-range-thumb{background:var(--grad)}
-[data-look=light] #look .sun{display:none}[data-look=light] #look .moon{display:block}
+
 [data-look=light] .base{fill:#b9a8cb}[data-look=light] .mus{fill:#f3edf8}[data-look=light] .mus.n{fill:#dcd1e7}[data-look=light] .mus.on{fill:var(--hit)}[data-look=light] .ln{stroke:#8d76a5;stroke-opacity:.6}
 @media(hover:hover){[data-look=light] .mus:hover:not(.n):not(.on){fill:#e3cdf2}}
 [data-look=light] .fig canvas{background:radial-gradient(26% 3.2% at 50% 96.500%,rgba(96,52,120,.3),transparent)}
