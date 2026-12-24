@@ -94,6 +94,18 @@ addEventListener('hashchange',route);
 try{rows=JSON.parse(localStorage.getItem(LS))||[]}catch{}
 $('store').textContent='Deine Einträge liegen nur auf diesem Gerät.';
 route();
+// ---------- Aussehen ----------
+const root=document.documentElement;
+function look(v){
+ if(v=='light')root.dataset.look='light';else delete root.dataset.look;
+ document.querySelector('meta[name=theme-color]').content=v=='light'?'#f9eefb':'#1f2736';
+ $('look').setAttribute('aria-label',v=='light'?'Dunkles Design einschalten':'Helles Design einschalten');
+ document.querySelectorAll('[data-look-set]').forEach(b=>{const on=b.dataset.lookSet==v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+}
+const setLook=v=>{look(v);try{localStorage.setItem('gt-look',v)}catch{}};
+$('look').onclick=()=>setLook(root.dataset.look?'dark':'light');
+document.querySelectorAll('[data-look-set]').forEach(b=>b.onclick=()=>setLook(b.dataset.lookSet));
+look(root.dataset.look||'dark');
 // ---------- Datensicherung ----------
 $('exp').onclick=async()=>{
  const d=new Date(),name=`geraetetrainer-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,f=new File([JSON.stringify({app:'geraetetrainer',rows},null,1)],name,{type:'application/json'});
@@ -106,7 +118,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=2,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=3,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
