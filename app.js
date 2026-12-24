@@ -23,19 +23,41 @@ const draw=(id,M,LN)=>{const w=isWoman(),f=w?warp:d=>d,back=id=='back',sil=f(SIL
  $(id).setAttribute('aria-label',(w?'Frau':'Mann')+(back?' von hinten':' von vorn')+', Muskeln antippbar');
  $(id).onclick=e=>{const m=e.target.dataset.m;if(m)location.hash=m}};
 const maps=()=>{draw('front',FR,FL);draw('back',BK,BL)};maps();
-$('chips').innerHTML=Object.keys(MUS).map(k=>`<button data-m="${k}">${mn(k)}</button>`).join('');
-$('chips').onclick=e=>{const m=e.target.dataset.m;if(m)location.hash=m};
+// ---------- Auswahlrad ----------
+const wheel=$('chips'),soft=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
+wheel.innerHTML=Object.keys(MUS).map(k=>`<button data-m="${k}">${mn(k)}</button>`).join('');
+const items=[...wheel.children];let idle=0,aim=null; // aim = Ziel, solange das Rad von selbst dorthin rollt
+const centre=b=>b.offsetLeft+b.offsetWidth/2-wheel.clientWidth/2;
+// Größe je nach Abstand zur Mitte; liefert den mittleren Eintrag
+function flow(){
+ if(!wheel.clientWidth)return null;
+ const x=wheel.scrollLeft,w=items[0].offsetWidth;let best=items[0],bd=1e9;
+ const D=items.map(b=>(centre(b)-x)/w);
+ D.forEach((d,i)=>{const n=Math.abs(d),near=Math.min(n,1),far=Math.min(n,2.5);if(n<bd){bd=n;best=items[i]}
+  items[i].style.transform=`translateX(${(-Math.sign(d)*Math.max(0,n-1)*14).toFixed(1)}px) perspective(420px) rotateY(${soft()?(-Math.max(-1.6,Math.min(1.6,d))*24).toFixed(1):0}deg) scale(${(1.22-.34*near-.06*Math.max(0,far-1)).toFixed(3)})`;
+  items[i].style.opacity=(1-.16*far).toFixed(2);items[i].style.zIndex=10-Math.round(n)});
+ items.forEach(b=>b.classList.toggle('on',b==best));return best}
+function spin(m,smooth){const b=items.find(b=>b.dataset.m==m);aim=null;if(wheel.clientWidth){if(Math.abs(centre(b)-wheel.scrollLeft)>2)aim=m;wheel.scrollTo({left:centre(b),behavior:smooth&&soft()?'smooth':'instant'})}flow()}
+// ohne neuen Eintrag im Verlauf, sonst müsste man sich mit "Zurück" durch alle Muskeln arbeiten
+function choose(m){if(m==mus)return;mus=back=m;history.replaceState(null,'','#'+m);showMuscle(true)}
+wheel.addEventListener('scroll',()=>{const b=flow();clearTimeout(idle);idle=setTimeout(()=>{if(!b||!wheel.clientWidth)return;const m=flow().dataset.m;
+ if(!aim)choose(m);else if(m==aim)aim=null;else spin(aim,false)},aim?260:130)},{passive:true});
+// Greift man selbst ein, gilt das alte Ziel nicht mehr
+for(const e of['touchstart','pointerdown','wheel'])wheel.addEventListener(e,()=>aim=null,{passive:true});
+wheel.onclick=e=>{const b=e.target.closest('button');if(b){clearTimeout(idle);const m=b.dataset.m;if(m==mus)spin(m,true);else choose(m)}};
+wheel.onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!s)return;e.preventDefault();const b=items[Math.max(0,Math.min(items.length-1,items.findIndex(b=>b.dataset.m==mus)+s))];b.focus({preventScroll:true});b.click()};
+new ResizeObserver(()=>{clearTimeout(idle);spin(mus,false)}).observe(wheel);
 // ---------- Zustand ----------
 let cur=null,mus='brust',p=0,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,clock=0,last=0,raf=0,fig=null,rows=[],draft={},back='start',tick=0,tapped=false;
 const row=(e,x)=>`<a class="row" href="#${e.id}"><svg viewBox="0 -14 340 306" aria-hidden="true">${scene(e,.5)}</svg><span><b style="color:var(--ink)">${e.n}</b>${x??e.m.map(mn).join(', ')}</span></a>`;
-function showMuscle(){
+function showMuscle(smooth){
  fig?.select(mus,!tapped);tapped=false;
  $('mname').textContent='Geräte für: '+mn(mus);$('minfo').textContent=MUS[mus][1];
  const a=EX.filter(e=>e.m.includes(mus)),b=EX.filter(e=>e.s.includes(mus));
  $('mlist').innerHTML=a.map(e=>row(e,'Hauptmuskel<br>'+e.r)).join('')+b.map(e=>row(e,'Trainiert '+mn(mus)+' mit')).join('');
  document.querySelectorAll('[data-m]').forEach(n=>n.classList.toggle('on',n.dataset.m==mus));
  document.querySelectorAll('#chips button').forEach(n=>n.setAttribute('aria-pressed',n.dataset.m==mus));
- const c=$('chips'),on=c.querySelector('.on');if(c.clientWidth)c.scrollLeft=on.offsetLeft-c.offsetLeft-(c.clientWidth-on.offsetWidth)/2;
+ spin(mus,smooth);
 }
 const search=()=>{const q=$('q').value.trim().toLowerCase(),r=EX.filter(e=>[e.n,e.alt,...e.m.map(mn),...e.s.map(mn)].join(' ').toLowerCase().includes(q));$('alist').innerHTML=r.map(e=>row(e)).join('')||'<p class="empty">Dazu gibt es kein Gerät. Such nach einem Muskel wie „Rücken“ oder lösch die Eingabe.</p>'};
 $('q').oninput=search;
@@ -140,7 +162,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));bar(`<span>${n.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=7,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=8,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}

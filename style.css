@@ -21,8 +21,10 @@ section>:first-child{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}.hero
 figcaption{font-size:14px;color:var(--mute)}
 .base{fill:#14171b}.mus{fill:#93a5b0;cursor:pointer;transition:fill .15s}.mus.n{cursor:default;fill:#66757f}@media(hover:hover){.mus:hover:not(.n):not(.on){fill:#bccad3}}.mus.on{fill:var(--hit)}
 .ln{fill:none;stroke:#131a28;stroke-opacity:.42;stroke-width:1.1;stroke-linecap:round;pointer-events:none}.vol,.hr{pointer-events:none}.hr{fill:var(--hair)}
-.chips{display:flex;gap:10px;overflow-x:auto;padding:16px 18px 44px;margin:0 -18px -26px;scrollbar-width:none}
-.chips button{flex:none;min-height:46px;padding:0 17px;border-radius:14px;font-weight:500;font-size:15px}
+/* Auswahlrad: Größe und Neigung setzt flow() in app.js je nach Abstand zur Mitte */
+.chips{--w:132px;display:flex;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:24px calc(50% - var(--w)/2) 46px;margin:0 -18px -28px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;width:var(--w);height:60px;padding:4px 10px;border-radius:16px;font-weight:600;font-size:15px;line-height:1.2;scroll-snap-align:center;position:relative;will-change:transform}
 .chips .on,.top .on:last-child,.go,.ctl button{background:var(--grad);border:1px solid transparent;box-shadow:none}
 .sub{font-size:14px;color:#cfd6dc}
 /* Gerätekarten */
@@ -107,3 +109,8 @@ nav .on svg{background:var(--grad)}
 [data-look=light] .base{fill:#b9a8cb}[data-look=light] .mus{fill:#f3edf8}[data-look=light] .mus.n{fill:#dcd1e7}[data-look=light] .mus.on{fill:var(--hit)}[data-look=light] .ln{stroke:#8d76a5;stroke-opacity:.6}
 @media(hover:hover){[data-look=light] .mus:hover:not(.n):not(.on){fill:#e3cdf2}}
 [data-look=light] .fig canvas{background:radial-gradient(26% 3.2% at 50% 96.500%,rgba(96,52,120,.3),transparent)}
+/* Auswahlrad als glänzendes Glas: Lichtkante oben, Glanz in der oberen Hälfte, Schimmer unten */
+.chips button,.chips button.on{border:1px solid rgba(255,255,255,.26);background:radial-gradient(120% 95% at 50% -32%,rgba(255,255,255,.42),rgba(255,255,255,.1) 72%,transparent 73%),linear-gradient(rgba(150,205,230,.16),rgba(120,170,195,.07) 55%,rgba(150,215,245,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14),0 8px 18px rgba(6,10,14,.28);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.chips button.on{border-color:rgba(170,226,255,.6);background:radial-gradient(120% 95% at 50% -32%,rgba(255,255,255,.5),rgba(255,255,255,.12) 72%,transparent 73%),linear-gradient(rgba(16,131,194,.72),rgba(12,106,160,.62) 55%,rgba(40,165,228,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -8px 14px rgba(140,220,255,.2),0 10px 26px rgba(16,131,194,.42)}
+[data-look=light] .chips button{border-color:rgba(255,255,255,.95);background:radial-gradient(120% 95% at 50% -32%,rgba(255,255,255,.95),rgba(255,255,255,.4) 72%,transparent 73%),linear-gradient(rgba(214,160,232,.34),rgba(226,186,242,.24) 55%,rgba(233,160,226,.42));box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(150,80,175,.16),0 8px 18px rgba(128,72,160,.16);text-shadow:none}
+[data-look=light] .chips button.on{border-color:rgba(255,205,244,.9);background:radial-gradient(120% 95% at 50% -32%,rgba(255,255,255,.46),rgba(255,255,255,.1) 72%,transparent 73%),linear-gradient(rgba(180,36,143,.86),rgba(160,26,126,.82) 55%,rgba(206,52,166,.84));box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -8px 14px rgba(255,180,236,.22),0 10px 24px rgba(180,36,143,.34);text-shadow:0 1px 2px rgba(80,0,60,.4)}
