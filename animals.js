@@ -96,7 +96,7 @@ const hex0=hex('#1c2130'),hex1=hex('#39425a');
 
 // ---- Bewegungen (b = Taktschläge, 118 pro Minute)
 const up=x=>Math.max(0,sin(x)),snap=x=>Math.tanh(3*sin(x)),arm=(s,p,q=p,u=0)=>({[s+'a']:p[0]+(q[0]-p[0])*u,[s+'b']:p[1]+(q[1]-p[1])*u,[s+'t']:p[2]+(q[2]-p[2])*u,[s+'e']:p[3]+(q[3]-p[3])*u}),both=(p,q,u)=>({...arm('L',p,q,u),...arm('R',p,q,u)});
-const HIT=[-.12,.68,-.09,.94],OFF=[.13,.8,-.54,-.04],FLEX=[1.41,.11,-1.79,.9],WIDE=[.35,.19,-.43,-.5],HIGH=[1.87,.08,-1.78,.36],PRESS=[.73,.19,-1.45,1.16],HIP=[.17,-.03,.75,1.46],REACH=[1.17,-.13,-1.13,.47],LOW=[-.17,.2,.02,.53],CURL=[-.08,.24,-.72,1.68],SIDE=[.75,-.05,-.21,.04],FRONT=[.32,.98,0,.66];
+const JAB=[.12,1.25,-.1,-.5],HIT=[-.12,.68,-.09,.94],OFF=[.13,.8,-.54,-.04],FLEX=[1.41,.11,-1.79,.9],WIDE=[.35,.19,-.43,-.5],HIGH=[1.87,.08,-1.78,.36],PRESS=[.73,.19,-1.45,1.16],HIP=[.17,-.03,.75,1.46],REACH=[1.17,-.13,-1.13,.47],LOW=[-.17,.2,.02,.53],CURL=[-.08,.24,-.72,1.68],SIDE=[.75,-.05,-.21,.04],FRONT=[.32,.98,0,.66];
 const MOVES=[[
  // Lisa: Seitkick mit Hantel drücken
  b=>{const k=up(b*PI/2),s=Math.floor(b/2)%2?1:-1,h=.5-.5*cos(b*PI);return{px:-.03*s,py:.015*sin(b*TAU)-.01,pt:.07*s*k,cr:-.06*s*k,...(s<0?{Rfx:-.2*k,Rfy:.13*k,Rfz:.05*k,Rk:.5*k,Rp:-.3*k}:{Lfx:.2*k,Lfy:.13*k,Lfz:.05*k,Lk:.5*k,Lp:-.3*k}),...arm('L',PRESS,REACH,h),zoom:1.1,...arm("R",HIP),hr:.08*s,hy:.1*s}},
@@ -106,6 +106,14 @@ const MOVES=[[
  b=>{const l=up(b*PI),r=up(b*PI+PI);return{py:.012*cos(b*TAU),px:.025*(r-l),Lfy:.15*l,Lfz:.1*l,Lp:.3*l,Rfy:.15*r,Rfz:.1*r,Rp:.3*r,...arm('L',LOW,CURL,r),...arm('R',LOW,CURL,l),cy:.18*(l-r),hr:.07*(r-l)}},
  // Hüftschwung, Arme zur Seite und nach vorn
  b=>{const s=snap(b*PI/2),u=.5+.5*snap(b*PI/2+.6);return{px:.06*s,py:-.015-.012*cos(b*TAU),pt:-.12*s,cr:.14*s,hr:.1*s,cy:.15*s,...both(SIDE,FRONT,u),zoom:1}},
+ // Boxen
+ b=>{const s=.5+.5*snap(b*PI);return{...arm('L',CURL,FRONT,s),...arm('R',CURL,FRONT,1-s),cy:.25*(1-2*s),py:-.015-.012*cos(b*TAU),px:.03*sin(b*PI/2),hr:.06*sin(b*PI),zoom:.7}},
+ // Twist
+ b=>{const s=sin(b*PI);return{pr:.45*s,cy:-.6*s,hy:.2*s,py:-.03-.015*cos(b*PI),...both(LOW,CURL,.5+.3*s),Lk:.2*s,Rk:-.2*s,zoom:.4}},
+ // beide Arme hoch und wippen
+ b=>{const s=sin(b*PI/2);return{px:.05*s,pt:-.08*s,cr:.12*s,hr:.12*s,py:-.01-.015*cos(b*TAU),...arm('L',REACH,PRESS,.5+.5*sin(b*PI)),...arm('R',REACH,SIDE,.5-.5*sin(b*PI)),Lfy:.05*up(b*PI/2),Rfy:.05*up(b*PI/2+PI),zoom:1.1}},
+ // Kniebeugen mit Curl
+ b=>{const q=.5-.5*cos(b*PI/2);return{py:-.07*q,cb:.12*q,Lk:.35*q,Rk:.35*q,...both(CURL,FRONT,q),hr:.08*sin(b*PI/2),zoom:.6}},
 ],[
  // Gustav: brüllt mit ausgebreiteten Armen
  b=>{const q=sin(b*PI*5)*smooth(1,2,b)*smooth(8,6.5,b),i=smooth(0,1.5,b);return{py:-.05*i+.004*q,cb:.12-.3*i,hb:.15-.35*i+.03*q,hy:.07*q,cy:.03*q,...both(HIT,WIDE,i),zoom:1.5,Lw:.1*q,Rw:.1*q,Lk:.15,Rk:.15}},
@@ -115,7 +123,16 @@ const MOVES=[[
  b=>{const p=.5+.5*sin(b*PI),s=snap(b*PI/4);return{...both(FLEX,HIGH,.22*p),zoom:1.1,cr:.07*s,cy:.12*s,hy:.35*s,cb:-.08,py:-.03+.012*p,pt:-.03*s}},
  // stampft auf, dass der Boden bebt
  b=>{const l=up(b*PI),r=up(b*PI+PI),z=Math.exp(-6*(b%1))*sin(b*50)*.008;return{px:.05*(r-l),py:.01*(l+r)+z,Lfy:.13*l,Rfy:.13*r,Lk:.2*l,Rk:.2*r,pt:.07*(l-r),cr:.06*(r-l),...both(WIDE,OFF,.35+.35*sin(b*PI)),zoom:1.3,hb:.08,hy:.15*(l-r)}},
+ // boxt nach vorn
+ b=>{const s=.5+.5*snap(b*PI);return{...arm('L',HIT,JAB,s),...arm('R',HIT,JAB,1-s),cy:.3*(1-2*s),px:.03*sin(b*PI/2),py:-.03-.015*cos(b*TAU),hb:.05,zoom:.9}},
+ // springt und reißt die Fäuste hoch
+ b=>{const p=b/2%1,q=p<.5?sin(p*PI):0,j=p>=.5?sin((p-.5)*TAU)*.1:0,u=smooth(.4,.6,p)*smooth(1,.85,p);return{py:-.1*q+j,Lfy:j,Rfy:j,cb:.2*q-.1*u,hb:-.15*u,Lk:.2*q,Rk:.2*q,...both(OFF,HIGH,u),zoom:1.4}},
+ // schüttelt den Kopf wild und wiegt die Hüfte
+ b=>{const s=sin(b*PI);return{px:.05*s,pt:-.08*s,cr:.1*s,hb:.25*up(b*TAU)-.12,hr:.15*s,...both(WIDE,OFF,.5+.4*sin(b*PI)),py:-.04-.015*cos(b*TAU),zoom:1.3}},
+ // ein Arm Bizeps, der andere stößt in die Luft
+ b=>{const s=Math.floor(b/2)%2,u=.5-.5*cos(b*PI);return{...arm(s?'L':'R',FLEX,HIGH,u),...arm(s?'R':'L',OFF,WIDE,.5),cr:(s?-.1:.1)*u,hy:s?.35:-.35,py:-.03-.012*cos(b*TAU),px:(s?.04:-.04),zoom:1.4}},
 ]];
+MOVES[0].kit={arms:[[PRESS,REACH,LOW,CURL,SIDE,FRONT],[PRESS,REACH,LOW,CURL,SIDE,FRONT,HIP,HIP]],k:.6,zoom:1.1,fix:true};MOVES[1].kit={arms:[[HIT,OFF,FLEX,WIDE,HIGH],[HIT,OFF,FLEX,WIDE,HIGH]],k:.75,zoom:1.4};
 // ---- Grafik: eigener Shader für die Figuren, ein zweiter für Aura, Blitze und Funkeln
 const VS=`attribute vec3 p,n;attribute vec4 c,bi,bw;uniform vec4 B[57];uniform vec2 rot;uniform vec3 fit;varying vec3 N,V;varying vec4 K;
  vec3 r(vec3 v){return vec3(v.x*rot.x+v.z*rot.y,v.y,v.z*rot.x-v.x*rot.y);}
