@@ -27,4 +27,4 @@ Kein Build-Schritt nötig. Veröffentlicht über GitHub Pages aus dem Branch `ma
 
 ## Bewegung der Figur
 
-`dance.js`: Ohne Berührung macht die 3D-Figur ab 3 Sekunden kleine Zufallsbewegungen, tanzt ab 12 und dreht ab 18 Sekunden durch. Der Zufalls-Tänzer (`surprise`) spiegelt und mischt Tänze und erfindet eigene Schrittfolgen. Ab 24 Sekunden verwandelt sie sich mit goldener Aura: im dunklen Design in Gorilla Gustav, im hellen in Panda Lisa (`animals.js`, eigene Figuren). Antippen holt die normale Figur zurück. Zeiten stehen oben in der Datei. Bei reduzierter Bewegung im Betriebssystem bleibt sie still.
+`dance.js`: Ohne Berührung macht die 3D-Figur ab 6 Sekunden kleine Zufallsbewegungen, tanzt ab 12 und dreht ab 18 Sekunden durch. Der Zufalls-Tänzer (`surprise`) spiegelt und mischt Tänze und erfindet eigene Schrittfolgen. Ab 24 Sekunden verwandelt sie sich mit goldener Aura: im dunklen Design in Gorilla Gustav, im hellen in Panda Lisa (`animals.js`, eigene Figuren). Antippen holt die normale Figur zurück. Zeiten stehen oben in der Datei. Bei reduzierter Bewegung im Betriebssystem bleibt sie still.
