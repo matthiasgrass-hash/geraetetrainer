@@ -113,8 +113,19 @@ function logs(){
  $('plan').innerHTML=fav.map(r=>{const n=S.filter(s=>s.ex==r.ex&&day(s.at)==now).reduce((a,s)=>a+(+s.x||1),0);return row(by[r.ex],n?`Heute ${n} ${n==1?'Satz':'Sätze'}`:'Heute noch offen')}).join('')||'<p class="empty">Öffne eine Übung und tippe auf „Zum Plan hinzufügen“. Dann findest du es hier im Studio sofort wieder.</p>';
  const D=[...new Set(S.map(r=>day(r.at)))].slice(0,30);
  $('hist').innerHTML=D.map(x=>{const m=S.filter(r=>day(r.at)==x);const n=m.reduce((s,r)=>s+(+r.x||1),0),kg=m.reduce((s,r)=>s+r.kg*r.reps,0);return`<h3 style="margin:20px 0 2px">${x==now?'Heute':x}</h3><p class="sub">${de(n)} ${n==1?'Satz':'Sätze'}${kg?`, ${de(Math.round(kg))} kg bewegt`:''}</p>`+m.map(r=>setRow(r,1)).join('')}).join('')||'<p class="empty">Noch keine Sätze. Trag bei einer Übung einen Satz ein oder mach ein Workout.</p>';
- cal();
+ cal();weekCard();
 }
+// Wochenübersicht: Trainingstage gegen Ziel (geplante Tage, sonst 3) und Sätze je Tag
+function weekCard(){
+ const t=noon(ymd(new Date())),i0=(t.getDay()+6)%7,D=Array.from({length:7},(_,i)=>{const d=new Date(t);d.setDate(d.getDate()-i0+i);return ymd(d)}),now=D[i0];
+ const n=D.map(s=>rows.filter(r=>!r.fav&&r.ex&&r.at&&ymd(new Date(r.at))==s).reduce((a,r)=>a+(+r.x||1),0)),done=D.filter((s,i)=>n[i]||planned(s).some(p=>p.ok.includes(s))).length,P=D.filter(s=>planned(s).length).length,goal=P||3,pc=Math.min(100,Math.round(done/goal*100)),sum=n.reduce((a,b)=>a+b,0);
+ // Fläche: weiche Kurve durch die sieben Tage, kommende Tage grau
+ const X=i=>25+i*50,top=Math.max(6,...n),Y=v=>128-v/top*74,pt=n.map((v,i)=>[X(i),Y(v)]),path=L=>L.map(([x,y],i)=>{if(!i)return`M${x} ${y}`;const[a,b]=L[i-1],m=(a+x)/2;return`C${m} ${b} ${m} ${y} ${x} ${y}`}).join(''),
+  A=[[0,Y(n[0]*.5)],...pt.slice(0,i0+1)],[x,y]=pt[i0],tx=Math.max(48,Math.min(302,x)),lab=`${n[i0]} ${n[i0]==1?'Satz':'Sätze'}`;
+ $('wk').innerHTML=`<div><h2>Diese Woche</h2><p class="num"><b>${pc}%</b>${done>goal?`${done} Trainingstage, Ziel übertroffen`:`${done} von ${goal} Trainingstagen`}</p><div class="wgoal"><i style="width:${pc}%"></i></div><p class="wends"><span>0</span><span>${P?'geplant':'Ziel'}: ${goal} Tage</span></p></div>
+<div class="area"><h2>Sätze pro Tag</h2><p class="num"><b>${de(sum)}</b>${sum==1?'Satz':'Sätze'} seit Montag</p><svg viewBox="0 0 350 172" role="img" aria-label="${D.map((s,i)=>noon(s).toLocaleDateString('de-DE',{weekday:'long'})+' '+n[i]).join(', ')}"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f9dff" stop-opacity=".85"/><stop offset="1" stop-color="#1c62c8" stop-opacity=".18"/></linearGradient><linearGradient id="wl"><stop stop-color="#2f9dff"/><stop offset="1" stop-color="#d9f4ff"/></linearGradient></defs>
+<rect x="${x}" y="128" width="${350-x}" height="44" fill="#fff" opacity=".07"/><path d="${path(A)}V172H0Z" fill="url(#wg)"/><path d="${path(A)}" fill="none" stroke="url(#wl)" stroke-width="2.5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="11" fill="#fff" opacity=".22"/><circle cx="${x}" cy="${y}" r="5" fill="#fff"/>
+<rect x="${tx-42}" y="${y-48}" width="84" height="32" rx="14" fill="#fff"/><path d="M${x-6} ${y-17}h12l-6 7z" fill="#fff"/><text x="${tx}" y="${y-27}" style="fill:#14212c;font-size:15px">${lab}</text>${['Mo','Di','Mi','Do','Fr','Sa','So'].map((d,i)=>`<text x="${X(i)}" y="160">${d}</text>`).join('')}</svg></div>`}
 document.addEventListener('click',e=>{const d=e.target.dataset?.del;if(d)remove(d)});
 $('fav').onclick=async()=>{const id='fav-'+cur.id;try{rows.some(r=>r.id==id)?await del(id):await put({id,ex:cur.id,fav:true,at:Date.now()})}catch{fail()}};
 $('save').onclick=async()=>{const kg=cur.home?0:num('kg'),reps=Math.round(num('reps')),max=cur.hold?600:200;

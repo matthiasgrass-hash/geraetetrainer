@@ -169,3 +169,4 @@ nav .on svg{background:var(--grad)}
 .cit{padding:6px 0}
 .seg.four{grid-template-columns:repeat(4,1fr);margin-bottom:18px}.seg.four button{padding:6px 2px;font-size:14px}#v-food>.in>.seg{margin-top:14px}.go:disabled{opacity:.6}
 @media(max-width:400px){#v-body h1{font-size:26px}#look span{width:56px;height:60px}#look img{width:56px;height:56px}}
+.vegkey{display:inline-block;width:22px;height:10px;border-radius:5px;background:#3f9d5a;margin:0 6px 0 4px}

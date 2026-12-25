@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <script>/* Aussehen vor dem ersten Zeichnen setzen, damit nichts aufblitzt */
 try{if(localStorage.getItem('gt-look')=='light'){document.documentElement.dataset.look='light';document.querySelector('meta[name=theme-color]').content='#eecbf6'}}catch{}</script>
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mann.css"></head><body>
 <main>
 <section id="v-body"><div class="hero"><div class="in"><div class="head"><h1>Was trainierst du heute?</h1><button id="look"><span class="man"><img src="icons/mann.webp" alt="" width="60" height="60"></span><span class="woman"><img src="icons/frau.webp" alt="" width="60" height="60"></span></button></div>
 <a id="heute" href="#training" hidden></a>
@@ -34,7 +34,7 @@ try{if(localStorage.getItem('gt-look')=='light'){document.documentElement.datase
 <div><h2 id="zn"></h2><ul id="ztips"></ul></div>
 <div><h2>Der gesunde Teller</h2><div class="plate"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" class="rim"/><path d="M58 14a46 46 0 0 0 0 92z" fill="#3f9d5a"/><path d="M62 14a46 46 0 0 1 44 44H62z" fill="#e3a63a"/><path d="M62 62h44a46 46 0 0 1-44 44z" fill="#d9614f"/></svg><ul><li style="--c:#3f9d5a"><b>Hälfte</b> Gemüse, Salat, etwas Obst</li><li style="--c:#e3a63a"><b>Viertel</b> Vollkorn, Reis, Nudeln oder Kartoffeln</li><li style="--c:#d9614f"><b>Viertel</b> Eiweiß: Hülsenfrüchte, Tofu, Fisch, Milchprodukte, Ei oder mageres Fleisch</li></ul></div><p class="note">Dazu Wasser und etwas gutes Öl, zum Beispiel Raps- oder Olivenöl.</p></div>
 <div><h2>Rund ums Training</h2><dl class="steps" id="zeit"></dl></div>
-<div><h2>Gute Eiweißquellen</h2><div class="prot" id="prot"></div><p class="note">Gerundete Durchschnittswerte pro Portion. Grün: pflanzlich.</p></div>
+<div><h2>Gute Eiweißquellen</h2><div class="prot" id="prot"></div><p class="note">Gerundete Durchschnittswerte pro Portion. <i class="vegkey"></i>pflanzlich.</p></div>
 <div><h2>Mahlzeiten zum Nachmachen</h2><dl class="steps" id="essen"></dl></div>
 <div><h2>Häufige Irrtümer</h2><dl class="steps" id="irr"></dl></div>
 <p class="sub">Die Tipps gelten für gesunde Erwachsene und ersetzen keine Beratung. Bei Diabetes, Nierenerkrankungen, einer Essstörung, in Schwangerschaft und Stillzeit oder unter 18 Jahren sprich vorher mit deiner Ärztin oder deinem Arzt. Richtwerte nach der Deutschen Gesellschaft für Ernährung (DGE) und aktueller Sportforschung.</p>
@@ -54,7 +54,7 @@ try{if(localStorage.getItem('gt-look')=='light'){document.documentElement.datase
 <div id="wrun" hidden><p class="sub" id="wpos"></p><h1 id="wname"></h1><svg id="wstage" viewBox="0 -14 360 306" role="img" aria-label="Animierte Ausführung"></svg><div class="wbar"><i id="wprog"></i></div><p id="wphase" role="status"></p><p id="wtime" role="timer"></p><p class="sub" id="wtip"></p><div class="fields"><button class="go" id="wpause"></button><button class="go alt" id="wskip">Überspringen</button></div><button class="wend" id="wend">Workout beenden</button></div>
 <div id="wdone" hidden><h1>Geschafft!</h1><p id="wsum" style="margin:10px 0 6px"></p><p class="sub">Trink etwas und dehn dich kurz. Dein Workout steht im Tagebuch unter Training.</p><button class="go" id="wok" style="margin-top:20px">Fertig</button></div>
 </div></section>
-<section id="v-log" hidden><div class="in"><h1>Mein Training</h1><p class="sub" id="store" style="margin-top:8px"></p><div class="cols one cal"><div><div class="chead"><h2 id="cm"></h2><button id="cp" aria-label="Vorheriger Monat"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="cn" aria-label="Nächster Monat"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<section id="v-log" hidden><div class="in"><h1>Mein Training</h1><p class="sub" id="store" style="margin-top:8px"></p><div class="wk" id="wk"></div><div class="cols one cal"><div><div class="chead"><h2 id="cm"></h2><button id="cp" aria-label="Vorheriger Monat"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="cn" aria-label="Nächster Monat"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="cgrid cw" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div><div class="cgrid" id="cg"></div><p class="ckey"><span class="pl">geplant</span><span class="ok">erledigt</span></p>
 <h3 id="cd"></h3><div id="cl"></div><button class="go" id="cadd" aria-controls="cf">Training planen</button>
 <form id="cf" hidden><label for="ck">Was möchtest du machen?</label><select class="search" id="ck"></select><label for="ct" style="margin-top:10px">Uhrzeit, wenn du magst</label><input class="search" id="ct" type="time"><label class="chk"><input type="checkbox" id="cr"><span>Jede Woche wiederholen</span></label><div class="fields"><button class="go" type="submit">Eintragen</button><button class="go alt" type="button" id="cx">Abbrechen</button></div></form></div></div>

@@ -5,10 +5,10 @@ const CACHE = 'geraetetrainer-v26';
 // Rezeptbilder ändern sich kaum und bleiben über Updates hinweg gespeichert. Bei neuen Bildern die Nummer erhöhen.
 const PICS = 'geraetetrainer-bilder-1';
 const FOTOS = Array.from({ length: 16 }, (_, i) => `rezepte/${i + 1}.webp`);
-const SHELL = ['./', 'index.html', 'style.css', 'data.js', 'food.js', 'skin.js', 'recipes.js', 'scene.js', 'home.js', 'dance.js', 'animals.js', 'figure3d.js', 'body3d.bin', 'gustav3d.bin',
+const SHELL = ['./', 'index.html', 'style.css', 'mann.css', 'data.js', 'food.js', 'skin.js', 'recipes.js', 'scene.js', 'home.js', 'dance.js', 'animals.js', 'figure3d.js', 'body3d.bin', 'gustav3d.bin',
   'app.js', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/figur-192.png', 'icons/figur-512.png', 'icons/favicon.png', 'icons/mann.webp', 'icons/frau.webp',
-  'fonts/inter-latin-wght-normal.woff2'];
+  'fonts/inter-latin-wght-normal.woff2', 'fonts/outfit-latin-wght-normal.woff2'];
 
 // Fehlt ein Bild, scheitert daran nicht das Update; es wird beim Ansehen nachgeladen
 const fotos = () => caches.open(PICS).then(c => Promise.all(FOTOS.map(async u => { if (!await c.match(u)) await c.add(u).catch(() => {}); })));
