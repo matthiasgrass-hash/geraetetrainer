@@ -244,14 +244,14 @@ function paint(e,p,w,h,dy=0){
 function draw(c,e,p,dy){if(!ok||gl.isContextLost())return false;const d=min(2,window.devicePixelRatio||1),w=Math.round((c.clientWidth||104)*d),h=Math.round((c.clientHeight||92)*d);if(!w||!h)return false;if(c.width!=w||c.height!=h){c.width=w;c.height=h}const r=paint(e,p,w,h,dy);const x=c.getContext('2d');x.clearRect(0,0,w,h);x.drawImage(cv,0,0,w,h,0,0,w,h);c.miss=r.miss;return true}
 // Vorschaubilder: erst zeichnen, wenn sie in die Nähe des Bildschirms kommen, und nie zu viele auf einmal
 let state=0,wait=[],run=0;const EXS={};
-const work=()=>{run=0;const t=performance.now();while(wait.length&&performance.now()-t<9){const c=wait.shift();if(c.isConnected&&!c.done&&c.clientWidth)c.done=draw(c,EXS[c.dataset.ex],+c.dataset.p,0)}if(wait.length)run=requestAnimationFrame(work)};
+const work=()=>{run=0;const t=performance.now();while(wait.length&&performance.now()-t<9){const c=wait.shift();if(c.isConnected&&!c.done&&c.clientWidth)c.done=draw(c,EXS[c.dataset.ex],+c.dataset.at,0)}if(wait.length)run=requestAnimationFrame(work)};
 const eyeO=window.IntersectionObserver&&new IntersectionObserver(L=>{for(const x of L)if(x.isIntersecting){eyeO.unobserve(x.target);wait.push(x.target)}if(wait.length&&!run)run=requestAnimationFrame(work)},{rootMargin:'350px'});
 const scan=()=>{if(state==1)for(const c of document.querySelectorAll('canvas.pic:not([data-on])')){c.dataset.on=1;eyeO.observe(c)}};
 const redo=()=>{for(const c of document.querySelectorAll('canvas.pic')){c.done=false;delete c.dataset.on}scan()};
 // fertig: 1 = 3D, -1 = Zeichnung
-const start=()=>load().then(()=>{state=1;new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()}).catch(()=>{state=-1;ok=false;for(const c of document.querySelectorAll('canvas.pic')){const t=document.createElement('template');t.innerHTML=flat(EXS[c.dataset.ex],+c.dataset.p);c.replaceWith(t.content)}}).then(()=>dispatchEvent(new Event('ex3d')));
+const start=()=>load().then(()=>{state=1;new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()}).catch(()=>{state=-1;ok=false;for(const c of document.querySelectorAll('canvas.pic')){const t=document.createElement('template');t.innerHTML=flat(EXS[c.dataset.ex],+c.dataset.at);c.replaceWith(t.content)}}).then(()=>dispatchEvent(new Event('ex3d')));
 const flat=(e,p)=>`<svg viewBox="0 -14 ${p==1?360:340} 306" aria-hidden="true">${scene(e,p)}</svg>`;
-const pic=(e,p)=>{EXS[e.id]=e;return state<0?flat(e,p):`<canvas class="pic" data-ex="${e.id}" data-p="${p}" aria-hidden="true"></canvas>`};
+const pic=(e,p)=>{EXS[e.id]=e;return state<0?flat(e,p):`<canvas class="pic" data-ex="${e.id}" data-at="${p}" aria-hidden="true"></canvas>`};
 // Bühne: Leinwand neben der Zeichnung, mit dem Finger drehbar
 function stage(svg,cv2){let turn=0,id=null,e0=null,p0=0;const show=(e,p)=>{if(e!=e0)turn=0;e0=e;p0=p;const f=state<0;svg.toggleAttribute('hidden',!f);cv2.hidden=f;if(f)svg.innerHTML=scene(e,p);else if(state)draw(cv2,e,p,turn)};
  let x0;cv2.addEventListener('pointerdown',e=>{id=e.pointerId;x0=e.clientX;try{cv2.setPointerCapture(id)}catch{}});cv2.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;turn-=(e.clientX-x0)*.011;x0=e.clientX;draw(cv2,e0,p0,turn)});for(const n of['pointerup','pointercancel'])cv2.addEventListener(n,()=>id=null);
