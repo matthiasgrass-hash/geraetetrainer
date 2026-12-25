@@ -10,14 +10,16 @@
 --soft:rgba(255,255,255,.1);--in:inset 0 1px 0 rgba(255,255,255,.14);--golift:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(18,92,192,.35);--off:rgba(255,255,255,.2);
 --tick:rgba(255,255,255,.45);--mark:#6fd6ff;--markglow:rgba(80,190,255,.75);--lens:linear-gradient(160deg,rgba(255,255,255,.3),rgba(120,190,240,.12) 45%,rgba(60,150,240,.42));--lensedge:rgba(255,255,255,.38);--lensglow:inset 0 0 14px rgba(255,255,255,.2),0 0 26px rgba(47,150,255,.35);
 --navbg:rgba(40,56,70,.93);--barbg:rgba(48,64,78,.97);--veg:linear-gradient(90deg,#c4d8ff,#8aa4f0);--ok:#5fd0ff;--okbg:#1c78d4;--c1:#2f9dff;--c2:#1c62c8;--c3:#d9f4ff;--rest:rgba(255,255,255,.07);--tipbg:#fff;--tipink:#14212c}
-/* Frau: Grundfarben stehen in style.css und bleiben, hier nur Glas und Leuchten daraus */
-:root[data-look=light]{--line:rgba(120,60,145,.16);--grad:linear-gradient(160deg,#c02c99,#a51f82);--glow:linear-gradient(90deg,#efa6e6,#cf3fa9 60%,#a3147f);--hatch:repeating-linear-gradient(105deg,rgba(163,20,127,.28) 0 2px,rgba(163,20,127,.05) 2px 7px);
---glass:radial-gradient(90% 70% at 18% 0,rgba(255,255,255,.7),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.66),rgba(255,255,255,.44) 55%,rgba(246,226,252,.62));--edge:rgba(255,255,255,.8);
---page:radial-gradient(48% 24% at 86% 40%,rgba(226,166,240,.72),transparent),radial-gradient(42% 22% at 2% 62%,rgba(206,178,248,.66),transparent),radial-gradient(56% 20% at 62% 88%,rgba(233,172,232,.62),transparent),radial-gradient(86% 34% at 32% 5%,#e0a4ee,rgba(228,200,252,.75) 55%,transparent),linear-gradient(#f0dcf9,#fbf7fd 48%,#f3e2fa);
---lift:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.5),0 14px 30px rgba(128,72,160,.15);--scene:radial-gradient(80% 75% at 62% 20%,#e3a8ee,rgba(231,205,250,.8) 58%,transparent),#f8effc;
---soft:rgba(255,255,255,.62);--in:inset 0 1px 0 #fff,0 0 0 1px rgba(150,80,175,.12);--golift:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px rgba(165,31,130,.28);--off:rgba(93,77,107,.45);
---tick:rgba(93,50,115,.5);--mark:#c02c99;--markglow:rgba(205,60,170,.5);--lens:linear-gradient(160deg,rgba(255,255,255,.95),rgba(246,220,250,.72) 45%,rgba(222,140,222,.62));--lensedge:#fff;--lensglow:inset 0 0 14px rgba(255,255,255,.8),0 0 0 1px rgba(150,80,175,.2),0 8px 26px rgba(180,36,143,.28);
---navbg:rgba(255,250,255,.95);--barbg:rgba(255,255,255,.98);--veg:linear-gradient(90deg,#d6c4f6,#9b78d2);--ok:#b4248f;--okbg:#b4248f;--c1:#d042ab;--c2:#a35cd0;--c3:#8a1f9c;--rest:rgba(120,60,145,.08);--tipbg:#43265c;--tipink:#fff}
+/* Frau: viel Weiß, zurückhaltender Flieder; Beere nur für Auswahl und Muskel */
+:root[data-look=light]{--bg:#faf7fb;--mute:#64586c;--line:rgba(90,60,105,.13);--link:#8c2a72;
+--fig:#f7f4f8;--figwear:#cdc0d6;--hit:#c23a90;--leg:#6b5a80;--leg2:#4d3f60;--steel:#b3a3c0;--pad:#544563;--deep:#c5b4d0;--cable:#776688;
+--grad:linear-gradient(160deg,#a43d86,#852866);--glow:linear-gradient(90deg,#e6cfe4,#bd6ba8 60%,#93336f);--hatch:repeating-linear-gradient(105deg,rgba(110,60,110,.2) 0 1px,transparent 1px 7px);
+--glass:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.66) 60%,rgba(255,255,255,.76));--edge:rgba(255,255,255,.9);
+--page:radial-gradient(50% 24% at 88% 40%,rgba(225,205,232,.55),transparent),radial-gradient(44% 22% at 0 64%,rgba(216,206,234,.5),transparent),radial-gradient(56% 20% at 62% 90%,rgba(232,212,230,.5),transparent),radial-gradient(90% 32% at 34% 3%,#e3d0ea,rgba(236,225,241,.7) 55%,transparent),linear-gradient(#f3ebf6,#fbf9fc 48%,#f5eff7);
+--lift:inset 0 1px 0 #fff,0 0 0 1px rgba(110,75,125,.05),0 14px 32px rgba(84,56,98,.09);--scene:radial-gradient(80% 75% at 62% 20%,#e2d0e9,rgba(236,226,241,.75) 58%,transparent),#f7f2f9;
+--soft:rgba(255,255,255,.72);--in:inset 0 1px 0 #fff,0 0 0 1px rgba(100,65,115,.09);--golift:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px rgba(110,40,90,.2);--off:rgba(100,88,108,.42);
+--tick:rgba(90,65,105,.4);--mark:#9b3a7d;--markglow:rgba(155,58,125,.25);--lens:linear-gradient(160deg,#fff,rgba(246,238,248,.85) 50%,rgba(226,203,226,.8));--lensedge:#fff;--lensglow:0 0 0 1px rgba(100,65,115,.13),0 8px 22px rgba(100,50,95,.15);
+--navbg:rgba(255,254,255,.95);--barbg:rgba(255,255,255,.98);--veg:linear-gradient(90deg,#ddd5e8,#a596bd);--ok:#93336f;--okbg:#93336f;--c1:#b2609d;--c2:#c9b3dc;--c3:#7d2a63;--rest:rgba(90,60,105,.05);--tipbg:#4a3a57;--tipink:#fff}
 :root:root:root{
 & body{font-family:Outfit,Inter,system-ui,sans-serif;font-size:17px}
 & body::before{inset:-10%;background:var(--page)}

@@ -303,7 +303,7 @@ route();
 const root=document.documentElement;
 function look(v){
  if(v=='light')root.dataset.look='light';else delete root.dataset.look;
- document.querySelector('meta[name=theme-color]').content=v=='light'?'#eecbf6':'#234552';
+ document.querySelector('meta[name=theme-color]').content=v=='light'?'#eadff0':'#234552';
  $('look').setAttribute('aria-label',v=='light'?'Frau ausgewählt. Zu Mann wechseln':'Mann ausgewählt. Zu Frau wechseln');
  document.querySelectorAll('[data-look-set]').forEach(b=>{const on=b.dataset.lookSet==v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 }
