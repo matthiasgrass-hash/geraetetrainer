@@ -1,37 +1,41 @@
-// Bewegung der 3D-Figur: nach 6 Sekunden ohne Berührung zufällige kleine Bewegungen, ab 18 Sekunden Tanzen, ab 24 Sekunden völlig verrückt, ab 30 Sekunden die Verwandlung (animals.js).
+// Bewegung der 3D-Figur: nach 6 Sekunden ohne Berührung zufällig gemischte Dehnübungen, ab 18 Sekunden Tanzen, ab 24 Sekunden völlig verrückt, ab 30 Sekunden die Verwandlung (animals.js).
 // Eine Haltung ist eine Liste von Abweichungen vom ruhigen Stand (Winkel im Bogenmaß, Längen: Figur = 2 hoch).
 const MOVE=(()=>{
 const FIDGET=6,DANCE=18,CRAZY=24,STAR=30,SWAP=1.6,BPM=118,FAST=158;
 const POSE=['px','py','pz','pr','pt','pb','cy','cr','cb','hy','hr','hb','La','Lb','Lt','Le','Lw','Ra','Rb','Rt','Re','Rw','Lfx','Lfy','Lfz','Lk','Lp','Rfx','Rfy','Rfz','Rk','Rp','spin','zoom'];
 // p Becken, c Oberkörper, h Kopf (y drehen, r seitlich, b vor), L/R Arme (a heben, b nach vorn, t drehen, e beugen, w Hand), Füße (f Ort, k Knie nach außen, p Spitze)
 const sin=Math.sin,cos=Math.cos,PI=Math.PI,up=x=>Math.max(0,sin(x)),snap=x=>Math.tanh(3*sin(x))/Math.tanh(3);
+// Dehnübungen: langsam hineingehen, halten und leicht nachgeben. w = ruhiges Atmen, links und rechts wechseln über mirror()
+const w=t=>.5-.5*cos(t*2.1);
 const FID=[
- // umschauen
- t=>({hy:.75*sin(t*2.3),cy:.2*sin(t*2.3-.3),hb:-.06}),
- // winken
- t=>({Ra:.95,Rt:-1.55,Re:1.65+.35*sin(t*11),Rw:.2*sin(t*11),hr:-.14,cr:.06,px:.02}),
- // Bizeps zeigen
- t=>({La:1.15,Ra:1.15,Lt:-1.5,Rt:-1.5,Le:1.25+.25*sin(t*5),Re:1.25+.25*sin(t*5),cb:-.08,hy:.5*snap(t*2.2)}),
- // Hüfte kreisen
- t=>({px:.05*sin(t*4.5),pz:.035*cos(t*4.5),py:-.02,pt:.1*sin(t*4.5),cr:-.1*sin(t*4.5),La:.35,Ra:.35,Lt:.9,Rt:.9,Le:.9,Re:.9}),
- // strecken
- t=>({La:2.15,Ra:2.15,Lt:-.9,Rt:-.9,Le:.1,Re:.1,cb:-.14,hb:-.2,cr:.12*sin(t*2.4),zoom:1}),
- // mit dem Fuß wippen, Arme in den Hüften
- t=>({La:.42,Ra:.42,Lt:1,Rt:1,Le:1,Re:1,px:-.03,Lfz:.05,Lfx:.03,Lp:-.45*up(t*9),hr:.1,hy:.25}),
- // auf die Uhr schauen
- t=>({La:.1,Lb:.75,Lt:.75,Le:1.55,hy:.35,hb:.3,Rfz:.04,Rp:-.4*up(t*10),px:.02}),
- // Schattenboxen
- t=>{const s=snap(t*7);return{Lb:.75+.35*s,Rb:.75-.35*s,Le:.85-.85*s,Re:.85+.85*s,La:.05,Ra:.05,Lt:.2,Rt:.2,cy:-.35*s,py:-.04,Lk:.15,Rk:.15,Lfz:.06,Rfz:-.06}},
- // auf der Stelle marschieren
- t=>{const l=up(t*7),r=up(t*7+PI);return{Lfy:.16*l,Lfz:.08*l,Lp:.3*l,Rfy:.16*r,Rfz:.08*r,Rp:.3*r,Lb:.5*(r-l),Rb:.5*(l-r),Le:1.1,Re:1.1,px:.025*(r-l)}},
- // Seite dehnen
- t=>({Ra:2.2,Rt:-.9,Re:.5,La:.4,Lt:1,Le:1,cr:.3+.08*sin(t*5),pt:.08,hr:.15,px:-.04,zoom:1}),
- // Kniebeuge
- t=>{const q=.5-.5*cos(t*4.6);return{py:-.26*q,pz:-.08*q,cb:.25*q,hb:-.15*q,Lb:1.2*q,Rb:1.2*q,Le:.5-.4*q,Re:.5-.4*q,Lk:.35*q,Rk:.35*q}},
- // Verbeugung
- t=>{const q=sin(Math.min(PI,t*1.4));return{pb:.35*q,cb:.55*q,hb:.25*q,pz:-.05*q,La:.1,Lb:.5*q,Lt:.7,Le:1.4*q+.5,Ra:.5*q,Rb:-.4*q}},
- // Arme ausschütteln
- t=>({La:.35+.12*sin(t*19),Ra:.35+.12*sin(t*19+2),Le:.5+.3*sin(t*17),Re:.5+.3*sin(t*17+1),Lw:.5*sin(t*21),Rw:.5*sin(t*21+1),hr:.15*sin(t*3),py:.008*sin(t*19)}),
+ // Seite: ein Arm über den Kopf, die andere Hand an der Hüfte
+ t=>({Ra:2.2,Rt:-.9,Re:.6,La:.42,Lt:1,Le:1,cr:.3+.07*w(t),pt:.07,hr:.12,px:-.04,zoom:1}),
+ // ganzen Körper lang machen, auf die Zehen
+ t=>({La:2.25,Ra:2.25,Lt:-.9,Rt:-.9,Le:.5,Re:.5,cb:-.1,hb:-.18,py:.045*w(t),Lp:.32*w(t),Rp:.32*w(t),Lfy:.03*w(t),Rfy:.03*w(t),zoom:1}),
+ // Schulter: Arm quer vor die Brust ziehen
+ t=>({Ra:-.5-.06*w(t),Rb:1.35,Re:.55,La:.05,Lb:1.05,Lt:.35,Le:1.95,cy:.16,hy:-.3}),
+ // Trizeps: Hand hinter den Kopf, die andere zieht am Ellbogen
+ t=>({Ra:2.35,Rt:-1.2,Re:2.5,La:2.1,Lt:-1.35,Le:1.75+.1*w(t),cr:.1+.04*w(t),hb:.12,zoom:.7}),
+ // Nacken: Kopf zur Seite neigen, Gegenarm lang
+ t=>({hr:.38+.08*w(t),hy:.08,Ra:.16,cr:-.03,La:.05}),
+ // Oberschenkel vorn: Ferse zum Po, anderer Arm hält die Balance
+ t=>({Rfy:.6,Rfz:-.34,Rp:1.5,Rb:-.62,Ra:.05,Re:.75,La:1.25,Lt:0,Le:.5,px:.055,cb:-.05,pb:.04+.03*w(t)}),
+ // Wade: großer Schritt nach hinten, Ferse am Boden
+ t=>({Rfz:-.42,Lfz:.16,pz:-.02+.03*w(t),py:-.09,pb:.16,Lb:.5,Rb:.42,Le:.75,Re:.75,La:-.02,Ra:-.1,Lt:.2,Rt:.2}),
+ // Rückseite: locker nach vorn beugen, Arme hängen
+ t=>({pb:.75+.1*w(t),cb:.75,hb:.3,pz:-.13,Lb:1.45,Rb:1.45,Le:.5,Re:.5,La:-.05,Ra:-.05,Lk:.05,Rk:.05}),
+ // Innenseite: tiefer Schritt zur Seite
+ t=>({Lfx:.2,Rfx:-.24,px:.13+.02*w(t),py:-.17-.03*w(t),pz:-.06,pb:.22,cb:.08,Lk:.35,Lb:.42,Le:.7,La:.1,Rb:.42,Re:.75,Ra:-.12,hy:.15}),
+ // Rumpf langsam drehen, Hände vor der Brust
+ t=>({cy:.62+.12*w(t),hy:.35,La:.85,Ra:.85,Lb:.35,Rb:.35,Lt:-.1,Rt:-.1,Le:2.2,Re:2.2}),
+ // Brust öffnen: Arme weit nach hinten
+ t=>({La:1.02,Ra:1.02,Lb:-.55-.12*w(t),Rb:-.55-.12*w(t),Le:.5,Re:.5,cb:-.2,hb:-.16,zoom:.4}),
+ // Oberschenkel hinten: Ferse vorn aufsetzen, Oberkörper vorbeugen
+ t=>({Lfz:.3,Lp:-.55,pz:-.12,py:-.07,pb:.5+.08*w(t),cb:.25,hb:-.1,Lb:.95,Rb:.95,Le:.65,Re:.65,La:0,Ra:0,Rk:.12}),
+ // Po: Knie zur Brust ziehen
+ t=>({Lfy:.52+.03*w(t),Lfz:.2,Lp:.25,px:-.05,Lb:.62,Rb:.62,La:-.08,Ra:-.2,Le:.95,Re:.95,Lt:.2,Rt:.3,cb:.14,hb:.1}),
+ // Hüfte weit kreisen
+ t=>({px:.055*sin(t*2.6),pz:.04*cos(t*2.6),py:-.02,pt:.1*sin(t*2.6),cr:-.1*sin(t*2.6),La:.42,Ra:.42,Lt:1,Rt:1,Le:1.1,Re:1.1}),
 ];
 // b = Taktschläge
 const DAN=[
@@ -144,6 +148,7 @@ function mover(){
  const cur={};for(const k of POSE)cur[k]=0;let mad=0,since=performance.now(),last=since,f=null,star=null,at=0,bag=[],prev=null,dir=1;
  const pick=n=>Math.floor(Math.random()*n)%n;
  const next=L=>{if(!bag.length||!L.includes(bag[0])){bag=[...L];for(let i=bag.length;i>1;){const j=pick(i--);[bag[i],bag[j]]=[bag[j],bag[i]]}if(bag[0]==prev)bag.push(bag.shift())}return prev=bag.shift()};
+ let todo=[],recent=[];const stretch=()=>{if(!todo.length)todo=[...FID];const L=todo.filter(x=>!recent.includes(x)),e=any(L.length?L:todo);todo=todo.filter(x=>x!=e);recent=[...recent,e].slice(-4);return e};
  return{cur,get mad(){return mad},get star(){return star},
   // Berühren beendet auch die Verwandlung sofort
   touch(){since=performance.now();f=null;if(star){star=null;mad=0;for(const n of POSE)cur[n]=0}},get since(){return since},
@@ -153,9 +158,10 @@ function mover(){
     // Auftritt immer mit der ersten Bewegung, danach Überraschungen
     if(!f){at=0;f={d:ready[0],len:8}}else if(b-at>=f.len){at+=f.len;f=surprise(ready,next,ready.kit)}g=f.d(b-at);g.whirl=dir*(a-.6*sin(a))/(2*PI)}
    else if(s>=DANCE){const m=s>=CRAZY,b=m?(s-CRAZY)*FAST/60:(s-DANCE)*BPM/60;if(!f?.d||f.m!=m||b-at>=f.len){at=f?.d&&f.m==m?at+f.len:0;if(b-at>8)at=Math.floor(b);f={...surprise(m?MAD:DAN,next),m}}g=f.d(b-at)}
-   else if(s>=FIDGET&&s<DANCE-.35){if(!f||s-FIDGET-f.t>f.len){// dazwischen manchmal kurz stillstehen, damit es nicht wie ein Programm wirkt
-    const rest=f&&!f.rest&&rnd()<.3,e=rest?()=>({}):next(FID),q=rnd()<.5,v=rnd(1.15,.85);f={i:t=>q?mirror(e(t*v)):e(t*v),t:s-FIDGET,rest,len:rest?rnd(.9,.4):any([1.4,1.9,2.4,2.9])}}g=f.i(s-FIDGET-f.t)}
-   mad+=((f?.m?1:0)-mad)*Math.min(1,dt*3);let m=0;const k=1-Math.exp(-dt*(f?.m?19:f?.d?13:7));
+   else if(s>=FIDGET&&s<DANCE-.35){if(!f||s-FIDGET-f.t>f.len){
+    // zufällige Reihenfolge; eine Übung kommt erst wieder, wenn alle anderen dran waren
+    const e=stretch(),q=rnd()<.5,v=rnd(1.1,.9);f={i:t=>q?mirror(e(t*v)):e(t*v),t:s-FIDGET,slow:1,len:any([2.7,3,3.4])}}g=f.i(s-FIDGET-f.t)}
+   mad+=((f?.m?1:0)-mad)*Math.min(1,dt*3);let m=0;const k=1-Math.exp(-dt*(f?.m?19:f?.d?13:f?.slow?3.6:7));
    // volle Armkreise nicht zurückspulen
    for(const n of['La','Ra'])cur[n]-=2*PI*Math.round((cur[n]-(g[n]||0))/(2*PI));
    for(const n of POSE){const z=g[n]||0;if(n=='spin')continue;cur[n]+=(z-cur[n])*k;m=Math.max(m,Math.abs(cur[n]))}
