@@ -49,7 +49,7 @@ wheel.onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!s)return;e.pr
 new ResizeObserver(()=>{clearTimeout(idle);spin(mus,false)}).observe(wheel);
 // ---------- Zustand ----------
 let cur=null,mus='brust',p=0,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,clock=0,last=0,raf=0,fig=null,rows=[],draft={},back='start',tick=0,tapped=false,atHome=false;
-const row=(e,x)=>`<a class="row" href="#${e.id}"><svg viewBox="0 -14 340 306" aria-hidden="true">${scene(e,.5)}</svg><span><b style="color:var(--ink)">${e.n}</b>${x??e.m.map(mn).join(', ')}</span></a>`;
+const row=(e,x)=>`<a class="row" href="#${e.id}">${EX3.pic(e,.8)}<span><b style="color:var(--ink)">${e.n}</b>${x??e.m.map(mn).join(', ')}</span></a>`;
 function showMuscle(smooth){
  fig?.select(mus,!tapped);tapped=false;
  $('mname').textContent='Geräte für: '+mn(mus);$('minfo').textContent=MUS[mus][1];
@@ -63,8 +63,9 @@ $('q').oninput=search;
 function setPlace(h){atHome=h;works();$('ql').textContent=h?'Übung oder Muskel suchen':'Gerät oder Muskel suchen';$('q').placeholder=h?'z. B. Liegestütz':'z. B. Latzug';document.querySelectorAll('#v-all .seg a').forEach((a,i)=>{const on=(i==1)==h;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});search()}
 // ---------- Animation ----------
 const ease=x=>x*x*(3-2*x);
+const onStage=EX3.stage($('stage'),$('stage3')),onWork=EX3.stage($('wstage'),$('wstage3'));
 function frame(){
- $('stage').innerHTML=scene(cur,p);
+ onStage(cur,p);
 }
 function cue(i){$('cue').textContent=i<0?'Regler ziehen: Start bis Endposition':cur.cue[i]}
 let lastCue;
@@ -202,7 +203,7 @@ let run=null,WK=null,tickW=0,stufe='mittel',wake=null,snd=null;
 try{const s=localStorage.getItem('gt-stufe');if(STUFEN[s])stufe=s}catch{}
 const exOf=w=>w.L.map(id=>by[stufe=='leicht'&&w.leicht?.[id]||id]),mins=w=>{const s=STUFEN[stufe];return Math.round((w.L.length*s.r*(s.w+s.p)-s.p+10)/60)};
 const works=()=>{const me=isWoman()?'f':'m',rank=w=>w.g?0:1;$('wlh').textContent=atHome?'Fertige Workouts':'Schwerpunkte';$('wls').textContent=atHome?'Mit Timer, ohne Geräte. Einfach mitmachen.':'Fertige Zusammenstellungen für deinen Plan.';$('wle').textContent=atHome?'Einzelne Übungen':'Alle Geräte';
- $('wlist').innerHTML=(atHome?WORK:STUDIO).filter(w=>!w.g||w.g==me).sort((a,b)=>rank(a)-rank(b)).map(w=>`<a href="#${w.id}"><svg viewBox="0 -14 360 306" aria-hidden="true">${scene(by[w.L[1]],1)}</svg><span><b>${w.n}</b>${w.i}<br>${w.L.length} Übungen${w.studio?'':`, etwa ${mins(w)} Minuten`}</span></a>`).join('')};
+ $('wlist').innerHTML=(atHome?WORK:STUDIO).filter(w=>!w.g||w.g==me).sort((a,b)=>rank(a)-rank(b)).map(w=>`<a href="#${w.id}">${EX3.pic(by[w.L[1]],1)}<span><b>${w.n}</b>${w.i}<br>${w.L.length} Übungen${w.studio?'':`, etwa ${mins(w)} Minuten`}</span></a>`).join('')};
 $('wst').innerHTML=Object.entries(STUFEN).map(([k,s])=>`<button data-st="${k}">${s.n}</button>`).join('');
 $('wst').onclick=e=>{const k=e.target.dataset.st;if(k){stufe=k;try{localStorage.setItem('gt-stufe',k)}catch{}showWork(WK);works()}};
 const lack=w=>w.L.filter(id=>!rows.some(r=>r.id=='fav-'+id));
@@ -228,7 +229,7 @@ function phase(){const x=run.P[run.at];run.clock=0;run.sec=-1;run.half=false;
  $('wphase').textContent=x.k=='los'?'Los!':x.k=='pause'?'Pause. Gleich:  '+x.e.n:'Mach dich bereit';$('wphase').className=x.k;
  $('wtip').textContent=x.e.do[x.k=='los'?1:0];paint()}
 function paint(){const x=run.P[run.at],n=Math.ceil(run.left/1000);
- $('wstage').innerHTML=scene(x.e,soft()?move(x.e,run.clock)[0]:1);
+ onWork(x.e,soft()?move(x.e,run.clock)[0]:1);
  $('wprog').style.width=(100-run.left/x.t/10)+'%';
  if(n!=run.sec){run.sec=n;$('wtime').textContent=n;if(!run.held&&n<=3&&n>0&&run.left<x.t*1000-500)beep(620)}
  // bei einseitigen Übungen nach der Hälfte wechseln
@@ -328,7 +329,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{save(rows.concat(n));if(fd){takeFood(fd);$('bkg').value=de(food.kg);keepFood();recipe()}const c=okPlans(cx).filter(p=>!plans.some(q=>q.id==p.id));if(c.length)keepPlans(plans.concat(c));bar(`<span>${n.length+c.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=29,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=30,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
@@ -353,3 +354,5 @@ if(sw){
   }catch{stop('Keine Verbindung. Prüf dein Internet und versuch es noch einmal.')}};
 }else $('upd').onclick=()=>location.reload();
 }
+// Übungen in 3D nachladen, sobald die Startseite steht
+EX3.start();

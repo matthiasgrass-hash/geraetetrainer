@@ -2,11 +2,12 @@
 const M3=['brust','schultern','bizeps','trizeps','bauch','lat','ruecken','strecker','po','huefte','quads','beinbeuger','adduktoren','waden'];
 // Blickwinkel, aus dem ein Muskel gut zu sehen ist (0 = vorn, PI = hinten)
 const VIEW3={brust:.3,schultern:.45,bizeps:.35,bauch:.25,quads:.35,adduktoren:.1,huefte:1.15,trizeps:2.75,lat:2.75,ruecken:2.85,strecker:2.85,po:2.7,beinbeuger:2.75,waden:2.7};
+// Körpermodell nur einmal laden; die Übungen (ex3d.js) nutzen es mit
+let bodyP;const bodyRaw=()=>bodyP=bodyP||fetch('body3d.bin').then(r=>{if(!r.ok)throw Error('Modell');return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}).catch(e=>{bodyP=null;throw e});
 async function figure3d(cv,{onPick,onTurn,onStar=()=>{}}){
  const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false});
  if(!gl||!window.DecompressionStream)return null;
- const res=await fetch('body3d.bin');if(!res.ok)return null;
- const raw=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const raw=await bodyRaw().catch(()=>null);if(!raw)return null;
  const[n,nq]=new Uint32Array(raw,0,2);let o=8;const take=(T,c)=>{const a=new T(raw,o,c);o+=a.byteLength;return a};
  const pos=[take(Int16Array,n*3),take(Int16Array,n*3)],joint=[take(Int16Array,57),take(Int16Array,57)].map(a=>Array.from({length:19},(_,i)=>[0,1,2].map(k=>a[i*3+k]/30000))),quad=take(Uint16Array,nq*4),ao=[],cloth=[];
  ao[0]=take(Uint8Array,n);cloth[0]=take(Uint8Array,n);ao[1]=take(Uint8Array,n);cloth[1]=take(Uint8Array,n);
