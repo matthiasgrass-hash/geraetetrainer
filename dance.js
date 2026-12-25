@@ -1,7 +1,7 @@
-// Bewegung der 3D-Figur: nach 6 Sekunden ohne Berührung zufällige kleine Bewegungen, ab 12 Sekunden Tanzen, ab 18 Sekunden völlig verrückt, ab 24 Sekunden die Verwandlung (animals.js).
+// Bewegung der 3D-Figur: nach 6 Sekunden ohne Berührung zufällige kleine Bewegungen, ab 18 Sekunden Tanzen, ab 24 Sekunden völlig verrückt, ab 30 Sekunden die Verwandlung (animals.js).
 // Eine Haltung ist eine Liste von Abweichungen vom ruhigen Stand (Winkel im Bogenmaß, Längen: Figur = 2 hoch).
 const MOVE=(()=>{
-const FIDGET=6,DANCE=12,CRAZY=18,STAR=24,SWAP=1.6,BPM=118,FAST=158;
+const FIDGET=6,DANCE=18,CRAZY=24,STAR=30,SWAP=1.6,BPM=118,FAST=158;
 const POSE=['px','py','pz','pr','pt','pb','cy','cr','cb','hy','hr','hb','La','Lb','Lt','Le','Lw','Ra','Rb','Rt','Re','Rw','Lfx','Lfy','Lfz','Lk','Lp','Rfx','Rfy','Rfz','Rk','Rp','spin','zoom'];
 // p Becken, c Oberkörper, h Kopf (y drehen, r seitlich, b vor), L/R Arme (a heben, b nach vorn, t drehen, e beugen, w Hand), Füße (f Ort, k Knie nach außen, p Spitze)
 const sin=Math.sin,cos=Math.cos,PI=Math.PI,up=x=>Math.max(0,sin(x)),snap=x=>Math.tanh(3*sin(x))/Math.tanh(3);
