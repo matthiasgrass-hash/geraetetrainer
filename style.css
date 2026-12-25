@@ -142,20 +142,8 @@ nav .on svg{background:var(--grad)}
 :root[data-look=light]{color-scheme:light;--bg:#fbf7fd;--ink:#251a2e;--mute:#5d4d6b;--line:#efe3f4;--link:#a3147f;--red:#b3261e;
 --grad:#b4248f;--glass:linear-gradient(165deg,rgba(246,220,250,.92),rgba(255,255,255,.88) 46%);--edge:rgba(150,80,175,.2);
 --deep:#b58bd3;--steel:#a47fc6;--hit:#e0129c;--skin:#f0bd9e;--skin2:#cd9379;--shirt:#fff;--shirt2:#dccaeb;--leg:#66458a;--leg2:#472d63;--hair:#6a3c28;--shoe:#fff;--pad:#43265c;--cable:#5d3c7a;--fig:#f8f4fb;--figwear:#c6b2d9;--figrim:#fff2ff}
-[data-look=light] body::before{background:radial-gradient(95% 48% at 50% 13%,#e5aef0,rgba(228,200,252,.68) 45%,transparent)}
 [data-look=light] :focus-visible{outline-color:#6b1f8a}
-[data-look=light] :is(.tip,.wlist a,.bodies,.row,.cols>*,.search,.chips button,.top button,#hist,.empty,nav,#bar){box-shadow:0 8px 22px rgba(128,72,160,.1)}
-[data-look=light] :is(.chips .on,.top .on:last-child,.go,.ctl button){box-shadow:none}
-[data-look=light] :is(.chips .on,.top .on:last-child,.go:not(.alt),.seg .on,nav .on svg,#turn){color:#fff}
-[data-look=light] .cols ol li::before{color:#fff}
-[data-look=light] .go.alt{background:#fff}
-[data-look=light] :is(.row svg,#stage,#wstage,.wlist svg){background:radial-gradient(85% 80% at 50% 26%,#e3a8ee,rgba(231,205,250,.8) 58%,transparent),#f8effc}
-[data-look=light] .step{box-shadow:none;background:#fff}
 [data-look=light] .sub{color:var(--mute)}
-[data-look=light] nav{background:rgba(255,255,255,.88)}[data-look=light] nav a.on{color:var(--ink)}
-[data-look=light] #bar{background:rgba(255,255,255,.97)}
-[data-look=light] input[type=range]::-webkit-slider-runnable-track{background:#e4cff0}[data-look=light] input[type=range]::-moz-range-track{background:#e4cff0}
-[data-look=light] input[type=range]::-webkit-slider-thumb{background:var(--grad);box-shadow:0 3px 8px rgba(110,40,130,.3)}[data-look=light] input[type=range]::-moz-range-thumb{background:var(--grad)}
 
 [data-look=light] .base{fill:#b9a8cb}[data-look=light] .mus{fill:#f3edf8}[data-look=light] .mus.n{fill:#dcd1e7}[data-look=light] .mus.on{fill:var(--hit)}[data-look=light] .ln{stroke:#8d76a5;stroke-opacity:.6}
 @media(hover:hover){[data-look=light] .mus:hover:not(.n):not(.on){fill:#e3cdf2}}
@@ -163,8 +151,6 @@ nav .on svg{background:var(--grad)}
 /* Auswahlrad als glänzendes Glas: Lichtkante oben, Glanz in der oberen Hälfte, Schimmer unten */
 .chips button,.chips button.on{border:1px solid rgba(255,255,255,.26);background:radial-gradient(120% 95% at 50% -32%,rgba(255,255,255,.42),rgba(255,255,255,.1) 72%,transparent 73%),linear-gradient(rgba(150,205,230,.16),rgba(120,170,195,.07) 55%,rgba(150,215,245,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14),0 8px 18px rgba(6,10,14,.28);text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .chips button.on{border-color:rgba(170,226,255,.6);background:radial-gradient(120% 95% at 50% -32%,rgba(255,255,255,.5),rgba(255,255,255,.12) 72%,transparent 73%),linear-gradient(rgba(16,131,194,.72),rgba(12,106,160,.62) 55%,rgba(40,165,228,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -8px 14px rgba(140,220,255,.2),0 10px 26px rgba(16,131,194,.42)}
-[data-look=light] .chips button{border-color:rgba(255,255,255,.95);background:radial-gradient(120% 95% at 50% -32%,rgba(255,255,255,.95),rgba(255,255,255,.4) 72%,transparent 73%),linear-gradient(rgba(214,160,232,.34),rgba(226,186,242,.24) 55%,rgba(233,160,226,.42));box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(150,80,175,.16),0 8px 18px rgba(128,72,160,.16);text-shadow:none}
-[data-look=light] .chips button.on{border-color:rgba(255,205,244,.9);background:radial-gradient(120% 95% at 50% -32%,rgba(255,255,255,.46),rgba(255,255,255,.1) 72%,transparent 73%),linear-gradient(rgba(180,36,143,.86),rgba(160,26,126,.82) 55%,rgba(206,52,166,.84));box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -8px 14px rgba(255,180,236,.22),0 10px 24px rgba(180,36,143,.34);text-shadow:0 1px 2px rgba(80,0,60,.4)}
 #v-work .top #wbk{margin-left:0}
 .cit{padding:6px 0}
 .seg.four{grid-template-columns:repeat(4,1fr);margin-bottom:18px}.seg.four button{padding:6px 2px;font-size:14px}#v-food>.in>.seg{margin-top:14px}.go:disabled{opacity:.6}

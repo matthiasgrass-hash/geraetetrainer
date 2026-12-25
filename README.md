@@ -18,7 +18,7 @@ iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: i
 - `style.css` Aussehen (dunkel: Anthrazit mit blauem Leuchten, hell: gleicher Aufbau in Flieder und Magenta)
 - `data.js` Muskeln und Übungstexte
 - `food.js` Ernährungstipps, Mahlzeiten und Richtwerte (mit Quellen)
-- `mann.css` dunkles Design für den Mann (Schrift Outfit, SIL Open Font License)
+- `glas.css` Glas-Design für beide Figuren, Farben als Variablen oben (Schrift Outfit, SIL Open Font License)
 - `skin.js` Hauttipps
 - `recipes.js` Rezepte der Woche (wechseln montags), Fotos in `rezepte/` (mit KI erzeugt)
 - `scene.js` Zeichnung und Bewegung der Geräte
