@@ -303,11 +303,16 @@ $('store').textContent='Deine Einträge liegen nur auf diesem Gerät.';
 route();
 // ---------- Aussehen ----------
 const root=document.documentElement;
+const BGS=[['','Farbverlauf'],['see','Bergsee'],['zen','Zen-Garten'],['licht','Lichtpunkte'],['glas','Riffelglas'],['kugel','Punktekugel']];
+function setBg(v){if(!BGS.some(b=>b[0]==v))v='';if(v)root.dataset.bg=v;else delete root.dataset.bg;
+ const k=isWoman()?'f':'m';$('bgs').innerHTML=BGS.map(([id,n])=>`<button data-bg-set="${id}" aria-pressed="${id==v}"><i${id?` style="background-image:url(bg/${id}-${k}-k.webp)"`:''}></i>${n}</button>`).join('')}
+$('bgs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.bgSet;setBg(v);try{localStorage.setItem('gt-bg',v)}catch{}document.querySelector(`[data-bg-set="${v}"]`).focus({preventScroll:true})};
 function look(v){
  if(v=='light')root.dataset.look='light';else delete root.dataset.look;
  document.querySelector('meta[name=theme-color]').content=v=='light'?'#eadff0':'#234552';
  $('look').setAttribute('aria-label',v=='light'?'Frau ausgewählt. Zu Mann wechseln':'Mann ausgewählt. Zu Frau wechseln');
  document.querySelectorAll('[data-look-set]').forEach(b=>{const on=b.dataset.lookSet==v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ setBg(root.dataset.bg||'');
 }
 // 3D-Figur; ohne WebGL bleibt die gezeichnete Karte
 figure3d($('body3d'),{onStar:n=>{const p=document.querySelector('#fig>p');p.dataset.t=p.dataset.t||p.textContent;$('fig').classList.toggle('star',!!n);p.innerHTML=n?`<b>${n}</b>Zum Zurückkehren antippen.`:p.dataset.t},onPick:m=>{tapped=true;if(location.hash=='#'+m)showMuscle();else location.hash=m},onTurn:f=>{const t=f?'Vorn':'Hinten';if($('side').textContent!=t)$('side').textContent=t}})

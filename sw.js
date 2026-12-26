@@ -8,6 +8,7 @@ const FOTOS = Array.from({ length: 16 }, (_, i) => `rezepte/${i + 1}.webp`);
 const SHELL = ['./', 'index.html', 'style.css', 'glas.css', 'data.js', 'food.js', 'skin.js', 'recipes.js', 'scene.js', 'home.js', 'dance.js', 'animals.js', 'figure3d.js', 'ex3d.js', 'relief/relief3d.bin', 'relief/relief-male.webp', 'relief/relief-female.webp', 'relief/relief-lum.webp', 'relief/relief-id.png', 'body3d.bin', 'gustav3d.bin',
   'app.js', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/figur-192.png', 'icons/figur-512.png', 'icons/favicon.png', 'icons/mann.webp', 'icons/frau.webp',
+  ...['see','zen','licht','glas','kugel'].flatMap(n => ['m', 'f', 'm-k', 'f-k'].map(k => `bg/${n}-${k}.webp`)),
   'fonts/inter-latin-wght-normal.woff2', 'fonts/outfit-latin-wght-normal.woff2'];
 
 // Fehlt ein Bild, scheitert daran nicht das Update; es wird beim Ansehen nachgeladen

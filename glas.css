@@ -77,12 +77,35 @@
 @media(min-width:800px){.wk{grid-template-columns:1fr 1.6fr}}
 @media(prefers-reduced-transparency:reduce){:root:not([data-look=light]){--glass:#26333e}:root[data-look=light]{--glass:#fff}}
 
+/* Wählbare Hintergründe: Foto mit leichtem Schleier, die Karten darüber werden zu Milchglas */
+:root[data-bg=see]:not([data-look=light]){--foto:url(bg/see-m.webp)}:root[data-bg=see][data-look=light]{--foto:url(bg/see-f.webp)}
+:root[data-bg=zen]:not([data-look=light]){--foto:url(bg/zen-m.webp)}:root[data-bg=zen][data-look=light]{--foto:url(bg/zen-f.webp)}
+:root[data-bg=licht]:not([data-look=light]){--foto:url(bg/licht-m.webp)}:root[data-bg=licht][data-look=light]{--foto:url(bg/licht-f.webp)}
+:root[data-bg=glas]:not([data-look=light]){--foto:url(bg/glas-m.webp)}:root[data-bg=glas][data-look=light]{--foto:url(bg/glas-f.webp)}
+:root[data-bg=kugel]:not([data-look=light]){--foto:url(bg/kugel-m.webp)}:root[data-bg=kugel][data-look=light]{--foto:url(bg/kugel-f.webp)}
+:root[data-bg]:not([data-look=light]){--veil:linear-gradient(rgba(8,14,24,.42),rgba(8,14,24,.24) 30%,rgba(8,14,24,.4));--glass:linear-gradient(160deg,rgba(40,62,84,.52),rgba(22,36,52,.5) 55%,rgba(38,66,92,.5));--mute:#ccd8e2}
+:root[data-bg][data-look=light]{--veil:linear-gradient(rgba(255,252,255,.4),rgba(255,252,255,.16) 30%,rgba(255,252,255,.32));--glass:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.5) 60%,rgba(255,255,255,.62));--mute:#54485c}
+:root:root:root[data-bg]{
+& body::before{inset:0;height:100lvh;background:var(--veil),var(--foto) 50% 50%/cover no-repeat,var(--bg)}
+& :is(.row,.bodies,.cols>*,.tip,.wlist a,#hist,.empty,#heute,.wk>div,.seg,.search){-webkit-backdrop-filter:blur(9px) saturate(1.35);backdrop-filter:blur(9px) saturate(1.35)}
+& :is(.search,.seg){background:var(--glass)}
+& .bodies{background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(255,255,255,.1));-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1.5px 0 rgba(255,255,255,.4),0 14px 30px rgba(4,8,14,.2)}
+&[data-look=light] .bodies{background:linear-gradient(165deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 45%,rgba(255,255,255,.42));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 14px 30px rgba(84,56,98,.12)}
+}
+:root:is([data-bg=zen],[data-bg=kugel]):not([data-look=light]){--veil:linear-gradient(rgba(60,110,150,.2),rgba(40,80,120,.1))}
+.bgs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.bgs button{display:grid;gap:8px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:center}
+.bgs i{display:block;aspect-ratio:.8;border-radius:22px;background:var(--page);background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1.5px 0 rgba(255,255,255,.45),0 8px 18px rgba(10,14,30,.2);transition:transform .25s}
+.bgs button[aria-pressed=true]{font-weight:600}.bgs button[aria-pressed=true] i{outline:3px solid var(--mark);outline-offset:3px}
+.bgs button:active i{transform:scale(.96)}
+
 /* Übungskacheln: klares Glas, die Figur steht direkt darin; Lichtkante (::before) und gebogener Reflex (::after) */
 :root:root:root{
 --kg:linear-gradient(165deg,rgba(190,224,245,.17),rgba(150,195,225,.05) 42%,rgba(110,175,225,.13));--kl:rgba(150,215,250,.24);--kr:linear-gradient(155deg,rgba(255,255,255,.75),rgba(255,255,255,.14) 28%,rgba(255,255,255,.05) 62%,rgba(150,215,255,.5));
 --ks:rgba(255,255,255,.16);--kh:inset 0 -18px 30px -14px rgba(120,195,245,.24),inset 0 14px 22px -14px rgba(255,255,255,.22),0 12px 26px rgba(4,8,14,.26);
 &[data-look=light]{--kg:linear-gradient(165deg,rgba(255,255,255,.62),rgba(255,255,255,.2) 42%,rgba(240,222,244,.42));--kl:rgba(196,160,208,.36);--kr:linear-gradient(155deg,#fff,rgba(255,255,255,.75) 30%,rgba(176,140,190,.3) 64%,#fff);
 --ks:rgba(255,255,255,.72);--kh:inset 0 -18px 30px -14px rgba(178,130,192,.22),inset 0 14px 22px -14px #fff,0 0 0 1px rgba(110,75,125,.07),0 12px 26px rgba(84,56,98,.12)}
+&[data-bg]:not([data-look=light]){--kg:linear-gradient(165deg,rgba(120,160,195,.26),rgba(24,40,60,.34) 45%,rgba(30,58,88,.42))}&[data-bg][data-look=light]{--kg:linear-gradient(165deg,rgba(255,255,255,.6),rgba(255,255,255,.34) 42%,rgba(255,250,255,.52))}
 & :is(.row,.wlist a){position:relative;overflow:hidden;background:var(--kg);box-shadow:var(--kh);transition:transform .2s}
 & :is(.row,.wlist a):active{transform:scale(.975)}
 & :is(.row,.wlist) :is(svg,canvas){background:radial-gradient(58% 46% at 50% 50%,var(--kl),transparent)}
