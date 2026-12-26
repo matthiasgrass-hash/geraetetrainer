@@ -23,6 +23,7 @@ iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: i
 - `recipes.js` Rezepte der Woche (wechseln montags), Fotos in `rezepte/` (mit KI erzeugt)
 - `scene.js` Zeichnung und Bewegung der Geräte
 - `home.js` Übungen mit dem eigenen Körpergewicht und fertige Workouts mit Timer
+- `dehnen.js` Dehnübungen, fertige Dehnabläufe und ihre Haltungen in 3D
 - `animals.js`, `gustav3d.bin` Verwandlung: Gorilla, Panda und Aura (Gorilla-Körper aus `tools/gustav.py`)
 - `figure3d.js`, `body3d.bin` drehbare 3D-Figur (Modell aus MakeHuman-Daten, CC0; siehe `tools/`)
 - `app.js` Bedienung und Speicher

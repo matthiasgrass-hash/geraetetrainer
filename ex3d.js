@@ -65,12 +65,15 @@ muschel:{yaw:10,g:'flach',pitch:16,pose:p=>{const R=rz(90),k=L1(0,1,p);return{hi
 
 const REST={d:[[-.067,-.728,.682],[-.029,-.708,.706]],n:[[-.933,-.197,-.302],[-.945,-.211,-.25]]};
 const flip=v=>[-v[0],v[1],v[2]];
+const SOHLE=[[0,-.122,-.075],[0,-.122,.13],[0,-.112,.2]];
 /* o: hip, R Becken, C Brustkorb, H Kopf, arm[l,r]={to Griffpunkt, pole, g, ax Griffachse, up, fo}, leg[l,r]={to Knöchel, pole, R Fuß} */
 function rig(o,sex,J,M,again=0){
  const put=(i,R,at)=>{const t=sub(at,app(R,J[i]));for(let r=0;r<3;r++){M[i*12+r*4]=R[r*3];M[i*12+r*4+1]=R[r*3+1];M[i*12+r*4+2]=R[r*3+2];M[i*12+r*4+3]=t[r]}return at},to=(R,at,a,b)=>add(at,app(R,sub(J[b],J[a])));
  const blend=(A,B,k)=>{const D=mul(T3(A),B),tr=max(-1,min(1,(D[0]+D[4]+D[8]-1)/2)),t=Math.acos(tr);if(t<1e-4)return A;const a=nor([D[7]-D[5],D[2]-D[6],D[3]-D[1]]);return mul(A,axis(a,t*k))};
  const out={sh:[],el:[],wr:[],ha:[],hp:[],kn:[],an:[],ax:[],hf:[]};
- if(o.stand){const L=o.leg.find(l=>l.to&&l.floor!==undefined)||o.leg.find(l=>l.to),h=add(o.hip,app(o.R,[J[16][0],0,0])),l=len(sub(J[17],J[16]))+len(sub(J[18],J[17])),y=(L.floor!==undefined&&!o.toe?.122:L.to[1])+Math.sqrt(max(0,(l*.994)**2-(h[0]-L.to[0])**2-(h[2]-L.to[2])**2));const d=(y-h[1])*o.stand;o.hip=add(o.hip,[0,d,0]);for(const A of o.arm)if(A.rel)A.to=add(A.to,[0,d,0])}
+ if(o.knie){const[s,x,y,z,tief]=o.knie,l=len(sub(J[17],J[16]));if(tief)o.hip=[o.hip[0],0,z-Math.sqrt(max(0,l*l-(min(tief,y+l*.998)-y)**2))];const h=add(o.hip,app(o.R,[J[s?16:13][0],0,0]));o.hip=add(o.hip,[0,y+Math.sqrt(max(.01,l*l-(Math.abs(h[0])-Math.abs(x))**2-(h[2]-z)**2))-h[1],0]);
+  for(const g of s==2?[0,1]:[s]){const X=g?-Math.abs(x):Math.abs(x),H=add(o.hip,app(o.R,[J[g?16:13][0],0,0]));o.leg[g]={th:sub([X,y,z],H),sh:[0,.02,-1],pole:[0,-1,.3],flex:52,...o.leg[g]}}}
+ if(o.stand){const L=o.leg[o.auf]||o.leg.find(l=>l.to&&l.floor!==undefined)||o.leg.find(l=>l.to),h=add(o.hip,app(o.R,[J[o.lang&&L==o.leg[0]?13:16][0],0,0])),l=len(sub(J[17],J[16]))+len(sub(J[18],J[17])),y=(L.floor!==undefined&&!o.toe?.122:L.to[1])-(o.lang&&L.R?.122+min(...SOHLE.map(v=>app(L.R,v)[1])):0)+Math.sqrt(max(0,(l*(o.lang?.9985:.994))**2-(h[0]-L.to[0])**2-(h[2]-L.to[2])**2));const d=(y-h[1])*o.stand;o.hip=add(o.hip,[0,d,0]);for(const A of o.arm)if(A.rel)A.to=add(A.to,[0,d,0])}
  // Liegestütze: Becken so weit vor, dass die Beine gestreckt sind oder die Knie auf der Matte bleiben
  if(o.str||o.kneel){const L=o.leg[1],l1=len(sub(J[17],J[16])),l=o.kneel?l1:(l1+len(sub(J[18],J[17])))*.998,h=add(o.hip,app(o.R,[J[16][0],0,0])),T=o.kneel?[-.09,.062,o.kneel]:[...L.to];
   if(!o.kneel&&L.floor!==undefined)for(let k=0;k<2;k++){const t=L.floor-T[1]-min(...[[0,-.122,-.075],[0,-.122,.13],[0,-.112,.2]].map(v=>app(L.R,v)[1]));if(Math.abs(t)<.14)T[1]+=t}
@@ -78,11 +81,24 @@ function rig(o,sex,J,M,again=0){
   if(o.kneel)for(const s of[0,1]){const g=s?-1:1,H=add(o.hip,app(o.R,[J[s?16:13][0],0,0]));o.leg[s]={th:sub([g*.09,.062,o.kneel],H),sh:[0,.3,-1],pole:[0,-1,.3],flex:40}}}
  const mid=sc(add(J[13],J[16]),.5),p0=put(0,o.R,add(o.hip,app(o.R,sub(J[0],mid)))),R1=blend(o.R,o.C,.5),p1=put(1,R1,to(o.R,p0,0,1)),R2=o.C,p2=put(2,R2,to(R1,p1,1,2)),R3=blend(R2,o.H,.55),p3=put(3,R3,to(R2,p2,2,3)),p4=put(4,o.H,to(R3,p3,3,4));out.head=add(p4,app(o.H,[0,.08,.02]));out.chest=p2;
  const bend=(a,b,l1,l2,pole)=>{const v=sub(b,a),d=max(.05,min(len(v),(l1+l2)*.998)),e=nor(v),y=nor(perp(pole,e)),c=max(-1,min(1,(l1*l1+d*d-l2*l2)/(2*l1*d)));return[add(a,add(sc(e,c*l1),sc(y,l1*Math.sqrt(1-c*c)))),add(a,sc(e,d)),y]};
- for(const s of[0,1]){const i=s?9:5,m=s?flip:v=>v,sg=s?-1:1,A=o.arm[s],a1=nor(sub(J[i+2],J[i])),a2=nor(sub(J[i+3],J[i+2])),l1=len(sub(J[i+2],J[i])),l2=len(sub(J[i+3],J[i+2]));
+ // Beine zuerst: Hände können danach am eigenen Bein greifen (to als Funktion der fertigen Gelenke)
+ for(const s of[0,1]){const i=s?16:13,L=o.leg[s],l1=len(sub(J[i+1],J[i])),l2=len(sub(J[i+2],J[i+1])),H=to(o.R,p0,0,i),e1=nor(sub(J[i+1],J[i])),e2=nor(sub(J[i+2],J[i+1])),sd=[1,0,0];
+  let K,A,y;const fit=t=>{[K,A,y]=bend(H,t,l1,l2,L.pole)};
+  const goal=typeof L.to=='function'?L.to(out):L.to;if(L.th){K=add(H,sc(nor(L.th),l1));A=add(K,sc(nor(L.sh),l2));y=L.pole;if(L.th&&len(crs(L.th,L.sh))>.05)y=nor(sub(K,mixv(H,A,.5)))}else fit(goal);
+  // Sohle auf den Boden setzen
+  if(L.floor!==undefined&&!L.th&&L.R)for(let k=0;k<2;k++){let lo=9;for(const v of[[0,-.122,-.075],[0,-.122,.13],[0,-.112,.2]])lo=min(lo,A[1]+app(L.R,v)[1]);const t=L.floor-lo;if(Math.abs(t)<.14){L.to=add(L.to,[0,t,0]);fit(L.to)}}
+  const b1=nor(sub(K,H)),b2=nor(sub(A,K)),x=nor(crs(y,sub(A,H)).map(v=>v)),px=app(o.R,sd),sx=dot(x,px)<0&&!L.turn?sc(x,-1):x,X=nor(mixv(nor(perp(px,b1)),sx,min(1,len(crs(b1,b2))*(L.turn?6:2.2))));
+  const fr=(b,q)=>{const u=nor(perp(q,b));return cols(b,u,crs(b,u))};
+  const Th=mul(fr(b1,X),T3(fr(e1,sd))),Sh=mul(fr(b2,X),T3(fr(e2,sd)));put(i,Th,H);const n=put(i+1,Sh,to(Th,H,i,i+1));let FR=L.R||mul(Sh,rx(L.flex||0));
+  // Fußgelenk nur so weit beugen und strecken, wie es ein Mensch kann
+  if(L.R){const z=app(FR,[0,0,1]),g=Math.atan2(dot(z,b2),dot(z,app(FR,[0,0,1]).map((_,c)=>Sh[c*3+2])))*180/PI,t=g>58?g-58:g<-46?g+46:0;if(t)FR=mul(axis(app(FR,[1,0,0]),-t*PI/180),FR)}
+  put(i+2,FR,to(Sh,n,i+1,i+2));out.hp[s]=H;out.kn[s]=K;out.an[s]=A;out.hf[s]=FR}
+ for(const s of[0,1])out.sh[s]=to(R2,p2,2,s?9:5);
+ for(const s of o.erst?[1,0]:[0,1]){const i=s?9:5,m=s?flip:v=>v,sg=s?-1:1,A=o.arm[s],a1=nor(sub(J[i+2],J[i])),a2=nor(sub(J[i+3],J[i+2])),l1=len(sub(J[i+2],J[i])),l2=len(sub(J[i+3],J[i+2]));
   const h0=nor(crs(a1,a2)),d0=nor(m(REST.d[sex])),n0=nor(perp(m(REST.n[sex]),d0)),s0=crs(d0,n0);
   let S=to(R2,p2,2,i);
   // Hebt sich der Arm, geht das Schulterblatt mit
-  const tgt=A.to,lift=max(0,dot(nor(sub(tgt,S)),app(R2,[0,1,0])));S=add(S,app(R2,[-sg*.018*lift,.045*lift,0]));
+  const tgt=typeof A.to=='function'?A.to(out):A.to,lift=max(0,dot(nor(sub(tgt,S)),app(R2,[0,1,0])));S=add(S,app(R2,[-sg*.018*lift,.045*lift,0]));
   let d=nor(sub(tgt,S)),wr=tgt,E,D,N,Q,y;
   for(let k=0;k<4;k++){
    if(A.g=='flach'){D=nor(A.d||[0,0,1]);N=A.n||[0,-1,0];wr=add(tgt,add(sc(D,-.09),sc(N,-.034)))}
@@ -97,17 +113,6 @@ function rig(o,sex,J,M,again=0){
   let Fo=mul(cols(d,h,crs(d,h)),T3(cols(a2,h0,crs(a2,h0)))),Ha=mul(cols(D,N,Q),T3(cols(d0,n0,s0)));
   const v0=nor(perp(app(Fo,s0),d)),v1=nor(perp(app(Ha,s0),d)),tw=Math.atan2(dot(crs(v0,v1),d),dot(v0,v1));Fo=mul(axis(d,tw*.55),Fo);
   put(i+2,Fo,E);put(i+3,Ha,wr);out.sh[s]=S;out.el[s]=E;out.wr[s]=wr;out.ha[s]=add(wr,add(sc(D,.098),sc(N,.03)));out.ax[s]=Q;out.miss=max(out.miss||0,A.g=='frei'?0:len(sub(out.ha[s],tgt)))}
- for(const s of[0,1]){const i=s?16:13,L=o.leg[s],l1=len(sub(J[i+1],J[i])),l2=len(sub(J[i+2],J[i+1])),H=to(o.R,p0,0,i),e1=nor(sub(J[i+1],J[i])),e2=nor(sub(J[i+2],J[i+1])),sd=[1,0,0];
-  let K,A,y;const fit=t=>{[K,A,y]=bend(H,t,l1,l2,L.pole)};
-  if(L.th){K=add(H,sc(nor(L.th),l1));A=add(K,sc(nor(L.sh),l2));y=L.pole;if(L.th&&len(crs(L.th,L.sh))>.05)y=nor(sub(K,mixv(H,A,.5)))}else fit(L.to);
-  // Sohle auf den Boden setzen
-  if(L.floor!==undefined&&!L.th&&L.R)for(let k=0;k<2;k++){let lo=9;for(const v of[[0,-.122,-.075],[0,-.122,.13],[0,-.112,.2]])lo=min(lo,A[1]+app(L.R,v)[1]);const t=L.floor-lo;if(Math.abs(t)<.14){L.to=add(L.to,[0,t,0]);fit(L.to)}}
-  const b1=nor(sub(K,H)),b2=nor(sub(A,K)),x=nor(crs(y,sub(A,H)).map(v=>v)),px=app(o.R,sd),sx=dot(x,px)<0&&!L.turn?sc(x,-1):x,X=nor(mixv(nor(perp(px,b1)),sx,min(1,len(crs(b1,b2))*(L.turn?6:2.2))));
-  const fr=(b,q)=>{const u=nor(perp(q,b));return cols(b,u,crs(b,u))};
-  const Th=mul(fr(b1,X),T3(fr(e1,sd))),Sh=mul(fr(b2,X),T3(fr(e2,sd)));put(i,Th,H);const n=put(i+1,Sh,to(Th,H,i,i+1));let FR=L.R||mul(Sh,rx(L.flex||0));
-  // Fußgelenk nur so weit beugen und strecken, wie es ein Mensch kann
-  if(L.R){const z=app(FR,[0,0,1]),g=Math.atan2(dot(z,b2),dot(z,app(FR,[0,0,1]).map((_,c)=>Sh[c*3+2])))*180/PI,t=g>58?g-58:g<-46?g+46:0;if(t)FR=mul(axis(app(FR,[1,0,0]),-t*PI/180),FR)}
-  put(i+2,FR,to(Sh,n,i+1,i+2));out.hp[s]=H;out.kn[s]=K;out.an[s]=A;out.hf[s]=FR}
  // Reichen die Arme nicht bis zur Auflage, senkt sich der Oberkörper
  if(o.side&&out.miss>.007&&again<8&&o.arm.every(a=>a.g=='flach')){const u=app(o.R,[0,1,0]);
   if(Math.abs(u[1])<.75&&u[2]>0){const d=rx(min(9,(out.miss-.004)*.75/.5*180/PI));o.R=mul(d,o.R);o.C=mul(d,o.C)}else o.hip=add(o.hip,[0,-(out.miss-.004)*.8,0]);
@@ -226,22 +231,23 @@ function gear(S,x,o,r,p,hx){
  if(x.add)L.push(...x.add({o,r,p,j,hx,shape,bar,block,globe,W,add,sub,sc,mixv,nor}));
  return L}
 function tail(r,H,s){const at=add(r.head,app(H,[0,.055,-.155])),L=[bar(at,.012,.026,'band')],dn=[0,-1,0],bk=app(H,[0,0,-1]);let q=at,v=nor(add(bk,sc(dn,.15)));for(let i=0;i<30;i++){const k=i/29;L.push(globe(q,.04*Math.pow(sin(PI*(.12+.8*k)),.6)*(1.12-.35*k),'hair'));q=add(q,sc(v,.0102));if(q[1]<.03)q[1]=.03;v=nor(add(v,sc(dn,.11)))}return L}
-const mat4=(yaw,pitch,c,s,asp,ox,oy)=>{ // Kamera schaut aus Entfernung F auf c
+const mat4=(yaw,pitch,c,s,asp,ox,oy,mir)=>{ // Kamera schaut aus Entfernung F auf c
  const cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch),R=[cy,0,-sy],F=[sy*cp,sp,cy*cp],Up=[-sy*sp,cp,-cy*sp],Z=5.2,n=1.5,f=9,A=(f+n)/(n-f),Bz=2*f*n/(n-f),e=add(c,sc(F,Z)),r=[dot(R,e),dot(Up,e),dot(F,e)],k=s*Z,row=[[R[0]*k/asp,R[1]*k/asp,R[2]*k/asp,-r[0]*k/asp],[Up[0]*k,Up[1]*k,Up[2]*k,-r[1]*k],[F[0]*A,F[1]*A,F[2]*A,-r[2]*A+Bz],[-F[0],-F[1],-F[2],r[2]]];for(let i=0;i<4;i++){row[0][i]+=ox*row[3][i];row[1][i]+=oy*row[3][i]}
+ if(mir){for(const q of row)q[0]*=-1;for(const q of[e,R,Up,F])q[0]*=-1}
  return{m:new Float32Array([0,1,2,3].flatMap(i=>row.map(q=>q[i]))),eye:e,R,Up,F}};
 const at4=(m,p)=>{const w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return[(m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w,(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w]};
 const look=e=>X3[e.id]||{},yawOf=e=>look(e).yaw??(e.m.some(m=>['lat','ruecken','strecker','po','beinbeuger','waden','trizeps'].includes(m))?122:52);
 function pose(e,p){const S=SC[e.id],x=look(e);return x.pose?x.pose(p):side(S,x,p)}
 const M=new Float32Array(228);
-function frameOf(e,sex,yaw,asp){if(Object.keys(fits).length>400)fits={};const k=e.id+sex+'|'+yaw.toFixed(2)+'|'+asp.toFixed(2);if(fits[k])return fits[k];const x=look(e),pit=(x.pitch??9)*PI/180,v=mat4(yaw,pit,[0,0,0],.2,asp,0,0);let a=[9,9],b=[-9,-9];const see=(p,m)=>{const q=at4(v.m,p);for(const i of[0,1]){a[i]=min(a[i],q[i]-m/(i?1:asp));b[i]=max(b[i],q[i]+m/(i?1:asp))}};
+function frameOf(e,sex,yaw,asp,mir){if(Object.keys(fits).length>400)fits={};const k=e.id+sex+'|'+yaw.toFixed(2)+'|'+asp.toFixed(2)+(mir?'m':'');if(fits[k])return fits[k];const x=look(e),pit=(x.pitch??9)*PI/180,v=mat4(yaw,pit,[0,0,0],.2,asp,0,0,mir);let a=[9,9],b=[-9,-9];const see=(p,m)=>{const q=at4(v.m,p);for(const i of[0,1]){a[i]=min(a[i],q[i]-m/(i?1:asp));b[i]=max(b[i],q[i]+m/(i?1:asp))}};
  for(const p of[0,.35,.7,1]){const o=pose(e,p),r=rig(o,sex,D.joint[sex],M);see(r.head,.035);see(o.hip,.03);for(const s of[0,1]){for(const n of['sh','el','kn','an'])see(r[n][s],.022);see(r.ha[s],.03);see(add(r.an[s],app(r.hf[s],[0,-.12,.17])),.01)}for(const q of x.see||[])see(q,.01)}
  // Bis zu welcher Größe passt alles ins Bild?
  const z=min(1.84/(b[0]-a[0]),1.8/(b[1]-a[1]),x.max??5.2);return fits[k]={s:.2*z,ox:-(a[0]+b[0])/2*z,oy:-(a[1]+b[1])/2*z,pit}}
 let toneOf,toneC;function tone(){const k=isWoman();if(toneC&&toneOf==k)return toneC;toneOf=k;
  const c={body:css('--fig'),wear:css('--ex-wear'),hit:css('--hit'),hair:css('--ex-hair'),rim:css('--figrim'),steel:css('--ex-steel'),pad:css('--ex-pad'),floor:css('--ex-floor')};
  return toneC=Object.assign(c,{cable:[.13,.14,.16],grip:c.pad.map(q=>q*.7),foam:c.pad,deep:c.pad,link:c.wear,mat:c.wear.map((q,i)=>q*.7+c.rim[i]*.25),wall:c.floor.map(q=>q*.8+.12),water:[.45,.68,.85],bag:c.wear,band:c.hit,eye:c.body.map(q=>q*.93)})}
-function paint(e,p,w,h,dy=0){
- const sex=isWoman()?0:1,x=look(e),S=SC[e.id],yaw=-yawOf(e)*PI/180+dy,asp=w/h,f=frameOf(e,sex,yaw,asp),o=pose(e,p),r=rig(o,sex,D.joint[sex],M),v=mat4(yaw,f.pit,[0,0,0],f.s,asp,f.ox,f.oy);
+function paint(e,p,w,h,dy=0,mir=false){
+ const sex=isWoman()?0:1,x=look(e),S=SC[e.id],yaw=-yawOf(e)*PI/180+dy,asp=w/h,f=frameOf(e,sex,yaw,asp,mir),o=pose(e,p),r=rig(o,sex,D.joint[sex],M),v=mat4(yaw,f.pit,[0,0,0],f.s,asp,f.ox,f.oy,mir);
  if(cv.width<w||cv.height<h){cv.width=max(cv.width,w);cv.height=max(cv.height,h)}
  gl.viewport(0,cv.height-h,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
  const c=tone();
@@ -251,13 +257,13 @@ function paint(e,p,w,h,dy=0){
  const human=(sh,a)=>{gl.uniform4fv(P.sh,sh);gl.uniform1f(P.shade,a);gl.uniform4fv(P.B,M);at(P.a.p,B.p[sex][x.g=='flach'||x.g=='frei'?0:1],3);if(x.g=='flach'||x.g=='frei'){gl.disableVertexAttribArray(P.a.fn);gl.vertexAttrib4f(P.a.fn,0,0,1,0)}else at(P.a.fn,B.fn[sex],4);at(P.a.uv,B.uv,2,gl.UNSIGNED_SHORT,true);at(P.a.ao,B.ao[sex],1,gl.UNSIGNED_BYTE,true);at(P.a.cl,B.cl[sex],1,gl.UNSIGNED_BYTE,true);at(P.a.hr,B.hr[sex],1,gl.UNSIGNED_BYTE,true);at(P.a.bi,B.bi,4,gl.UNSIGNED_BYTE);at(P.a.bw,B.bw,4,gl.UNSIGNED_BYTE,true);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,B.ix);gl.drawElements(gl.TRIANGLES,D.idx.length,gl.UNSIGNED_SHORT,0)};
  const off=q=>{for(const k in q.a)gl.disableVertexAttribArray(q.a[k])};
  // Boden und weicher Schatten
- gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);light(Q);gl.uniform4fv(Q.sh,[0,0,0,0]);gl.uniform1f(Q.shade,0);gl.uniform1f(Q.disc,1.7);{const b=B.box;at(Q.a.c,b.v,3,gl.FLOAT,false,24,0);at(Q.a.n,b.v,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);const g=block([0,-.012,0],[1.7,.01,1.7],'floor');for(const k of['X','Y','Z','O'])gl.uniform3fv(Q[k],g[k]);gl.uniform4fv(Q.h,g.h);gl.uniform3fv(Q.col,c.floor);gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_SHORT,0);gl.disable(gl.CULL_FACE)}
+ gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);light(Q);gl.uniform4fv(Q.sh,[0,0,0,0]);gl.uniform1f(Q.shade,0);gl.uniform1f(Q.disc,1.7);{const b=B.box;at(Q.a.c,b.v,3,gl.FLOAT,false,24,0);at(Q.a.n,b.v,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);const g=block([0,-.012,0],[1.7,.01,1.7],'floor');for(const k of['X','Y','Z','O'])gl.uniform3fv(Q[k],g[k]);gl.uniform4fv(Q.h,g.h);gl.uniform3fv(Q.col,c.floor);gl.enable(gl.CULL_FACE);gl.cullFace(mir?gl.BACK:gl.FRONT);gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_SHORT,0);gl.disable(gl.CULL_FACE)}
  gl.disable(gl.DEPTH_TEST);gl.enable(gl.STENCIL_TEST);for(let i=0;i<4;i++){gl.stencilFunc(gl.NOTEQUAL,i+1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);const k=.1+.09*i,sh=[(v.R[0]*.35-v.F[0]*.1)*(k*2.4),0,(v.R[2]*.35-v.F[2]*.1)*(k*2.4),1],a=.075;light(Q);things(sh,a);off(Q);light(P);human(sh,a);off(P)}
  gl.disable(gl.STENCIL_TEST);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
  light(P);for(const k of['body','wear','hit','hair'])gl.uniform3fv(P[k],c[k]);gl.uniform1f(P.fem,1-sex);const T=[[tex.n[sex],'nm'],[tex.l,'lm'],[hits(e),'hm']];T.forEach(([t,n],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(P[n],i)});gl.activeTexture(gl.TEXTURE0);
- gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);human([0,0,0,0],0);gl.disable(gl.CULL_FACE);off(P);light(Q);things([0,0,0,0],0);off(Q);return r}
+ gl.enable(gl.CULL_FACE);gl.cullFace(mir?gl.FRONT:gl.BACK);human([0,0,0,0],0);gl.disable(gl.CULL_FACE);off(P);light(Q);things([0,0,0,0],0);off(Q);return r}
 // Zeichnet Übung e in Position p auf eine sichtbare Leinwand
-function draw(c,e,p,dy){if(!ok||gl.isContextLost())return false;const d=min(2,window.devicePixelRatio||1),w=Math.round((c.clientWidth||104)*d),h=Math.round((c.clientHeight||92)*d);if(!w||!h)return false;if(c.width!=w||c.height!=h){c.width=w;c.height=h}const r=paint(e,p,w,h,dy);const x=c.getContext('2d');x.clearRect(0,0,w,h);x.drawImage(cv,0,0,w,h,0,0,w,h);c.miss=r.miss;return true}
+function draw(c,e,p,dy,mir){if(!ok||gl.isContextLost())return false;const d=min(2,window.devicePixelRatio||1),w=Math.round((c.clientWidth||104)*d),h=Math.round((c.clientHeight||92)*d);if(!w||!h)return false;if(c.width!=w||c.height!=h){c.width=w;c.height=h}const r=paint(e,p,w,h,dy,mir);c.rig=r;const x=c.getContext('2d');x.clearRect(0,0,w,h);x.drawImage(cv,0,0,w,h,0,0,w,h);c.miss=r.miss;return true}
 // Vorschaubilder: erst zeichnen, wenn sie in die Nähe des Bildschirms kommen, und nie zu viele auf einmal
 let state=0,wait=[],run=0;const EXS={};
 const work=()=>{run=0;const t=performance.now();while(wait.length&&performance.now()-t<9){const c=wait.shift();if(c.isConnected&&!c.done&&c.clientWidth)c.done=draw(c,EXS[c.dataset.ex],+c.dataset.at,0)}if(wait.length)run=requestAnimationFrame(work)};
@@ -269,9 +275,9 @@ const start=()=>load().then(()=>{state=1;new MutationObserver(scan).observe(docu
 const flat=(e,p)=>`<svg viewBox="0 -14 ${p==1?360:340} 306" aria-hidden="true">${scene(e,p)}</svg>`;
 const pic=(e,p)=>{EXS[e.id]=e;return state<0?flat(e,p):`<canvas class="pic" data-ex="${e.id}" data-at="${p}" aria-hidden="true"></canvas>`};
 // Bühne: Leinwand neben der Zeichnung, mit dem Finger drehbar
-function stage(svg,cv2){let turn=0,id=null,e0=null,p0=0;const show=(e,p)=>{if(e!=e0)turn=0;e0=e;p0=p;const f=state<0;svg.toggleAttribute('hidden',!f);cv2.hidden=f;if(f)svg.innerHTML=scene(e,p);else if(state)draw(cv2,e,p,turn)};
- let x0;cv2.addEventListener('pointerdown',e=>{id=e.pointerId;x0=e.clientX;try{cv2.setPointerCapture(id)}catch{}});cv2.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;turn-=(e.clientX-x0)*.011;x0=e.clientX;draw(cv2,e0,p0,turn)});for(const n of['pointerup','pointercancel'])cv2.addEventListener(n,()=>id=null);
- cv2.addEventListener('keydown',e=>{const k={ArrowLeft:.3,ArrowRight:-.3}[e.key];if(k){e.preventDefault();turn+=k;draw(cv2,e0,p0,turn)}});
- addEventListener('ex3d',()=>e0&&show(e0,p0));new ResizeObserver(()=>e0&&state==1&&draw(cv2,e0,p0,turn)).observe(cv2);return show}
+function stage(svg,cv2){let turn=0,id=null,e0=null,p0=0,m0=false;const show=(e,p,m=false)=>{if(e!=e0)turn=0;e0=e;p0=p;m0=m;const f=state<0;svg.toggleAttribute('hidden',!f);cv2.hidden=f;if(f)svg.innerHTML=scene(e,p);else if(state)draw(cv2,e,p,turn,m)};
+ let x0;cv2.addEventListener('pointerdown',e=>{id=e.pointerId;x0=e.clientX;try{cv2.setPointerCapture(id)}catch{}});cv2.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;turn-=(e.clientX-x0)*.011;x0=e.clientX;draw(cv2,e0,p0,turn,m0)});for(const n of['pointerup','pointercancel'])cv2.addEventListener(n,()=>id=null);
+ cv2.addEventListener('keydown',e=>{const k={ArrowLeft:.3,ArrowRight:-.3}[e.key];if(k){e.preventDefault();turn+=k;draw(cv2,e0,p0,turn,m0)}});
+ addEventListener('ex3d',()=>e0&&show(e0,p0,m0));new ResizeObserver(()=>e0&&state==1&&draw(cv2,e0,p0,turn,m0)).observe(cv2);return show}
 addEventListener('ex3d',()=>{if(state==1)redo()});
-return{X3,draw,load,start,pic,stage,get ok(){return ok}}})();
+return{X3,T:{rx,ry,rz,mul,app,add,sub,sc,mixv,nor,sg2,foot,L1,HIPS},draw,load,start,pic,stage,get ok(){return ok}}})();
