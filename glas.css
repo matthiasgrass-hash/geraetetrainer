@@ -77,6 +77,27 @@
 @media(min-width:800px){.wk{grid-template-columns:1fr 1.6fr}}
 @media(prefers-reduced-transparency:reduce){:root:not([data-look=light]){--glass:#26333e}:root[data-look=light]{--glass:#fff}}
 
+/* Kulisse hinter der 3D-Figur */
+:root{--kul:url(bg/k-studio-m.webp);--kv:linear-gradient(rgba(8,16,28,.12),transparent 30%,transparent 66%,rgba(6,12,22,.62) 92%),radial-gradient(60% 46% at 50% 44%,rgba(110,175,225,.2),transparent)}
+:root[data-look=light]{--kul:url(bg/k-studio-f.webp);--kv:linear-gradient(rgba(255,255,255,.2),transparent 30%,transparent 66%,rgba(255,252,255,.8) 91%),radial-gradient(60% 46% at 50% 44%,rgba(120,95,135,.2),transparent)}
+:root[data-kul=berge]{--kul:url(bg/k-berge-m.webp)}:root[data-kul=berge][data-look=light]{--kul:url(bg/k-berge-f.webp)}
+:root[data-kul=strand]{--kul:url(bg/k-strand-m.webp)}:root[data-kul=strand][data-look=light]{--kul:url(bg/k-strand-f.webp)}
+:root[data-kul=wald]{--kul:url(bg/k-wald-m.webp)}:root[data-kul=wald][data-look=light]{--kul:url(bg/k-wald-f.webp)}
+:root[data-kul=stadt]{--kul:url(bg/k-stadt-m.webp)}:root[data-kul=stadt][data-look=light]{--kul:url(bg/k-stadt-f.webp)}
+:root:root:root{
+&:not([data-kul=glas]) #fig{background:var(--kv),var(--kul) 50% 50%/cover no-repeat,var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1.5px 1px rgba(255,255,255,.6),0 16px 34px rgba(8,12,26,.24)}
+&:not([data-kul=glas]) #fig>p{color:var(--ink)}
+& :is(#turn,#kbtn){background:var(--gk);box-shadow:var(--gkr);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4)}
+& #side{padding:5px 13px;border-radius:16px;background:var(--gk);box-shadow:var(--gkr);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+& #fig.wahl>p{visibility:hidden}
+}
+#kbtn{position:absolute;left:16px;top:76px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:0;color:var(--ink)}#kbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.fig.star #kbtn{visibility:hidden}
+#kul{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:10px 8px 8px;border-radius:22px;background:var(--barbg);box-shadow:var(--gkr)}
+#kul[hidden]{display:none}#kul::-webkit-scrollbar{display:none}
+#kul button{flex:0 0 70px;display:grid;justify-items:center;gap:6px;padding:3px 0 0;border:0;background:none;color:var(--ink);font:inherit;font-size:12px;line-height:1.2}
+#kul i{display:block;width:58px;height:58px;border-radius:18px;background:var(--page);background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 1.5px 0 rgba(255,255,255,.6);transition:transform .2s}
+#kul button[aria-pressed=true]{font-weight:600}#kul button[aria-pressed=true] i{outline:2.5px solid var(--mark);outline-offset:2px}#kul button:active i{transform:scale(.94)}
+
 /* Mann und Frau: Porträts in gewölbten Glaskacheln */
 :root{--gk:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.07) 48%,rgba(255,255,255,.18));--gkr:inset 0 0 0 1px rgba(255,255,255,.26),inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -8px 14px rgba(255,255,255,.08);
 --ga:radial-gradient(90% 60% at 50% 108%,rgba(140,225,255,.95),transparent),linear-gradient(165deg,rgba(110,190,255,.85),rgba(24,98,214,.8) 55%,rgba(20,86,200,.75));--gar:inset 0 0 0 1px rgba(190,230,255,.6),inset 0 1.5px 1px rgba(255,255,255,.85),0 5px 18px rgba(40,140,255,.5)}
