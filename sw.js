@@ -1,11 +1,11 @@
 /* Offline-Betrieb: Alle Dateien werden beim ersten Start gespeichert und danach von dort geladen.
    Bei jeder Änderung an der App die Nummer in CACHE und VERSION in app.js erhöhen,
    sonst sehen installierte Geräte sie nicht. */
-const CACHE = 'geraetetrainer-v36';
+const CACHE = 'geraetetrainer-v37';
 // Rezeptbilder ändern sich kaum und bleiben über Updates hinweg gespeichert. Bei neuen Bildern die Nummer erhöhen.
 const PICS = 'geraetetrainer-bilder-1';
 const FOTOS = Array.from({ length: 16 }, (_, i) => `rezepte/${i + 1}.webp`);
-const SHELL = ['./', 'index.html', 'style.css', 'glas.css', 'data.js', 'food.js', 'skin.js', 'recipes.js', 'scene.js', 'home.js', 'dance.js', 'animals.js', 'figure3d.js', 'ex3d.js', 'relief/relief3d.bin', 'relief/relief-male.webp', 'relief/relief-female.webp', 'relief/relief-lum.webp', 'relief/relief-id.png', 'body3d.bin', 'gustav3d.bin',
+const SHELL = ['./', 'index.html', 'style.css', 'glas.css', 'data.js', 'food.js', 'skin.js', 'recipes.js', 'essen.js', 'tagebuch.js', 'scene.js', 'home.js', 'dance.js', 'animals.js', 'figure3d.js', 'ex3d.js', 'relief/relief3d.bin', 'relief/relief-male.webp', 'relief/relief-female.webp', 'relief/relief-lum.webp', 'relief/relief-id.png', 'body3d.bin', 'gustav3d.bin',
   'app.js', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/figur-192.png', 'icons/figur-512.png', 'icons/favicon.png', 'icons/mann.webp', 'icons/frau.webp',
   ...['see','zen','licht','glas','kugel','k-studio','k-berge','k-strand','k-wald','k-stadt'].flatMap(n => ['m', 'f', 'm-k', 'f-k'].map(k => `bg/${n}-${k}.webp`)),

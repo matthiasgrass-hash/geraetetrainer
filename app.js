@@ -143,12 +143,12 @@ function rest(t){bar('<span>Pause</span><b></b><button data-p>+30 s</button><but
 let first=true;
 let dock=()=>{};
 function route(){
- const h=location.hash.slice(1)||'start',e=by[h],W=[...WORK,...STUDIO].find(w=>w.id==h),v=e?'ex':W?'work':h=='geraete'||h=='zuhause'?'all':h=='training'?'log':h=='ernaehrung'||h=='haut'?'food':'body';
+ const h=location.hash.slice(1)||'start',e=by[h],W=[...WORK,...STUDIO].find(w=>w.id==h),v=e?'ex':W?'work':h=='geraete'||h=='zuhause'?'all':h=='training'?'log':h=='ernaehrung'||h=='haut'||h=='tagebuch'?'food':'body';
  for(const k of['body','all','food','log','ex','work'])$('v-'+k).hidden=k!=v;
  if(!e){if(!W)back=h;cur=null}
  if(run&&!(W&&run.W==W)){if(W||run.over)quit();else hold(true)}
  document.querySelectorAll('nav a').forEach((a,i)=>{const on=(v=='work'?1:v=='ex'?(back=='geraete'||back=='zuhause'||/^[ws]-/.test(back)?1:back=='training'?3:0):['body','all','food','log'].indexOf(v))==i;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});dock();
- if(e){showEx(e);scrollTo(0,0)}else if(v=='body'){const pick=MUS[h];if(pick)mus=h;showMuscle();if(pick&&!first)$('hits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<800?'center':'nearest'});else scrollTo(0,0)}else{if(v=='all')setPlace(h=='zuhause');else if(v=='work')showWork(W);else if(v=='food')skin(h=='haut');else logs();scrollTo(0,0)}
+ if(e){showEx(e);scrollTo(0,0)}else if(v=='body'){const pick=MUS[h];if(pick)mus=h;showMuscle();if(pick&&!first)$('hits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<800?'center':'nearest'});else scrollTo(0,0)}else{if(v=='all')setPlace(h=='zuhause');else if(v=='work')showWork(W);else if(v=='food')skin(h=='haut'?2:h=='tagebuch'?1:0);else logs();scrollTo(0,0)}
  first=false}
 // ---------- Ernährung ----------
 let days,tipp,today,rez,week,ropen=false,food={z:isWoman()?'fit':'muskel',kg:70,p:2,f:[],s:'normal'}; // f = gespeicherte Rezepte (Nummer in RECIPES)
@@ -194,7 +194,7 @@ $('prot').innerHTML=[...FOOD.eiweiss].sort((a,b)=>b[2]-a[2]).map(([n,p,g,v])=>`<
 showTip();need();
 // ---------- Haut ----------
 function skinTyp(){const s=SKIN.typ[food.s];$('skn').textContent=(s.n=='Sensibel'?'Sensibl':s.n)+'e Haut';$('sku').innerHTML=s.t.map(x=>`<li>${ok}${x}</li>`).join('');document.querySelectorAll('#skt button').forEach(b=>{const on=b.dataset.s2==food.s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function skin(h){$('fo').hidden=h;$('sk').hidden=!h;$('fh').textContent=h?'Schöne Haut':'Ernährung';document.querySelectorAll('#fseg a').forEach((a,i)=>{const on=(i==1)==h;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
+function skin(h){$('fo').hidden=h!=0;$('ta').hidden=h!=1;$('sk').hidden=h!=2;$('fh').textContent=['Ernährung','Esstagebuch','Schöne Haut'][h];document.querySelectorAll('#fseg a').forEach((a,i)=>{const on=i==h;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
 $('skt').innerHTML=Object.entries(SKIN.typ).map(([k,s])=>`<button data-s2="${k}">${s.n}</button>`).join('');
 $('skt').onclick=e=>{const k=e.target.dataset.s2;if(k){food.s=k;keepFood();skinTyp()}};
 for(const[i,L]of[['skd',SKIN.tag],['sks',SKIN.sport],['skm',SKIN.mehr],['ski',SKIN.irrtum]])$(i).innerHTML=steps(L);
@@ -334,14 +334,14 @@ document.querySelectorAll('[data-look-set]').forEach(b=>b.onclick=()=>setLook(b.
 look(root.dataset.look||'dark');
 // ---------- Datensicherung ----------
 $('exp').onclick=async()=>{
- const d=new Date(),name=`shapeme-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,f=new File([JSON.stringify({app:'geraetetrainer',rows,food,cal:plans},null,1)],name,{type:'application/json'});
+ const d=new Date(),name=`shapeme-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,f=new File([JSON.stringify({app:'geraetetrainer',rows,food,cal:plans,ess:ESS.daten()},null,1)],name,{type:'application/json'});
  if(navigator.maxTouchPoints&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
  const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000)};
 $('imp').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- let r,fd,cx;try{const d=JSON.parse(await f.text());fd=d.food;cx=d.cal;if(d.app!='geraetetrainer')throw 0;r=d.rows.filter(x=>x&&typeof x.id=='string'&&by[x.ex]&&Number.isFinite(x.at)&&(x.fav===true||(Number.isFinite(x.kg)&&Number.isFinite(x.reps))))}catch{bar('<span>Das ist keine shapeMe-Sicherung. Wähl die Datei, die mit „shapeme-“ oder „geraetetrainer-“ beginnt.</span><button data-x>Schließen</button>');return}
+ let r,fd,cx,es;try{const d=JSON.parse(await f.text());fd=d.food;cx=d.cal;es=d.ess;if(d.app!='geraetetrainer')throw 0;r=d.rows.filter(x=>x&&typeof x.id=='string'&&by[x.ex]&&Number.isFinite(x.at)&&(x.fav===true||(Number.isFinite(x.kg)&&Number.isFinite(x.reps))))}catch{bar('<span>Das ist keine shapeMe-Sicherung. Wähl die Datei, die mit „shapeme-“ oder „geraetetrainer-“ beginnt.</span><button data-x>Schließen</button>');return}
  const n=r.filter(x=>!rows.some(y=>y.id==x.id));
- try{save(rows.concat(n));if(fd){takeFood(fd);$('bkg').value=de(food.kg);keepFood();recipe()}const c=okPlans(cx).filter(p=>!plans.some(q=>q.id==p.id));if(c.length)keepPlans(plans.concat(c));bar(`<span>${n.length+c.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
+ try{save(rows.concat(n));if(fd){takeFood(fd);$('bkg').value=de(food.kg);keepFood();recipe()}const c=okPlans(cx).filter(p=>!plans.some(q=>q.id==p.id));if(c.length)keepPlans(plans.concat(c));const m=es?ESS.laden(es):0;bar(`<span>${n.length+c.length+m} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
 // Leiste unten: Kacheln wachsen unter dem Finger, die Nachbarn rücken zur Seite; Loslassen öffnet den Bereich
 {const nav=document.querySelector('nav'),L=[...nav.children];let from=null,moved=false,at=-1;
  const near=x=>{const r=nav.getBoundingClientRect();return max0((x-r.left)/r.width*L.length-.5)},max0=v=>Math.max(0,Math.min(L.length-1,v));
@@ -357,7 +357,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  nav.ondragstart=nav.oncontextmenu=e=>e.preventDefault();dock()}
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=36,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=37,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
@@ -381,6 +381,8 @@ if(sw){
    n.addEventListener('statechange',()=>{if(n.state=='redundant'&&!ready)stop('Das Update wurde nicht vollständig geladen. Versuch es noch einmal.')});
   }catch{stop('Keine Verbindung. Prüf dein Internet und versuch es noch einmal.')}};
 }else $('upd').onclick=()=>location.reload();
+// Werkzeuge für das Esstagebuch (tagebuch.js)
+window.APP={$,esc,de,num,ymd,noon,food,weight,bar,fail,rezept:()=>rez,spaeter:ms=>undoT=setTimeout(()=>bar(''),ms)};
 }
 // Übungen in 3D nachladen, sobald die Startseite steht
 EX3.start();

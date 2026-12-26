@@ -15,3 +15,7 @@ Die App braucht diesen Ordner nicht.
 ## Muskelrelief der Übungsfiguren
 `python muskeln.py` (braucht zusätzlich `rtree`) baut die Dateien in `relief/`: Normalen je Figur, Furchen, Muskelnummern und die UV-Punkte.
 Jeder Muskel steht dort als Faserbündel mit Ansatz, Mitte und Ende. `ex3d.js` setzt die Körper damit in die Haltungen der Übungen.
+
+## Esstagebuch
+`essen.js` enthält die Lebensmittel (eine Zeile je Eintrag, Aufbau steht oben in der Datei), `tagebuch.js` die Bedienung.
+Fotos wertet Google Gemini aus, mit dem eigenen Schlüssel der Person. Niemals einen Schlüssel in dieses Repo legen: Es ist öffentlich.
