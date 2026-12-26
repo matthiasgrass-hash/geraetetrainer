@@ -19,3 +19,6 @@ Jeder Muskel steht dort als Faserbündel mit Ansatz, Mitte und Ende. `ex3d.js` s
 ## Esstagebuch
 `essen.js` enthält die Lebensmittel (eine Zeile je Eintrag, Aufbau steht oben in der Datei), `tagebuch.js` die Bedienung.
 Fotos wertet Google Gemini aus, mit dem eigenen Schlüssel der Person. Niemals einen Schlüssel in dieses Repo legen: Es ist öffentlich.
+
+## App-Symbol
+`node tools/appsymbol.js ORDNER` rendert beide Muskelfiguren, `python tools/appsymbol.py ORDNER` setzt daraus alle Größen in `icons/` zusammen, auch die Fassung für runde Symbole.
