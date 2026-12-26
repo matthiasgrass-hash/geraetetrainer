@@ -141,12 +141,13 @@ function rest(t){bar('<span>Pause</span><b></b><button data-p>+30 s</button><but
  const up=()=>{const s=Math.ceil((end-Date.now())/1000);if(s<=0){bar('<span>Pause vorbei. Nächster Satz!</span><button data-x>Schließen</button>');return}$('bar').querySelector('b').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};up();if(end)tick=setInterval(up,250)}
 // ---------- Navigation ----------
 let first=true;
+let dock=()=>{};
 function route(){
  const h=location.hash.slice(1)||'start',e=by[h],W=[...WORK,...STUDIO].find(w=>w.id==h),v=e?'ex':W?'work':h=='geraete'||h=='zuhause'?'all':h=='training'?'log':h=='ernaehrung'||h=='haut'?'food':'body';
  for(const k of['body','all','food','log','ex','work'])$('v-'+k).hidden=k!=v;
  if(!e){if(!W)back=h;cur=null}
  if(run&&!(W&&run.W==W)){if(W||run.over)quit();else hold(true)}
- document.querySelectorAll('nav a').forEach((a,i)=>{const on=(v=='work'?1:v=='ex'?(back=='geraete'||back=='zuhause'||/^[ws]-/.test(back)?1:back=='training'?3:0):['body','all','food','log'].indexOf(v))==i;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('nav a').forEach((a,i)=>{const on=(v=='work'?1:v=='ex'?(back=='geraete'||back=='zuhause'||/^[ws]-/.test(back)?1:back=='training'?3:0):['body','all','food','log'].indexOf(v))==i;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});dock();
  if(e){showEx(e);scrollTo(0,0)}else if(v=='body'){const pick=MUS[h];if(pick)mus=h;showMuscle();if(pick&&!first)$('hits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<800?'center':'nearest'});else scrollTo(0,0)}else{if(v=='all')setPlace(h=='zuhause');else if(v=='work')showWork(W);else if(v=='food')skin(h=='haut');else logs();scrollTo(0,0)}
  first=false}
 // ---------- Ernährung ----------
@@ -327,9 +328,22 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  let r,fd,cx;try{const d=JSON.parse(await f.text());fd=d.food;cx=d.cal;if(d.app!='geraetetrainer')throw 0;r=d.rows.filter(x=>x&&typeof x.id=='string'&&by[x.ex]&&Number.isFinite(x.at)&&(x.fav===true||(Number.isFinite(x.kg)&&Number.isFinite(x.reps))))}catch{bar('<span>Das ist keine shapeMe-Sicherung. Wähl die Datei, die mit „shapeme-“ oder „geraetetrainer-“ beginnt.</span><button data-x>Schließen</button>');return}
  const n=r.filter(x=>!rows.some(y=>y.id==x.id));
  try{save(rows.concat(n));if(fd){takeFood(fd);$('bkg').value=de(food.kg);keepFood();recipe()}const c=okPlans(cx).filter(p=>!plans.some(q=>q.id==p.id));if(c.length)keepPlans(plans.concat(c));bar(`<span>${n.length+c.length} neue Einträge geladen</span><button data-x>Schließen</button>`)}catch{fail()}};
+// Leiste unten: Kacheln wachsen unter dem Finger, die Nachbarn rücken zur Seite; Loslassen öffnet den Bereich
+{const nav=document.querySelector('nav'),L=[...nav.children];let from=null,moved=false,at=-1;
+ const near=x=>{const r=nav.getBoundingClientRect();return max0((x-r.left)/r.width*L.length-.5)},max0=v=>Math.max(0,Math.min(L.length-1,v));
+ dock=x=>{const c=x==null?L.findIndex(a=>a.classList.contains('on')):near(x);nav.classList.toggle('zieh',x!=null);
+  L.forEach((a,i)=>{const d=i-c,z=c<0?0:Math.max(0,1-Math.abs(d));a.style.setProperty('--z',z.toFixed(3));a.style.setProperty('--x',(c<0||Math.abs(d)>=2?0:Math.sign(d)*5*(1-z)*(2-Math.max(1,Math.abs(d)))).toFixed(1)+'px')})};
+ nav.onpointerdown=e=>{if(e.button)return;from=e.clientX;moved=false;at=Math.round(near(from));dock(from)};
+ nav.onpointermove=e=>{if(from==null){if(e.pointerType=='mouse')dock(e.clientX);return}
+  if(!moved&&Math.abs(e.clientX-from)>10){moved=true;nav.setPointerCapture(e.pointerId)}dock(e.clientX);const n=Math.round(near(e.clientX));if(n!=at){at=n;navigator.vibrate?.(8)}};
+ nav.onpointerup=e=>{const r=nav.getBoundingClientRect(),go=from!=null&&e.clientY>r.top-60&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey;from=null;dock();if(go)location.hash=L[at].hash};
+ nav.onpointercancel=()=>{from=null;moved=false;dock()};nav.onpointerleave=()=>{if(from==null)dock()};
+ // Manche Browser schlucken nach einem Wisch den Klick, darum öffnet schon das Loslassen. Nach dem Ziehen zählt nur die Kachel beim Loslassen
+ nav.addEventListener('click',e=>{if(moved&&e.detail){e.preventDefault();moved=false}},true);
+ nav.ondragstart=nav.oncontextmenu=e=>e.preventDefault();dock()}
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=31,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=32,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}

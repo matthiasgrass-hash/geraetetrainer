@@ -9,7 +9,7 @@
 --lift:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px rgba(4,8,14,.28);--scene:radial-gradient(80% 75% at 62% 20%,rgba(126,186,218,.62),rgba(52,96,126,.5) 55%,transparent),#18222b;
 --soft:rgba(255,255,255,.1);--in:inset 0 1px 0 rgba(255,255,255,.14);--golift:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(18,92,192,.35);--off:rgba(255,255,255,.2);
 --tick:rgba(255,255,255,.45);--mark:#6fd6ff;--markglow:rgba(80,190,255,.75);--lens:linear-gradient(160deg,rgba(255,255,255,.3),rgba(120,190,240,.12) 45%,rgba(60,150,240,.42));--lensedge:rgba(255,255,255,.38);--lensglow:inset 0 0 14px rgba(255,255,255,.2),0 0 26px rgba(47,150,255,.35);
---navbg:rgba(40,56,70,.93);--barbg:rgba(48,64,78,.97);--veg:linear-gradient(90deg,#c4d8ff,#8aa4f0);--ok:#5fd0ff;--okbg:#1c78d4;--c1:#2f9dff;--c2:#1c62c8;--c3:#d9f4ff;--rest:rgba(255,255,255,.07);--tipbg:#fff;--tipink:#14212c}
+--barbg:rgba(48,64,78,.97);--veg:linear-gradient(90deg,#c4d8ff,#8aa4f0);--ok:#5fd0ff;--okbg:#1c78d4;--c1:#2f9dff;--c2:#1c62c8;--c3:#d9f4ff;--rest:rgba(255,255,255,.07);--tipbg:#fff;--tipink:#14212c}
 /* Frau: viel Weiß, zurückhaltender Flieder; Beere nur für Auswahl und Muskel */
 :root[data-look=light]{--bg:#faf7fb;--mute:#64586c;--line:rgba(90,60,105,.13);--link:#8c2a72;
 --fig:#f7f4f8;--figwear:#cdc0d6;--hit:#c23a90;--leg:#6b5a80;--leg2:#4d3f60;--steel:#b3a3c0;--pad:#544563;--deep:#c5b4d0;--cable:#776688;
@@ -19,7 +19,7 @@
 --lift:inset 0 1px 0 #fff,0 0 0 1px rgba(110,75,125,.05),0 14px 32px rgba(84,56,98,.09);--scene:radial-gradient(80% 75% at 62% 20%,#e2d0e9,rgba(236,226,241,.75) 58%,transparent),#f7f2f9;
 --soft:rgba(255,255,255,.72);--in:inset 0 1px 0 #fff,0 0 0 1px rgba(100,65,115,.09);--golift:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px rgba(110,40,90,.2);--off:rgba(100,88,108,.42);
 --tick:rgba(90,65,105,.4);--mark:#9b3a7d;--markglow:rgba(155,58,125,.25);--lens:linear-gradient(160deg,#fff,rgba(246,238,248,.85) 50%,rgba(226,203,226,.8));--lensedge:#fff;--lensglow:0 0 0 1px rgba(100,65,115,.13),0 8px 22px rgba(100,50,95,.15);
---navbg:rgba(255,254,255,.95);--barbg:rgba(255,255,255,.98);--veg:linear-gradient(90deg,#ddd5e8,#a596bd);--ok:#93336f;--okbg:#93336f;--c1:#b2609d;--c2:#c9b3dc;--c3:#7d2a63;--rest:rgba(90,60,105,.05);--tipbg:#4a3a57;--tipink:#fff}
+--barbg:rgba(255,255,255,.98);--veg:linear-gradient(90deg,#ddd5e8,#a596bd);--ok:#93336f;--okbg:#93336f;--c1:#b2609d;--c2:#c9b3dc;--c3:#7d2a63;--rest:rgba(90,60,105,.05);--tipbg:#4a3a57;--tipink:#fff}
 :root:root:root{
 & body{font-family:Outfit,Inter,system-ui,sans-serif;font-size:17px}
 & body::before{inset:-10%;background:var(--page)}
@@ -56,7 +56,7 @@
 & input[type=range]::-moz-range-thumb{width:28px;height:54px;border-radius:13px;border:1px solid var(--lensedge);background:linear-gradient(var(--mark),var(--mark)) 50%/2px 28px no-repeat,var(--lens)}
 & .ctl button{border-radius:50%}
 /* Leisten */
-& nav{border:0;border-radius:30px;background:var(--navbg);box-shadow:var(--lift)}& nav a.on{color:var(--ink)}& nav .on svg{color:#fff}& nav a{font-weight:400;font-size:14px}& nav svg{border-radius:18px;stroke-width:1.8}
+& nav{border:0;border-radius:30px}& nav a.on{color:var(--ink)}& nav a{font-weight:400;font-size:14px}
 & #bar{border:0;border-radius:24px;background:var(--barbg)}
 /* Balken: leuchtender Teil und schraffierter Rest */
 & .wbar{height:26px;border-radius:13px;background:var(--hatch)}& .wbar i{border-radius:13px;background:var(--glow);box-shadow:0 0 18px var(--markglow)}
@@ -76,3 +76,22 @@
 .wk .area{padding-bottom:0}.area svg{display:block;width:calc(100% + 40px);margin:0 -20px;height:auto}.area text{font:400 13px Outfit,sans-serif;fill:var(--ink);text-anchor:middle}
 @media(min-width:800px){.wk{grid-template-columns:1fr 1.6fr}}
 @media(prefers-reduced-transparency:reduce){:root:not([data-look=light]){--glass:#26333e}:root[data-look=light]{--glass:#fff}}
+
+/* Leiste unten: glänzende Glaskacheln, die unter dem Finger wachsen und in der Hauptfarbe leuchten */
+:root{
+& nav{--t:#1c7fe6;--t2:#5cc4ff;--gl:rgba(255,255,255,.1);--gl2:rgba(255,255,255,.2);--hi:rgba(255,255,255,.42);--rim:rgba(255,255,255,.34);--ic:#dbe8f2;
+ background:radial-gradient(70% 60% at 50% -22%,rgba(255,255,255,.26),transparent),linear-gradient(180deg,rgba(74,98,118,.8),rgba(28,42,56,.86) 55%,rgba(38,58,76,.86));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 -10px 18px rgba(120,190,240,.08),0 14px 30px rgba(4,8,14,.34);
+ -webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+&[data-look=light] nav{--t:#93336f;--t2:#d583bd;--gl:rgba(150,105,165,.13);--gl2:rgba(150,105,165,.24);--hi:rgba(255,255,255,.95);--rim:rgba(255,255,255,.95);--ic:#6a5278;
+ background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(247,240,250,.88) 55%,rgba(255,255,255,.93));box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.8),inset 0 -10px 18px rgba(170,120,185,.1),0 0 0 1px rgba(110,75,125,.07),0 14px 32px rgba(84,56,98,.16)}
+& nav a{--z:0;--x:0px;--p:min(100%,calc(150%*var(--z)));--q:clamp(0%,calc(500%*var(--z) - 125%),100%);height:86px;gap:7px;-webkit-tap-highlight-color:transparent}
+& nav svg,& nav .on svg{width:46px;height:46px;padding:11px;border-radius:15px;color:color-mix(in srgb,#fff var(--q),var(--ic));stroke-width:2;transform:translateX(var(--x)) scale(calc(1 + .3*var(--z)));transform-origin:50% 88%;
+ background:radial-gradient(95% 58% at 50% -6%,var(--hi),color-mix(in srgb,var(--hi) 30%,transparent) 96%,transparent 100%),radial-gradient(85% 55% at 50% 112%,color-mix(in srgb,var(--t2) var(--p),var(--gl2)),transparent),linear-gradient(180deg,color-mix(in srgb,var(--t) var(--p),var(--gl)),color-mix(in srgb,var(--t) var(--p),var(--gl2)));
+ box-shadow:inset 0 0 0 1px var(--rim),inset 0 1.5px 1px var(--rim),inset 0 -6px 10px rgba(255,255,255,.08),0 5px 12px rgba(10,14,30,.16),0 0 calc(28px*var(--z)) color-mix(in srgb,var(--t) calc(85%*var(--z)),transparent);
+ transition:transform .34s cubic-bezier(.3,1.55,.5,1),box-shadow .3s}
+&[data-look=light] nav a{--hi:color-mix(in srgb,rgba(255,255,255,.42) var(--p),rgba(255,255,255,.95));--rim:color-mix(in srgb,rgba(255,255,255,.45) var(--p),#fff)}
+& nav.zieh svg{transition-duration:.12s;transition-timing-function:ease-out}
+& nav a:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:24px}
+& nav a.on{font-weight:600}
+}
+@media(prefers-reduced-transparency:reduce){:root nav{background:#2a3b4a}:root[data-look=light] nav{background:#fff}}
