@@ -1,7 +1,7 @@
 /* Offline-Betrieb: Alle Dateien werden beim ersten Start gespeichert und danach von dort geladen.
    Bei jeder Änderung an der App die Nummer in CACHE und VERSION in app.js erhöhen,
    sonst sehen installierte Geräte sie nicht. */
-const CACHE = 'geraetetrainer-v34';
+const CACHE = 'geraetetrainer-v35';
 // Rezeptbilder ändern sich kaum und bleiben über Updates hinweg gespeichert. Bei neuen Bildern die Nummer erhöhen.
 const PICS = 'geraetetrainer-bilder-1';
 const FOTOS = Array.from({ length: 16 }, (_, i) => `rezepte/${i + 1}.webp`);
