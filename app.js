@@ -94,7 +94,7 @@ function showEx(e){
  const pt=/^p-\d$/.test(back)&&coach?.tage[back.slice(2)],px=pt&&pt.L?.find(x=>x.ex==e.id),pg=px&&`${pt.satz||pt.fix.r} × ${px.r}${e.side?' je Seite':''}`;
  $('facts').innerHTML=`<dt>${e.dehn?'Dehnt':'Hauptmuskel'}</dt><dd>${e.m.map(mn).join(', ')}</dd>${e.s.length?`<dt>${e.dehn?'Dehnt auch':'Arbeitet mit'}</dt><dd>${e.s.map(mn).join(', ')}</dd>`:''}<dt>Richtwert</dt><dd>${e.r.replace(' je Seite','')} ${e.kard?'Minuten':e.hold?'Sekunden':'Wiederholungen'}${e.side?' je Seite':''}</dd>${e.kard?`<dt>Tempo</dt><dd>So, dass du noch in kurzen Sätzen reden kannst</dd><dt>Verbrauch</dt><dd>Etwa ${de(Math.round(kcalMin(e)*3)*10)} kcal in 30 Minuten bei ${de(food.kg)} kg${alter()?` und ${alter()} Jahren`:''}, mittleres Tempo</dd>`:e.dehn?'<dt>Wann</dt><dd>Nach dem Training oder warm an freien Tagen</dd>':`${pg?`<dt>Dein Programm</dt><dd>${pg}</dd>`:''}<dt>Pause</dt><dd>${pauseS(e)} Sekunden zwischen den Sätzen</dd>`}`;
  $('set').innerHTML=e.set.map(x=>`<li>${ok}${x}</li>`).join('');$('do').innerHTML=e.do.map(x=>`<li>${x}</li>`).join('');$('bad').innerHTML=e.bad.map(x=>`<li>${no}${x}</li>`).join('');
- $('seth').textContent=e.home&&(!e.kard||e.id=='k-seil')?'Vorbereiten':'Gerät einstellen';$('kgf').hidden=$('gsafe').hidden=!!e.home;$('hsafe').hidden=!e.home||!!e.dehn||!!e.kard;$('ksafe').hidden=!e.kard;$('dsafe').hidden=!e.dehn;$('logh').textContent=e.kard?'Kardio eintragen':e.dehn?'Dehnung eintragen':'Satz eintragen';$('lf').classList.toggle('solo',!!e.home);$('save').textContent=e.kard?'Training speichern':'Satz speichern';$('rl').textContent=(e.kard?'Minuten':e.hold?'Sekunden gehalten':'Wiederholungen')+(e.side&&(e.dehn||!e.hold)?' je Seite':'');
+ $('seth').textContent=e.home&&(!e.kard||e.id=='k-seil')?'Vorbereiten':'Gerät einstellen';$('kgf').hidden=!!e.home;$('logh').textContent=e.kard?'Kardio eintragen':e.dehn?'Dehnung eintragen':'Satz eintragen';$('lf').classList.toggle('solo',!!e.home);$('save').textContent=e.kard?'Training speichern':'Satz speichern';$('rl').textContent=(e.kard?'Minuten':e.hold?'Sekunden gehalten':'Wiederholungen')+(e.side&&(e.dehn||!e.hold)?' je Seite':'');
  $('ktim').hidden=!e.kard;if(e.kard&&fresh){$('ktm').value=rows.find(r=>r.id=='fav-'+e.id)?.min||pt?.kard?.ex==e.id&&pt.kard.min||20}if(e.kard)ktNote();
  $('err').textContent='';if(fresh){clock=0;p=0;seite=false}frame();setPlay(play);fill();logs();
 }
@@ -245,7 +245,6 @@ const works=()=>{const me=isWoman()?'f':'m',rank=w=>w.g?0:1;$('wlh').textContent
  $('wlist').innerHTML=(ort=='geraete'?STUDIO:WORK).filter(w=>wo(w)==ort).filter(w=>!w.g||w.g==me).sort((a,b)=>rank(a)-rank(b)).map(w=>`<a href="#${w.id}">${EX3.pic(by[w.bild||w.L[1]],w.bild?.8:1)}<span><b>${w.n}</b>${w.i}<br>${w.kard?`Etwa ${mins(w)} Minuten`:`${w.L.length} Übungen${w.studio?'':`, etwa ${mins(w)} Minuten`}`}</span></a>`).join('')};
 $('wst').innerHTML=Object.entries(STUFEN).map(([k,s])=>`<button data-st="${k}">${s.n}</button>`).join('');
 $('wst').onclick=e=>{const k=e.target.dataset.st;if(k){stufe=k;try{localStorage.setItem('gt-stufe',k)}catch{}showWork(WK);works()}};
-const WSAFE=$('wsafe').textContent,DSAFE=$('dsafe').textContent,KSAFE=$('ksafe').textContent;
 const mmss=t=>`${Math.floor(t/60)}:${pad2(t%60)}`,spanne=t=>t%60?t<60?t+' s':mmss(t)+' min':t/60+' min';
 // Balken je Abschnitt: Breite = Dauer, Höhe = Anstrengung
 const profil=(P,at=-1)=>P.map((x,i)=>`<i class="${i==at?'on':i<at?'ok':''}" style="flex-grow:${x[0]};height:${10+x[2]*11}%"></i>`).join('');
@@ -254,11 +253,11 @@ function ablauf(P){const L=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[i+1],
 const lack=w=>w.L.filter(id=>!rows.some(r=>r.id=='fav-'+id));
 function showWork(w){WK=w;const s=zeit(w),D=!!w.dehn,K=!!w.kard,on=run&&run.W==w;
  $('wpre').hidden=!!on;$('wrun').hidden=!on||run.over;$('wdone').hidden=!on||!run.over;if(on)return;
- $('wn').textContent=w.n;$('wi').textContent=w.i;$('wsl').textContent=D?'Wie viel Zeit hast du?':'Wie fit bist du?';$('wsafe').textContent=D?DSAFE:K?KSAFE:WSAFE;$('wend').textContent=K?'Training beenden':D?'Dehnen beenden':'Workout beenden';$('wtrink').textContent=D?'Trink etwas und bleib noch einen Moment locker.':'Trink etwas und dehn dich kurz.';
+ $('wn').textContent=w.n;$('wi').textContent=w.i;$('wsl').textContent=D?'Wie viel Zeit hast du?':'Wie fit bist du?';$('wend').textContent=K?'Training beenden':D?'Dehnen beenden':'Workout beenden';$('wtrink').textContent=D?'Trink etwas und bleib noch einen Moment locker.':'Trink etwas und dehn dich kurz.';
  $('wger').hidden=!K||!!w.mix||w.L.length<2;$('wsl').hidden=$('wst').hidden=!!w.fix;$('wabl').hidden=!K;if(K){const P=w.ph(stufe);$('wprof').innerHTML=profil(P);$('wab').innerHTML=ablauf(P).map(([a,b,c])=>`<li><b>${a}</b><span><strong>${b}</strong>${c}</span></li>`).join('');$('wgs').innerHTML=w.L.map(id=>`<option value="${id}">${by[id].n}</option>`).join('');$('wgs').value=exOf(w)[0].id}
  if(K&&document.activeElement!=$('wka')&&document.activeElement!=$('wkg')){$('wka').value=alter()||'';$('wkg').value=de(food.kg);$('wkerr').textContent=''}$('wkoe').hidden=!K;if(K)koerper(w);
  $('wd').textContent=K?`Zusammen etwa ${mins(w)} Minuten, mit Aufwärmen und Auslaufen.`:D?`Jede Dehnung ${s.w} Sekunden halten, bei einseitigen Übungen je Seite.${s.r>1?` ${s.r} Runden.`:''} Zusammen etwa ${mins(w)} Minuten.`:`${s.r} Runden mit je ${s.w} Sekunden Übung und ${s.p} Sekunden Pause, etwa ${mins(w)} Minuten.`;
- $('wlev').hidden=$('wsafe').hidden=!!w.studio;$('wcard').hidden=!w.studio;$('wexh').textContent=K?(w.mix?'Deine Geräte':'So geht die Bewegung'):'Übungen';$('wgo').disabled=false;$('wgo').textContent=K?'Kardio starten':D?'Dehnen starten':'Workout starten';
+ $('wlev').hidden=!!w.studio;$('wcard').hidden=!w.studio;$('wexh').textContent=K?(w.mix?'Deine Geräte':'So geht die Bewegung'):'Übungen';$('wgo').disabled=false;$('wgo').textContent=K?'Kardio starten':D?'Dehnen starten':'Workout starten';
  if(w.studio){$('wct').textContent='So baust du Muskeln auf';$('wtips').innerHTML=w.tip.map(x=>`<li>${ok}${x}</li>`).join('');const all=!lack(w).length;$('wgo').disabled=all;$('wgo').textContent=all?'Alle Übungen sind in deinem Plan':'In meinen Plan übernehmen'}
  $('wex').innerHTML=exOf(w).map(e=>row(e,w.studio?e.r+(e.hold?' Sekunden':' Wiederholungen'):D?`${e.m.map(mn).join(', ')}<br>${s.w} Sekunden${e.side?' je Seite':''}`:undefined)).join('');
  document.querySelectorAll('#wst button').forEach(b=>{const on=b.dataset.st==stufe;b.textContent=LEV(w)[b.dataset.st].n;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
@@ -493,7 +492,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  nav.ondragstart=nav.oncontextmenu=e=>e.preventDefault();dock()}
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=43,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=44,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
