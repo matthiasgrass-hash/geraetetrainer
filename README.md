@@ -7,7 +7,7 @@ Web-App fürs Fitnessstudio: Muskel antippen, passendes Gerät finden und die ri
 - 28 Übungen an Maschinen und Kabelzug mit Einstellung, Schritten, Atmung und häufigen Fehlern
 - Eigener Plan, Satz-Tagebuch und Pausentimer
 - Läuft offline, sobald die App einmal geöffnet war
-- Einträge bleiben auf dem Gerät. Sichern und Übertragen unter Training → Datensicherung
+- Einträge bleiben auf dem Gerät. Sichern und Übertragen unter Menü → Datensicherung
 
 ## Auf den Homescreen
 
@@ -24,6 +24,7 @@ iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: i
 - `scene.js` Zeichnung und Bewegung der Geräte
 - `home.js` Übungen mit dem eigenen Körpergewicht und fertige Workouts mit Timer
 - `dehnen.js` Dehnübungen, fertige Dehnabläufe und ihre Haltungen in 3D
+- `kardio.js` Kardiogeräte, Programme mit Timer und ihre Bewegungen in 3D
 - `animals.js`, `gustav3d.bin` Verwandlung: Gorilla, Panda und Aura (Gorilla-Körper aus `tools/gustav.py`)
 - `figure3d.js`, `body3d.bin` drehbare 3D-Figur (Modell aus MakeHuman-Daten, CC0; siehe `tools/`)
 - `app.js` Bedienung und Speicher

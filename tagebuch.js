@@ -52,14 +52,14 @@ $('tl').onclick=e=>{const a=e.target.closest('[data-e]'),d=e.target.closest('[da
 // Formular für das Ziel
 let zs='m';const zsx=()=>document.querySelectorAll('#zs button').forEach(b=>{const on=b.dataset.v==zs;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 $('zs').onclick=e=>{if(e.target.dataset.v){zs=e.target.dataset.v;zsx()}};
-$('zauf').onclick=()=>{const f=$('zf'),o=f.hidden;f.hidden=!o;$('zauf').hidden=o;if(o){const p=ess.prof;zs=p?.s||(isWoman()?'f':'m');zsx();$('za').value=p?.a||'';$('zh').value=p?.h||'';$('zg').value=de(food.kg);$('zx').value=p?.x||1.6;$('ze').value=ess.ziel||'';$('zerr').textContent='';$('za').focus({preventScroll:true})}};
+$('zauf').onclick=()=>{const f=$('zf'),o=f.hidden;f.hidden=!o;$('zauf').hidden=o;if(o){const p=ess.prof;zs=p?.s||(isWoman()?'f':'m');zsx();$('za').value=p?.a||food.a||'';$('zh').value=p?.h||'';$('zg').value=de(food.kg);$('zx').value=p?.x||1.6;$('ze').value=ess.ziel||'';$('zerr').textContent='';$('za').focus({preventScroll:true})}};
 $('zf').oninput=()=>{$('zerr').textContent=''};
 const zu=()=>{$('zf').hidden=true;$('zauf').hidden=false;zeig()};$('zab').onclick=zu;
 $('zf').onsubmit=e=>{e.preventDefault();const er=t=>{$('zerr').textContent=t},ei=num('ze'),a=num('za'),h=num('zh'),g=num('zg');
  if(ei){if(!(ei>=1200&&ei<=6000))return er('Trag ein eigenes Ziel zwischen 1.200 und 6.000 kcal ein oder lass das Feld leer.');ess.ziel=Math.round(ei)}
  else{if(a<18)return er('Unter 18 brauchst du Energie zum Wachsen. Ein Kalorienziel besprichst du besser mit deiner Ärztin oder deinem Arzt. Das Tagebuch kannst du trotzdem nutzen.');
   if(!(a<=100))return er('Trag dein Alter ein.');if(!(h>=130&&h<=220))return er('Trag deine Größe in cm ein, zum Beispiel 178.');if(!(g>=30&&g<=250))return er('Trag ein Gewicht von 30 bis 250 kg ein.');
-  ess.ziel=0;ess.prof={a:Math.round(a),h:Math.round(h),s:zs,x:+$('zx').value};$('bkg').value=de(g);weight(g)}
+  ess.ziel=0;ess.prof={a:Math.round(a),h:Math.round(h),s:zs,x:+$('zx').value};$('bkg').value=de(g);food.a=ess.prof.a;weight(g)}
  if(!sichern())return er('Nicht gespeichert. Der Speicher ist voll.');zu()};
 
 // ---------- Lebensmittel finden ----------

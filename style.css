@@ -162,3 +162,6 @@ nav .on svg{background:var(--grad)}
 :root{--ex-wear:#27435a;--ex-hair:#2a2320;--ex-steel:#9fb2c0;--ex-pad:#2b3742;--ex-floor:#5c7687}[data-look=light]{--ex-wear:#5d4a6b;--ex-hair:#4a2f26;--ex-steel:#c9bfd2;--ex-pad:#6d5b7c;--ex-floor:#cdbfd8}
 .turn{margin:8px 0 0;text-align:center;font-size:14px;color:var(--mute)}.s3[hidden]+.turn{display:none}
 .uhr{display:grid;grid-template-columns:minmax(0,3fr) auto minmax(0,2fr);gap:0 10px;align-items:end;margin-top:12px}.uhr>b{line-height:52px;font-weight:500}.uhr select{width:100%;min-width:0;text-overflow:ellipsis}.uhr select:disabled{opacity:.45}
+.seg.four a{font-size:14px}#wger{margin:14px 0 4px}#wger select{width:100%}
+.prof{display:flex;align-items:flex-end;gap:2px;height:84px;margin:14px 0}.prof[hidden]{display:none}.prof i{flex:1 1 0;min-width:2px;border-radius:5px 5px 3px 3px;background:var(--grad);opacity:.8}#wprof2{height:44px;margin:12px 0 0}#wprof2 i{opacity:.3}#wprof2 .ok{opacity:.55}#wprof2 .on{opacity:1}
+.abl{list-style:none;padding:0;margin:0 0 26px}.abl li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--edge)}.abl b{font-weight:600}.abl strong{display:block;font-weight:500}.abl span{color:var(--mute);font-size:15px;line-height:1.45}.abl strong{color:var(--ink);font-size:16px}

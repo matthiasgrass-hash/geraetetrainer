@@ -73,6 +73,8 @@ function rig(o,sex,J,M,again=0){
  const out={sh:[],el:[],wr:[],ha:[],hp:[],kn:[],an:[],ax:[],hf:[]};
  if(o.knie){const[s,x,y,z,tief]=o.knie,l=len(sub(J[17],J[16]));if(tief)o.hip=[o.hip[0],0,z-Math.sqrt(max(0,l*l-(min(tief,y+l*.998)-y)**2))];const h=add(o.hip,app(o.R,[J[s?16:13][0],0,0]));o.hip=add(o.hip,[0,y+Math.sqrt(max(.01,l*l-(Math.abs(h[0])-Math.abs(x))**2-(h[2]-z)**2))-h[1],0]);
   for(const g of s==2?[0,1]:[s]){const X=g?-Math.abs(x):Math.abs(x),H=add(o.hip,app(o.R,[J[g?16:13][0],0,0]));o.leg[g]={th:sub([X,y,z],H),sh:[0,.02,-1],pole:[0,-1,.3],flex:52,...o.leg[g]}}}
+ // Laufband: Becken so hoch, dass der tiefere Fuß auf dem Band steht
+ if(o.lauf){const[y0,g,u]=o.lauf;let m=9;for(const s of[0,1]){const L=o.leg[s],i=s?16:13,A=add(add(o.hip,app(o.R,[J[i][0],0,0])),add(sc(nor(L.th),len(sub(J[i+1],J[i]))),sc(nor(L.sh),len(sub(J[i+2],J[i+1])))));for(const v of SOHLE){const q=add(A,app(L.R,v));m=min(m,q[1]-y0-g*q[2])}}o.hip=add(o.hip,[0,u-m,0])}
  if(o.stand){const L=o.leg[o.auf]||o.leg.find(l=>l.to&&l.floor!==undefined)||o.leg.find(l=>l.to),h=add(o.hip,app(o.R,[J[o.lang&&L==o.leg[0]?13:16][0],0,0])),l=len(sub(J[17],J[16]))+len(sub(J[18],J[17])),y=(L.floor!==undefined&&!o.toe?.122:L.to[1])-(o.lang&&L.R?.122+min(...SOHLE.map(v=>app(L.R,v)[1])):0)+Math.sqrt(max(0,(l*(o.lang?.9985:.994))**2-(h[0]-L.to[0])**2-(h[2]-L.to[2])**2));const d=(y-h[1])*o.stand;o.hip=add(o.hip,[0,d,0]);for(const A of o.arm)if(A.rel)A.to=add(A.to,[0,d,0])}
  // Liegestütze: Becken so weit vor, dass die Beine gestreckt sind oder die Knie auf der Matte bleiben
  if(o.str||o.kneel){const L=o.leg[1],l1=len(sub(J[17],J[16])),l=o.kneel?l1:(l1+len(sub(J[18],J[17])))*.998,h=add(o.hip,app(o.R,[J[16][0],0,0])),T=o.kneel?[-.09,.062,o.kneel]:[...L.to];

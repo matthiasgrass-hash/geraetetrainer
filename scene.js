@@ -70,6 +70,7 @@ const HAIR_M='M13.300-9.500C13.500-17 7-22 0-21.800C-10-22-17.500-15-17-5C-16.80
 const HAIR_W='M13.200-8C14-17 7-22 0-21.800C-10-22-17.500-15-17-5C-16.500 1-14 4-10 4Q-6 1-3.500-2Q2-6 5-13Q8-9.500 13.200-8Z';
 const isWoman=()=>document.documentElement.dataset.look=='light';
 function scene(e,p){
+ if(e.kard)p=.5-.5*Math.cos(p*2*Math.PI); // Kreisbewegung als Hin und Her
  const S=SC[e.id],hot=k=>e.m.includes(k),q={},B={...S.a,...S.b};for(const k in S.a)q[k]=lerp(S.a[k],B[k],p);
  const w=isWoman(),H=w?WOMAN:MAN,sk='var(--skin)',sk2='var(--skin2)',top='var(--shirt)',lg='var(--leg)',lg2='var(--leg2)',floor=L(10,284,350,284,3,'var(--deep)'),hk=w?.84:1;
  if(S.f)return front(S,q,p,w,H,hot,floor,hk);
