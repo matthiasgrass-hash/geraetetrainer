@@ -295,8 +295,12 @@ const turn=d=>{const[y,m]=cm.split('-').map(Number);cm=ymd(new Date(y,m-1+d,1)).
 $('cp').onclick=()=>turn(-1);$('cn').onclick=()=>turn(1);
 $('cg').onclick=e=>{const b=e.target.closest('[data-d]');if(b){cd=b.dataset.d;cal();$('cg').querySelector(`[data-d="${cd}"]`).focus({preventScroll:true})}};
 $('cadd').onclick=()=>{$('cf').hidden=false;$('cadd').hidden=true;$('ck').focus({preventScroll:true})};
-const shut=()=>{$('cf').hidden=true;$('ct').value='';$('cr').checked=false;cal()};$('cx').onclick=shut;
-$('cf').onsubmit=e=>{e.preventDefault();if(keepPlans(plans.concat({id:'c'+Date.now()+Math.random().toString(36).slice(2,7),d:cd,k:$('ck').value,t:$('ct').value,w:$('cr').checked,u:'',x:[],ok:[]})))shut()};
+// Eigene Uhrzeit-Auswahl: Das Fenster von Android schneidet bei großer Schrift Knöpfe ab
+$('ch').innerHTML='<option value="">Ohne Uhrzeit</option>'+Array.from({length:24},(_,i)=>`<option value="${pad2(i)}">${pad2(i)} Uhr</option>`).join('');
+$('cmin').innerHTML=Array.from({length:12},(_,i)=>`<option>${pad2(i*5)}</option>`).join('');
+const uhr=()=>{const n=!$('ch').value;$('cmin').disabled=n;if(n)$('cmin').value='00'};$('ch').onchange=uhr;uhr();
+const shut=()=>{$('cf').hidden=true;$('ch').value='';uhr();$('cr').checked=false;cal()};$('cx').onclick=shut;
+$('cf').onsubmit=e=>{e.preventDefault();if(keepPlans(plans.concat({id:'c'+Date.now()+Math.random().toString(36).slice(2,7),d:cd,k:$('ck').value,t:$('ch').value&&$('ch').value+':'+$('cmin').value,w:$('cr').checked,u:'',x:[],ok:[]})))shut()};
 $('cl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=cd;
  if('plan'in b.dataset)$('planh').scrollIntoView({behavior:soft()?'smooth':'auto',block:'start'});
  else if(b.dataset.ok)change(b.dataset.ok,p=>({ok:p.ok.includes(s)?p.ok.filter(x=>x!=s):[...p.ok,s]}));
@@ -366,7 +370,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  nav.ondragstart=nav.oncontextmenu=e=>e.preventDefault();dock()}
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=39,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=40,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
