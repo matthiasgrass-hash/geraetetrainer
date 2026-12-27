@@ -32,7 +32,15 @@ bad:['Nur mit den Armen ziehen.','Tief in die Hocke gehen statt die Hüfte nach 
 {id:'k-seil',n:'Seilspringen',alt:'Jump Rope',m:['waden'],s:['quads','schultern'],r:'5–15',T:560,met:11,cue:['Klein und leise springen','Das Seil aus den Handgelenken drehen','Blick nach vorn, Schultern locker'],
 set:['Mittig auf das Seil stellen: Die Griffe sollten etwa bis unter die Achseln reichen.','Feste Sportschuhe anziehen und auf einem leicht federnden Boden springen.','Genug Platz über und neben dir lassen.'],
 do:['Ellbogen nah am Körper, Hände etwa auf Hüfthöhe.','Das Seil nur aus den Handgelenken drehen.','Mit beiden Füßen wenige Zentimeter hoch springen und weich auf dem Vorfuß landen.','Am Anfang 30 Sekunden springen und 30 Sekunden pausieren.'],
-bad:['Zu hoch springen.','Mit den ganzen Armen kreisen.','Hart auf den Fersen landen.','Gleich lange am Stück springen. Die Waden müssen sich erst daran gewöhnen.']}];
+bad:['Zu hoch springen.','Mit den ganzen Armen kreisen.','Hart auf den Fersen landen.','Gleich lange am Stück springen. Die Waden müssen sich erst daran gewöhnen.']},
+{id:'k-walken',n:'Zügig gehen draußen',alt:'Walking',m:['waden','po'],s:['quads','beinbeuger'],r:'20–60',T:1100,met:4.3,frei:1,cue:['Ferse aufsetzen, über die Zehen abrollen','Arme schwingen locker mit','Aufrecht bleiben, Blick nach vorn'],
+set:['Bequeme Schuhe mit fester Sohle anziehen.','Eine Strecke suchen, auf der du ohne viele Stopps gehen kannst.','Bei Dunkelheit etwas Helles oder Reflektierendes tragen.'],
+do:['Die ersten Minuten gemütlich gehen, dann das Tempo steigern.','So zügig gehen, dass dir warm wird und du noch reden kannst.','Die Arme leicht beugen und gegengleich mitschwingen.','Für mehr Belastung eine Strecke mit Hügeln oder Treppen wählen.'],
+bad:['Die ganze Zeit auf das Handy schauen.','Schlendern statt gehen. Etwas schneller atmen darfst du.','Sehr große Schritte machen, um schneller zu werden. Besser kleinere und mehr davon.']},
+{id:'k-joggen',n:'Joggen draußen',alt:'Running',m:['quads','waden'],s:['beinbeuger','po'],r:'15–40',T:760,met:7.5,frei:1,cue:['Leise und kurz auftreten','Schultern locker, Arme schwingen mit','Gleichmäßig atmen'],
+set:['Laufschuhe anziehen, die gut passen.','Zum Anfang eine flache Strecke wählen, am besten auf Waldboden oder Parkwegen.','Bei Dunkelheit etwas Helles oder Reflektierendes tragen.'],
+do:['Fünf Minuten zügig gehen, dann langsam loslaufen.','So langsam laufen, dass du dich noch unterhalten kannst.','Kurze Schritte machen und den Fuß unter dem Körper aufsetzen.','Am Anfang abwechseln: 2 Minuten laufen, 1 Minute gehen.'],
+bad:['Zu schnell loslaufen.','Weit vor dem Körper mit gestrecktem Knie landen.','Jeden Tag laufen. Sehnen und Gelenke brauchen am Anfang einen Tag Pause dazwischen.']}];
 for(const e of KARDIO){e.home=e.kard=1;EX.push(e)}
 // ---------- Programme mit Timer ----------
 // ph(Stufe) liefert Abschnitte [Sekunden, Name, Anstrengung 1–10, Hinweis, Übung (nur Mix)]
@@ -41,7 +49,7 @@ const KZEIT={leicht:{n:'Einstieg'},mittel:{n:'Mittel'},schwer:{n:'Fit'}};
  ruhig=s=>[s,'Locker',3,'Weiterbewegen und durchatmen. Du kannst wieder in ganzen Sätzen reden.'],zug=s=>[s,'Zügig',7,'Nur noch kurze Sätze sind möglich. Die Technik bleibt sauber.'],voll=s=>[s,'Schnell',8,'Kurz und kräftig. Mehr als ein paar Wörter gehen nicht.'],
  mal=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat(),st=(k,a,b,c)=>({leicht:a,mittel:b,schwer:c})[k],G=['k-rudern','k-stair','k-laufen','k-gehen','k-cross','k-rad','k-ski'];
 WORK.push(
-{id:'w-k-basis',n:'Locker Ausdauer',i:'Gleichmäßiges Tempo, bei dem du dich noch unterhalten kannst.',kard:1,bild:'k-cross',L:['k-cross','k-rad','k-gehen','k-laufen','k-rudern','k-stair'],ph:k=>[warm(),[st(k,540,1080,1800),'Gleichmäßig',4,'Bleib in einem Tempo, bei dem du dich noch in ganzen Sätzen unterhalten kannst.'],aus()]},
+{id:'w-k-basis',n:'Locker Ausdauer',i:'Gleichmäßiges Tempo, bei dem du dich noch unterhalten kannst.',kard:1,bild:'k-cross',L:['k-cross','k-rad','k-gehen','k-laufen','k-rudern','k-stair','k-walken','k-joggen'],ph:k=>[warm(),[st(k,540,1080,1800),'Gleichmäßig',4,'Bleib in einem Tempo, bei dem du dich noch in ganzen Sätzen unterhalten kannst.'],aus()]},
 {id:'w-k-intervall',n:'Intervalle',i:'Eine Minute zügig, dann locker erholen.',kard:1,bild:'k-stair',L:['k-stair','k-rudern','k-laufen','k-gehen','k-cross','k-rad','k-ski'],ph:k=>[warm(240),...mal(st(k,4,6,8),()=>[zug(60),ruhig(st(k,120,90,60))]),aus()]},
 {id:'w-k-kurz',n:'Kurz und knackig',i:'30 Sekunden schnell, für Tage mit wenig Zeit.',kard:1,bild:'k-rudern',L:['k-rudern','k-rad','k-ski','k-cross'],ph:k=>[warm(240),...mal(st(k,5,7,9),()=>[voll(30),ruhig(st(k,90,60,45))]),aus()]},
 {id:'w-k-pyramide',n:'Pyramide',i:'Die zügigen Abschnitte werden erst länger, dann wieder kürzer.',kard:1,bild:'k-laufen',L:['k-laufen','k-stair','k-rudern','k-gehen','k-cross','k-rad'],ph:k=>[warm(240),...st(k,[1,2,1],[1,2,3,2,1],[1,2,3,4,3,2,1]).flatMap(m=>[zug(m*60),ruhig(60)]),aus()]},
@@ -52,7 +60,9 @@ Object.assign(SC,{
 'k-rudern':{a:{hip:[206,212],t:18,hd:[300,170],ft:[258,232],fd:140},b:{hip:[144,212],t:-16,hd:[170,172]},bg:()=>fr(60,236,300,236)+fr(90,236,90,280)+wheel(304,214),m:j=>cab(300,196,...j.ha)+grip(...j.ha)},
 'k-stair':{a:{hip:[176,110],t:8,hd:[228,108],ft:[210,180],fl:[166,214]},b:{ft:[170,214],fl:[208,180]},bg:()=>pad(150,222,184,222,8)+pad(190,190,224,190,8)+fr(250,60,250,280)+fr(190,112,250,90,5),m:()=>''},
 'k-laufen':{a:{hip:[176,140],t:6,ua:-40,fa:50,ft:[212,254],fl:[140,236]},b:{ua:30,fa:120,ft:[146,240],fl:[206,250]},bg:()=>fr(80,274,290,274,12)+fr(280,274,264,120)+fr(264,120,230,120,5),m:()=>''},
+'k-joggen':{a:{hip:[176,140],t:6,ua:-40,fa:50,ft:[212,254],fl:[140,236]},b:{ua:30,fa:120,ft:[146,240],fl:[206,250]},bg:()=>'',m:()=>''},
 'k-gehen':{a:{hip:[176,136],t:8,ua:-26,fa:0,ft:[212,240],fl:[142,256]},b:{ua:26,fa:50,ft:[146,254],fl:[208,242]},bg:()=>fr(80,280,290,246,12)+fr(280,250,264,110)+fr(264,110,230,110,5),m:()=>''},
+'k-walken':{a:{hip:[176,136],t:8,ua:-26,fa:0,ft:[212,240],fl:[142,256]},b:{ua:26,fa:50,ft:[146,254],fl:[208,242]},bg:()=>'',m:()=>''},
 'k-cross':{a:{hip:[176,128],t:4,hd:[216,104],ft:[206,232],fl:[150,232]},b:{hd:[246,104],ft:[150,238],fl:[206,226]},bg:()=>fr(70,280,280,280)+wheel(82,230)+fr(250,130,250,280),m:j=>fr(...j.ha,250,150,5)+pad(j.an[0]-12,j.an[1]+12,j.an[0]+22,j.an[1]+12,5)},
 'k-rad':{a:{hip:[160,138],t:26,hd:[248,124],ft:[184,204],fl:[176,246]},b:{ft:[176,246],fl:[186,204]},bg:()=>fr(80,280,280,280)+fr(150,152,194,238)+fr(250,130,240,280)+wheel(240,236)+pad(140,148,176,148,7),m:j=>grip(...j.ha)},
 'k-ski':{a:{hip:[150,150],t:4,hd:[236,40],ft:[150,274]},b:{hip:[136,164],t:42,hd:[176,166]},bg:()=>fr(290,10,290,280,9)+fr(230,280,310,280),m:j=>cab(286,24,...j.ha)+grip(...j.ha)},
@@ -66,7 +76,7 @@ const kurve=K=>x=>{x=m1(x);const n=K.length,i=K.findLastIndex(k=>k[0]<=x),g=j=>{
 const LAUF={h:kurve([[0,32],[.1,25],[.2,9],[.3,-9],[.38,-19],[.5,-7],[.6,16],[.7,38],[.8,50],[.9,44]]),k:kurve([[0,14],[.1,34],[.15,38],[.25,28],[.38,14],[.5,58],[.6,94],[.7,100],[.8,76],[.9,36]]),f:kurve([[0,-8],[.1,0],[.25,6],[.38,42],[.5,58],[.65,40],[.8,12],[.9,-4]])},
  GANG={h:kurve([[0,29],[.1,23],[.3,5],[.5,-13],[.6,-6],[.75,24],[.87,33]]),k:kurve([[0,6],[.12,17],[.3,6],[.45,6],[.6,40],[.72,62],[.85,30],[.95,6]]),f:kurve([[0,-16],[.08,0],[.4,3],[.5,20],[.6,48],[.75,14],[.9,-12]])};
 // Laufen und Gehen: Winkel über den Schritt, das Becken folgt dem Fuß am Boden (lauf = [Bandhöhe, Steigung, Flughöhe])
-const schritt=(K,o)=>p=>{const g=o.st||0,sw=o.arm;return{hip:[0,1,o.z||0],lauf:[.17,Math.tan(g*PI/180),o.flug?o.flug*max(0,sin((m1(p*2)-.76)/.24*PI))*(m1(p*2)>.76):0],R:mul(rx(o.t*.6),ry(6*cos(p*TAU))),C:mul(rx(o.t),ry(-9*cos(p*TAU))),H:rx(2),
+const schritt=(K,o)=>p=>{const g=o.st||0,sw=o.arm;return{hip:[0,1,o.z||0],lauf:[o.y??.17,Math.tan(g*PI/180),o.flug?o.flug*max(0,sin((m1(p*2)-.76)/.24*PI))*(m1(p*2)>.76):0],R:mul(rx(o.t*.6),ry(6*cos(p*TAU))),C:mul(rx(o.t),ry(-9*cos(p*TAU))),H:rx(2),
  leg:sg2((s,i)=>{const x=p+i*.5,h=K.h(x)+g*.6,k=K.k(x);return{th:add(D(h),[s*.03,0,0]),sh:add(D(h-k),[-s*.02,0,0]),pole:[0,.2,1],R:mul(rx(K.f(x)-g),ry(s*5))}}),
  arm:sg2((s,i)=>{const a=-sw*cos((p+i*.5)*TAU)-o.az,b=a+o.el+(sw*.35)*(a>-o.az?1:-.4)*Math.abs(cos((p+i*.5)*TAU)),u=sc(D(a),.27),f=sc(D(b),.33);return{to:q=>add(q.sh[i],add([s*.05,0,0],add(u,f))),pole:[s*.35,...sub(u,sc(add(u,f),.45)).slice(1).map(v=>v*8)],g:'neu',ax:[0,-sin(b*PI/180),-cos(b*PI/180)]}})}};
 const band=g=>t=>{const T=Math.tan(g*PI/180),P=(z,d=0)=>[0,.17+T*z+d,z],a=-.82,b=.8,q=(x,y,z0,z1,w,h,m)=>t.shape('q',add(P(z0,y),[x,0,0]),add(P(z1,y),[x,0,0]),h,w,m),L=[q(0,-.045,a,b,.25,.04,'mat'),...[1,-1].map(s=>q(s*.31,-.04,a-.03,b+.08,.05,.055,'steel')),t.block([0,(.17+T*.92)/2+.03,.92],[.36,(.17+T*.92)/2+.05,.12],'pad',.05)];
@@ -90,6 +100,8 @@ Object.assign(EX3.X3,{
  L.push(t.shape('q',[0,1.42,.68],[0,1.68,.76],.022,.2,'pad'),t.shape('q',[0,1.48,.672],[0,1.63,.72],.012,.15,'water'));return L}},
 'k-laufen':{yaw:64,pitch:9,see:[[0,.05,-.8],[0,1.45,.95]],pose:schritt(LAUF,{t:7,z:.02,flug:.035,arm:34,az:12,el:92}),add:band(0)},
 'k-gehen':{yaw:64,pitch:9,see:[[0,.0,-.8],[0,1.6,.95]],pose:schritt(GANG,{t:10,z:.0,st:7,arm:22,az:4,el:42}),add:band(7)},
+'k-walken':{yaw:64,pitch:9,see:[[0,-.02,-.75],[0,1.7,.6]],pose:schritt(GANG,{t:4,z:0,y:0,arm:26,az:4,el:30}),add:()=>[]},
+'k-joggen':{yaw:64,pitch:9,see:[[0,-.02,-.85],[0,1.7,.6]],pose:schritt(LAUF,{t:7,z:.02,y:0,flug:.035,arm:34,az:12,el:92}),add:()=>[]},
 'k-cross':{yaw:60,pitch:9,see:[[0,.05,-.98],[0,1.6,.6]],pose:p=>{const o=[-.02,.28,.075,.21];return{hip:[0,L1(1.12,1.14,.5+.5*cos(p*TAU*2)),0],R:mul(rx(5),ry(-5*sin(p*TAU))),C:mul(rx(5),ry(7*sin(p*TAU))),H:rx(3),leg:sg2((g,i)=>{const[y,z]=kreis(p+i*.5,o);return{to:[g*.11,y+.122,z],pole:[g*.13,.2,1],R:mul(rx(-6+max(0,-z*70)),ry(g*3))}}),arm:sg2((g,i)=>({to:[g*.27,1.39,.41-.15*sin((p+i*.5)*TAU)],pole:[g*.6,-.8,-.5],g:'neu',ax:[0,-.97,-.24]}))}},
  add:t=>{const o=[-.02,.28,.075,.21],C=[0,.36,-.78],L=[t.bar(C,.05,.27,'pad'),t.bar(C,.058,.17,'steel'),t.block([0,.03,-.15],[.035,.03,.78],'steel'),t.block([0,.03,-.85],[.27,.025,.035],'pad'),t.block([0,.03,.6],[.27,.025,.035],'pad'),t.shape('q',[0,.05,.6],[0,1.42,.56],.03,.04,'steel'),t.bar([0,.98,.57],.27,.022,'steel'),t.shape('q',[0,1.38,.54],[0,1.6,.6],.02,.14,'pad'),t.shape('q',[0,1.43,.528],[0,1.56,.563],.012,.11,'water')];
  for(const i of[0,1]){const g=i?-1:1,[y,z]=kreis(t.p+i*.5,o),a=(t.p+i*.5)*TAU,K=[g*.075,C[1]+.17*cos(a),C[2]+.17*sin(a)],h=t.r.ha[i],P=[g*.27,.98,.57],N=[g*.17,.36,.57+(P[2]-h[2]-.05)*1.0];

@@ -1,7 +1,7 @@
 // Esstagebuch: Einträge nur auf diesem Gerät (gt-ess). Fotos wertet auf Wunsch Google Gemini aus, mit dem eigenen Schlüssel
 // der Person (gt-ki). Der Schlüssel steht nie im Code und nie in der Datensicherung.
 {
-const{$,esc,de,num,ymd,noon,food,weight,bar,fail}=APP;
+const{$,esc,de,num,ymd,noon,food,daten,geschl,alter,groesse,bar,fail}=APP;
 const KEY='gt-ess',KI='gt-ki',MAHL=['Frühstück','Mittag','Abend','Snack'],MB=30*864e5;
 const API='https://generativelanguage.googleapis.com/v1beta/';
 // Kohlenhydrate und Fett je Rezeptportion, aus den Zutaten geschätzt (Reihenfolge wie RECIPES)
@@ -18,7 +18,8 @@ try{nimm(JSON.parse(localStorage.getItem(KEY)))}catch{}
 function sichern(){const alt=ymd(new Date(Date.now()-MB)),w=()=>localStorage.setItem(KEY,JSON.stringify(ess));for(const x of ess.L)if(x.b&&x.d<alt)delete x.b;
  try{w()}catch{try{for(const x of ess.L)delete x.b;w()}catch{return false}}return true}
 // für die Datensicherung in app.js
-window.ESS={daten:()=>ess,laden:d=>{const n=nimm(d);if(n||d){if(!sichern())throw 0;zeig()}return n}};
+// übernimmt Alter, Größe und Berechnung aus Menü, Meine Daten
+window.ESS={daten:()=>ess,abgleich:()=>{const p=ess.prof;if(p&&(food.a||food.h||food.g)){ess.prof=okP({...p,a:food.a||p.a,h:food.h||p.h,s:food.g||p.s});sichern()}zeig()},laden:d=>{const n=nimm(d);if(n||d){if(!sichern())throw 0;zeig()}return n}};
 
 // ---------- Tagesziel ----------
 function rechne(p=ess.prof){if(!p)return null;const g=10*food.kg+6.25*p.h-5*p.a+(p.s=='m'?5:-161),leicht=food.kg/(p.h/100)**2<18.5,v=g*p.x,z=food.z=='ab'&&!leicht?v-400:food.z=='muskel'?v+250:v;
@@ -52,14 +53,14 @@ $('tl').onclick=e=>{const a=e.target.closest('[data-e]'),d=e.target.closest('[da
 // Formular für das Ziel
 let zs='m';const zsx=()=>document.querySelectorAll('#zs button').forEach(b=>{const on=b.dataset.v==zs;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 $('zs').onclick=e=>{if(e.target.dataset.v){zs=e.target.dataset.v;zsx()}};
-$('zauf').onclick=()=>{const f=$('zf'),o=f.hidden;f.hidden=!o;$('zauf').hidden=o;if(o){const p=ess.prof;zs=p?.s||(isWoman()?'f':'m');zsx();$('za').value=p?.a||food.a||'';$('zh').value=p?.h||'';$('zg').value=de(food.kg);$('zx').value=p?.x||1.6;$('ze').value=ess.ziel||'';$('zerr').textContent='';$('za').focus({preventScroll:true})}};
+$('zauf').onclick=()=>{const f=$('zf'),o=f.hidden;f.hidden=!o;$('zauf').hidden=o;if(o){const p=ess.prof;zs=geschl();zsx();$('za').value=alter()||'';$('zh').value=groesse()||'';$('zg').value=de(food.kg);$('zx').value=p?.x||1.6;$('ze').value=ess.ziel||'';$('zerr').textContent='';$('za').focus({preventScroll:true})}};
 $('zf').oninput=()=>{$('zerr').textContent=''};
 const zu=()=>{$('zf').hidden=true;$('zauf').hidden=false;zeig()};$('zab').onclick=zu;
 $('zf').onsubmit=e=>{e.preventDefault();const er=t=>{$('zerr').textContent=t},ei=num('ze'),a=num('za'),h=num('zh'),g=num('zg');
  if(ei){if(!(ei>=1200&&ei<=6000))return er('Trag ein eigenes Ziel zwischen 1.200 und 6.000 kcal ein oder lass das Feld leer.');ess.ziel=Math.round(ei)}
  else{if(a<18)return er('Unter 18 brauchst du Energie zum Wachsen. Ein Kalorienziel besprichst du besser mit deiner Ärztin oder deinem Arzt. Das Tagebuch kannst du trotzdem nutzen.');
   if(!(a<=100))return er('Trag dein Alter ein.');if(!(h>=130&&h<=220))return er('Trag deine Größe in cm ein, zum Beispiel 178.');if(!(g>=30&&g<=250))return er('Trag ein Gewicht von 30 bis 250 kg ein.');
-  ess.ziel=0;ess.prof={a:Math.round(a),h:Math.round(h),s:zs,x:+$('zx').value};$('bkg').value=de(g);food.a=ess.prof.a;weight(g)}
+  ess.ziel=0;ess.prof={a:Math.round(a),h:Math.round(h),s:zs,x:+$('zx').value};daten({a,kg:g,h,g:zs})}
  if(!sichern())return er('Nicht gespeichert. Der Speicher ist voll.');zu()};
 
 // ---------- Lebensmittel finden ----------
