@@ -453,7 +453,7 @@ $('fig').addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('kul').hidden){ku
 $('body3d').addEventListener('pointerdown',()=>kulOpen(false));
 function look(v){
  if(v=='light')root.dataset.look='light';else delete root.dataset.look;
- document.querySelector('meta[name=theme-color]').content=v=='light'?'#eadff0':'#234552';
+ document.querySelector('meta[name=theme-color]').content=v=='light'?'#ece2f1':'#1f303c';
  $('look').setAttribute('aria-label',v=='light'?'Frau ausgewählt. Zu Mann wechseln':'Mann ausgewählt. Zu Frau wechseln');
  document.querySelectorAll('[data-look-set]').forEach(b=>{const on=b.dataset.lookSet==v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  setBg(root.dataset.bg||'');setKul(root.dataset.kul);
@@ -492,7 +492,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  nav.ondragstart=nav.oncontextmenu=e=>e.preventDefault();dock()}
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=44,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=45,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}

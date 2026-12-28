@@ -19,6 +19,7 @@ iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: i
 - `data.js` Muskeln und Übungstexte
 - `food.js` Ernährungstipps, Mahlzeiten und Richtwerte (mit Quellen)
 - `glas.css` Glas-Design für beide Figuren, Farben als Variablen oben (Schrift Outfit, SIL Open Font License)
+- `klar.css` liegt über `glas.css`: ruhiges Milchglas mit einer feinen Kante, schlichte Leiste
 - `skin.js` Hauttipps
 - `recipes.js` Rezepte der Woche (wechseln montags), Fotos in `rezepte/` (mit KI erzeugt)
 - `scene.js` Zeichnung und Bewegung der Geräte
