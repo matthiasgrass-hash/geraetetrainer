@@ -438,7 +438,7 @@ $('store').textContent='Deine Einträge liegen nur auf diesem Gerät.';
 route();
 // ---------- Aussehen ----------
 const root=document.documentElement;
-const BGS=[['','Farbverlauf'],['see','Bergsee'],['zen','Zen-Garten'],['licht','Lichtpunkte'],['glas','Riffelglas'],['kugel','Punktekugel']];
+const BGS=[['','Farbverlauf'],['see','Bergsee'],['zen','Zen-Steine'],['licht','Seide'],['glas','Glas'],['kugel','Glaskugel']];
 function setBg(v){if(!BGS.some(b=>b[0]==v))v='';if(v)root.dataset.bg=v;else delete root.dataset.bg;
  const k=isWoman()?'f':'m';$('bgs').innerHTML=BGS.map(([id,n])=>`<button data-bg-set="${id}" aria-pressed="${id==v}"><i${id?` style="background-image:url(bg/${id}-${k}-k.webp)"`:''}></i>${n}</button>`).join('')}
 $('bgs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.bgSet;setBg(v);try{localStorage.setItem('gt-bg',v)}catch{}document.querySelector(`[data-bg-set="${v}"]`).focus({preventScroll:true})};
@@ -492,7 +492,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  nav.ondragstart=nav.oncontextmenu=e=>e.preventDefault();dock()}
 navigator.storage?.persist?.().catch(()=>{});
 // ---------- Updates ----------
-const VERSION=49,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
+const VERSION=50,sw=navigator.serviceWorker,say=t=>$('ver').textContent=`Version ${VERSION}. ${t}`;
 let ready=false,manual=false,asked=0;
 // Hinweis nur zeigen, wenn gerade kein Pausentimer oder anderer Hinweis läuft
 function offer(){if(ready&&$('bar').hidden){bar('<span>Neue Version verfügbar</span><button data-r>Neu laden</button><button data-x>Später</button>');$('bar').querySelector('[data-r]').onclick=()=>location.reload()}}
