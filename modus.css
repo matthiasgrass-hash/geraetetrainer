@@ -1,0 +1,33 @@
+/* ===== Figur und Modus frei kombinierbar. Grundfarben: Mann dunkel, Frau hell. Hier stehen Mann hell und Frau dunkel ===== */
+[data-modus]{display:flex;align-items:center;justify-content:center;gap:9px}[data-modus] svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* Mann hell: Weiß, kühles Grau, Blau nur für Auswahl und Hauptknopf */
+:root:root:root:root[data-look=light]:not([data-fig=f]){--bg:#f4f7fa;--ink:#141d26;--mute:#52606d;--line:rgba(25,50,75,.1);--link:#1762b8;--red:#b3261e;
+--page:radial-gradient(90% 38% at 80% 0,rgba(214,228,240,.8),transparent),linear-gradient(#f1f5f9,#f8fafc 60%);--veil:linear-gradient(rgba(255,255,255,.2),transparent 40%,rgba(255,255,255,.12));
+--grad:#1f74d6;--glow:#3b8fe8;--off:rgba(30,55,80,.13);--ga:#1f74d6;--hatch:repeating-linear-gradient(105deg,rgba(30,80,130,.18) 0 1px,transparent 1px 7px);--edge:rgba(30,60,90,.1);
+--lift:inset 0 0 0 1px rgba(255,255,255,.8),0 0 0 1px rgba(25,50,75,.04),0 6px 20px rgba(25,50,75,.06);--in:0 0 0 1px rgba(25,50,75,.09);--gkr:inset 0 0 0 1px rgba(255,255,255,.8),0 0 0 1px rgba(25,50,75,.07);--lensedge:rgba(25,50,75,.1);--lensglow:0 4px 14px rgba(25,50,75,.09);
+--scene:linear-gradient(#fbfcfe,#e8eef4);--kl:rgba(150,185,215,.3);--kv:linear-gradient(rgba(255,255,255,.2),transparent 30%,transparent 66%,rgba(255,255,255,.8) 91%),radial-gradient(60% 46% at 50% 44%,rgba(70,100,130,.2),transparent);
+--fig:#f2f5f8;--figwear:#8fb0cf;--figrim:#ffffff;--hit:#f0443a;--leg:#2f6fae;--leg2:#1d4d80;--steel:#8fa3b5;--pad:#40566b;--deep:#b6c8d8;--cable:#5b7085;--hair:#2b1d18;--shirt2:#c5d2de;
+--ex-wear:#2f5f8e;--ex-hair:#2a2320;--ex-steel:#b9c6d2;--ex-pad:#4f6375;--ex-floor:#bccad7;
+--tick:rgba(30,60,90,.4);--mark:#1f74d6;--veg:linear-gradient(90deg,#cfe0f0,#8fb3d6);--ok:#1f74d6;--okbg:#1f74d6;--c1:#3b8fe8;--c2:#a9c8e6;--c3:#12467f;--rest:rgba(25,50,75,.05);--tipbg:#1d2c3a;--tipink:#fff;
+& .base{fill:#9fb1c1}& .mus{fill:#eef3f7}& .mus.n{fill:#d3dde6}& .mus.on{fill:var(--hit)}& .ln{stroke:#6d8296}& .mus:hover:not(.n):not(.on){fill:#cfe2f5}
+& :focus-visible{outline-color:#1557a8}& .fig canvas{background:radial-gradient(26% 3.2% at 50% 96.500%,rgba(30,60,90,.28),transparent)}
+& .chk input:not(:checked){background:rgba(30,55,80,.42)}& nav{--t:#1f74d6;--t2:#7fb8f2;--ic:#4a5a69;box-shadow:inset 0 0 0 1px var(--line),0 10px 30px rgba(20,40,60,.12)}}
+:root:root:root:root[data-bg][data-look=light]:not([data-fig=f]){--mute:#45525e}
+/* Frau hell: gedecktes Mauve statt Magenta, der Muskel bleibt als einziges etwas kräftiger */
+:root:root:root:root[data-fig=f][data-look=light]{--link:#714a68;--grad:#7a4f70;--ga:#7a4f70;--glow:#a5849d;--mark:#7a4f70;--hit:#b5517f;--ok:#7a4f70;--okbg:#7a4f70;--c1:#a5849d;--c2:#cdbfd6;--c3:#5c3b54;
+& nav{--t:#7a4f70;--t2:#bfa3b8}& :focus-visible{outline-color:#5c3b54}}
+/* Frau dunkel: Anthrazit mit einem Hauch Pflaume, Beere nur für Auswahl und Muskel */
+:root:root:root:root[data-fig=f]:not([data-look=light]){--bg:#131016;--mute:#c3b8cb;--line:rgba(255,255,255,.09);--link:#e0a9d3;
+--page:radial-gradient(90% 40% at 78% 0,rgba(122,88,140,.4),transparent),radial-gradient(80% 36% at 8% 78%,rgba(92,60,104,.3),transparent),linear-gradient(#211a27,#141017 60%);
+--glass:rgba(222,204,234,.1);--soft:rgba(226,210,238,.1);--gk:rgba(222,204,234,.11);--grad:#a63d86;--glow:#d077b8;--ga:#a63d86;--lens:rgba(236,218,246,.14);--leiste:rgba(52,42,60,.74);
+--scene:linear-gradient(#332a3b,#1f1925);--kl:rgba(210,170,225,.2);--kv:linear-gradient(rgba(20,12,24,.12),transparent 30%,transparent 66%,rgba(16,10,20,.62) 92%),radial-gradient(60% 46% at 50% 44%,rgba(195,150,215,.18),transparent);
+--fig:#ebe4ee;--figwear:#7a5f90;--figrim:#eecbff;--hit:#dc3f9d;--leg:#7d6496;--leg2:#584469;--steel:#b9a9c4;--pad:#6b5a78;--deep:#53435f;--cable:#e6dcec;--hair:#6a3c28;--shirt2:#b8a8c2;
+--ex-wear:#54406a;--ex-hair:#4a2f26;--ex-steel:#b3a5bf;--ex-pad:#3d3247;--ex-floor:#73627f;
+--mark:#e08fcd;--markglow:transparent;--veg:linear-gradient(90deg,#dccbea,#a88fc4);--ok:#e08fcd;--okbg:#a63d86;--c1:#d077b8;--c2:#7d5aa0;--c3:#f3d9ee;--barbg:rgba(62,50,72,.97);--tipbg:#fff;--tipink:#2a2030;
+& .base{fill:#4c3e57}& nav{--t:#a63d86;--t2:#e08fcd;--ic:#e6dcec;--ringbg:#3b3044}& :focus-visible{outline-color:#e8b5dc}}
+:root:root:root:root[data-bg][data-fig=f]:not([data-look=light]){--mute:#d8cde0;--glass:rgba(42,32,50,.58);--gk:rgba(42,32,50,.58);--soft:rgba(42,32,50,.58)}
+@media(prefers-reduced-transparency:reduce){:root:root:root:root[data-fig=f]:not([data-look=light]){--glass:#2a2231;--gk:#2a2231;--soft:#352b3e;--leiste:#352b3e}}
+:root:root:root:root[data-look=light]:not([data-fig=f]){--kul:url(bg/k-studio-h.webp)}:root:root:root:root[data-kul=berge][data-look=light]:not([data-fig=f]){--kul:url(bg/k-berge-h.webp)}:root:root:root:root[data-kul=strand][data-look=light]:not([data-fig=f]){--kul:url(bg/k-strand-h.webp)}:root:root:root:root[data-kul=wald][data-look=light]:not([data-fig=f]){--kul:url(bg/k-wald-h.webp)}:root:root:root:root[data-kul=stadt][data-look=light]:not([data-fig=f]){--kul:url(bg/k-stadt-h.webp)}
+:root:root:root:root[data-bg=see][data-look=light]:not([data-fig=f]){--foto:url(bg/see-h.webp)}:root:root:root:root[data-bg=zen][data-look=light]:not([data-fig=f]){--foto:url(bg/zen-h.webp)}:root:root:root:root[data-bg=licht][data-look=light]:not([data-fig=f]){--foto:url(bg/licht-h.webp)}:root:root:root:root[data-bg=glas][data-look=light]:not([data-fig=f]){--foto:url(bg/glas-h.webp)}:root:root:root:root[data-bg=kugel][data-look=light]:not([data-fig=f]){--foto:url(bg/kugel-h.webp)}
+:root:root:root:root[data-fig=f]:not([data-look=light]){--kul:url(bg/k-studio-d.webp)}:root:root:root:root[data-kul=berge][data-fig=f]:not([data-look=light]){--kul:url(bg/k-berge-d.webp)}:root:root:root:root[data-kul=strand][data-fig=f]:not([data-look=light]){--kul:url(bg/k-strand-d.webp)}:root:root:root:root[data-kul=wald][data-fig=f]:not([data-look=light]){--kul:url(bg/k-wald-d.webp)}:root:root:root:root[data-kul=stadt][data-fig=f]:not([data-look=light]){--kul:url(bg/k-stadt-d.webp)}
+:root:root:root:root[data-bg=see][data-fig=f]:not([data-look=light]){--foto:url(bg/see-d.webp)}:root:root:root:root[data-bg=zen][data-fig=f]:not([data-look=light]){--foto:url(bg/zen-d.webp)}:root:root:root:root[data-bg=licht][data-fig=f]:not([data-look=light]){--foto:url(bg/licht-d.webp)}:root:root:root:root[data-bg=glas][data-fig=f]:not([data-look=light]){--foto:url(bg/glas-d.webp)}:root:root:root:root[data-bg=kugel][data-fig=f]:not([data-look=light]){--foto:url(bg/kugel-d.webp)}

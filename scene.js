@@ -68,7 +68,8 @@ const FACE='M-2-19C7-19.500 12.500-15 13-7.500Q12.300-5 13.200-3L16.800 2.600Q16
 const FEAT='<path d="M8.300-5.200Q10.500-6.600 12.600-5.400" stroke="var(--hair)" stroke-width="1.500" fill="none" stroke-linecap="round"/><ellipse cx="10.800" cy="-2.200" rx="1.200" ry="1.600" fill="#2b1a18"/><path d="M10.800 7.700L14 7.500" stroke="#9c4a45" stroke-width="1.300" stroke-linecap="round"/><path d="M-3-1.500Q1.500-4 1.500 0Q1 4-1.500 4.500Q-4 3-3-1.500Z" fill="var(--skin)" stroke="rgba(90,40,30,.45)" stroke-width="1"/><path d="M-6 13C-1 14 1 10 0 5C-6 8-11 8-14 4C-12 9-10 11-6 13Z" fill="'+SHADE+'"/>';
 const HAIR_M='M13.300-9.500C13.500-17 7-22 0-21.800C-10-22-17.500-15-17-5C-16.800 1-15 6-12.500 9L-7.500 8Q-7 3-5-1L-2-2.500Q-1-7 1-9.500Q7-8.500 13.300-9.500Z';
 const HAIR_W='M13.200-8C14-17 7-22 0-21.800C-10-22-17.500-15-17-5C-16.500 1-14 4-10 4Q-6 1-3.500-2Q2-6 5-13Q8-9.500 13.200-8Z';
-const isWoman=()=>document.documentElement.dataset.look=='light';
+// Figur (data-fig) und Modus (data-look) sind getrennt
+const isWoman=()=>document.documentElement.dataset.fig=='f',isLight=()=>document.documentElement.dataset.look=='light';
 function scene(e,p){
  if(e.kard)p=.5-.5*Math.cos(p*2*Math.PI); // Kreisbewegung als Hin und Her
  const S=SC[e.id],hot=k=>e.m.includes(k),q={},B={...S.a,...S.b};for(const k in S.a)q[k]=lerp(S.a[k],B[k],p);

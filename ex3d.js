@@ -245,7 +245,7 @@ function frameOf(e,sex,yaw,asp,mir){if(Object.keys(fits).length>400)fits={};cons
  for(const p of[0,.35,.7,1]){const o=pose(e,p),r=rig(o,sex,D.joint[sex],M);see(r.head,.035);see(o.hip,.03);for(const s of[0,1]){for(const n of['sh','el','kn','an'])see(r[n][s],.022);see(r.ha[s],.03);see(add(r.an[s],app(r.hf[s],[0,-.12,.17])),.01)}for(const q of x.see||[])see(q,.01)}
  // Bis zu welcher Größe passt alles ins Bild?
  const z=min(1.84/(b[0]-a[0]),1.8/(b[1]-a[1]),x.max??5.2);return fits[k]={s:.2*z,ox:-(a[0]+b[0])/2*z,oy:-(a[1]+b[1])/2*z,pit}}
-let toneOf,toneC;function tone(){const k=isWoman();if(toneC&&toneOf==k)return toneC;toneOf=k;
+let toneOf,toneC;function tone(){const k=isWoman()+'|'+isLight();if(toneC&&toneOf==k)return toneC;toneOf=k;
  const c={body:css('--fig'),wear:css('--ex-wear'),hit:css('--hit'),hair:css('--ex-hair'),rim:css('--figrim'),steel:css('--ex-steel'),pad:css('--ex-pad'),floor:css('--ex-floor')};
  return toneC=Object.assign(c,{cable:[.13,.14,.16],grip:c.pad.map(q=>q*.7),foam:c.pad,deep:c.pad,link:c.wear,mat:c.wear.map((q,i)=>q*.7+c.rim[i]*.25),wall:c.floor.map(q=>q*.8+.12),water:[.45,.68,.85],bag:c.wear,band:c.hit,eye:c.body.map(q=>q*.93)})}
 function paint(e,p,w,h,dy=0,mir=false){
