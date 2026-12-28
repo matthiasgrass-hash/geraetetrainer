@@ -30,6 +30,7 @@ iPhone/iPad: Seite in Safari öffnen, Teilen → Zum Home-Bildschirm. Android: i
 - `animals.js`, `gustav3d.bin` Verwandlung: Gorilla, Panda und Aura (Gorilla-Körper aus `tools/gustav.py`)
 - `figure3d.js`, `body3d.bin` drehbare 3D-Figur (Modell aus MakeHuman-Daten, CC0; siehe `tools/`)
 - `app.js` Bedienung und Speicher
+- `bg/` Hintergrundbilder (mit KI erzeugt), je Figur in einer Farbwelt
 - `sw.js` Offline-Betrieb (bei jeder Änderung `CACHE` und `VERSION` in `app.js` hochzählen, erst dann bekommen installierte Apps das Update)
 
 Kein Build-Schritt nötig. Veröffentlicht über GitHub Pages aus dem Branch `main`. Schrift: Inter (SIL Open Font License).

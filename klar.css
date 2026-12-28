@@ -30,3 +30,13 @@
 @media(max-width:350px){& nav .haupt svg,& nav .haupt.on svg{padding:15px}}
 }
 @media(prefers-reduced-transparency:reduce){:root:root:root:root:not([data-look=light]){--glass:#1c2732;--gk:#1c2732;--soft:#24313d;--leiste:#24313d}:root:root:root:root[data-look=light]{--glass:#fff;--gk:#fff;--soft:#fff;--leiste:#fff}}
+/* Die Hintergrundbilder sind schon ruhig und einfarbig, deshalb reicht ein leichter Schleier */
+:root:root:root[data-bg]:not([data-look=light]){--veil:linear-gradient(rgba(8,14,24,.16),rgba(8,14,24,.04) 40%,rgba(8,14,24,.16))}
+:root:root:root[data-bg][data-look=light]{--veil:linear-gradient(rgba(255,252,255,.2),transparent 40%,rgba(255,252,255,.12))}
+/* Mann und Frau als Linien-Symbole */
+:root:root:root:root{
+& :is(#look span,[data-look-set]){place-content:center;color:var(--mute)}
+&:not([data-look=light]) :is(#look .man,[data-look-set=dark]),&[data-look=light] :is(#look .woman,[data-look-set=light]){color:#fff}
+& #look svg,& [data-look-set] svg{display:block;width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+& [data-look-set]{min-height:60px;padding:0!important}
+}

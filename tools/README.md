@@ -10,7 +10,7 @@ Die Muskelbereiche stehen als Umrisse in `fields()`, die Kleidung in `cloth()`.
 Die App braucht diesen Ordner nicht.
 
 ## Symbole für Mann und Frau
-`node tools/symbole.js ORDNER` rendert beide Figuren aus `body3d.bin` in Pose, `python tools/symbole.py ORDNER` schneidet sie zu `icons/mann.webp` und `icons/frau.webp` zu.
+`node tools/symbole.js ORDNER` rendert beide Figuren aus `body3d.bin` in Pose, `python tools/symbole.py ORDNER` schneidet sie zu `icons/mann.webp` und `icons/frau.webp` zu. (Seit Version 46 ersetzt durch Linien-Symbole direkt in `index.html`.)
 
 ## Muskelrelief der Übungsfiguren
 `python muskeln.py` (braucht zusätzlich `rtree`) baut die Dateien in `relief/`: Normalen je Figur, Furchen, Muskelnummern und die UV-Punkte.
