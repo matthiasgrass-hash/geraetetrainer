@@ -21,4 +21,4 @@ Jeder Muskel steht dort als Faserbündel mit Ansatz, Mitte und Ende. `ex3d.js` s
 Fotos wertet Google Gemini aus, mit dem eigenen Schlüssel der Person. Niemals einen Schlüssel in dieses Repo legen: Es ist öffentlich.
 
 ## App-Symbol
-`node tools/appsymbol.js ORDNER` rendert beide Muskelfiguren, `python tools/appsymbol.py ORDNER` setzt daraus alle Größen in `icons/` zusammen, auch die Fassung für runde Symbole.
+`node tools/appsymbol.js ORDNER` rendert beide Muskelfiguren mit glatten Köpfen ohne Gesicht, `python tools/appsymbol.py ORDNER` setzt daraus alle Größen in `icons/` zusammen, auch die Fassung für runde Symbole.
